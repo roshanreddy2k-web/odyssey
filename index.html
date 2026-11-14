@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Odyssey</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.dl-root{--paper:#f6edd8;--paper2:#efe3c7;--ink:#2e2318;--muted:#66543f;--rust:#a94a25;--teal:#2a6a6e;--gold:#c8922f;position:relative;width:100%;height:100vh;min-height:560px;overflow:hidden;background:#e8dcc0;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;container:dl/inline-size}
+.dl-root *{box-sizing:border-box}
+.dl-map{position:absolute;inset:0;container-type:size;overflow:hidden;background:#eadfc4;--zf:2.4;--zo:1}
+.dl-stage{position:absolute;left:50%;top:calc(50% - 30px);width:min(calc(100cqw * 1.1727),calc(100cqh * 1.5357));aspect-ratio:1290/1100;transition:transform 1.6s cubic-bezier(.65,0,.25,1)}
+.dl-stage.f{--s:var(--zf)}
+.dl-stage.o{--s:var(--zo)}
+.dl-bg{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;filter:blur(16px) saturate(.95);pointer-events:none;user-select:none}
+.dl-relief{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.dl-ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dl-t{font-family:'DM Sans',sans-serif;font-weight:700;fill:#2e2318;paint-order:stroke;stroke:rgba(246,237,216,.9);stroke-width:3.4px;stroke-linejoin:round}
+.dl-st{font-family:'Fraunces',serif;font-weight:500;fill:rgba(46,35,24,.58);letter-spacing:.34em;stroke:none}
+.dl-nb{font-family:'Fraunces',serif;font-weight:500;fill:rgba(46,35,24,.42);letter-spacing:.3em}
+.dl-rg{font-family:'Fraunces',serif;font-style:italic;font-weight:500;letter-spacing:.14em;fill:#3b2d1c}
+.dl-wt{font-family:'Fraunces',serif;font-style:italic;font-weight:500;fill:#1f5a60;letter-spacing:.06em}
+.dl-minor{opacity:0;transition:opacity .7s}
+.dl-stage.f .dl-minor{opacity:1}
+.dl-lmoff .dl-lm{display:none}
+.dl-route-base{fill:none;stroke:rgba(46,35,24,.55);stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
+.dl-route-case{fill:none;stroke:rgba(246,237,216,.92);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dasharray 2.2s cubic-bezier(.65,0,.25,1)}
+.dl-route-done{fill:none;stroke:var(--rust);stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dasharray 2.2s cubic-bezier(.65,0,.25,1)}
+.dl-spur{fill:none;stroke:var(--teal);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.dl-badge-leg rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.dl-badge-leg text{font:700 11px 'DM Sans',sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.dl-car{transition:offset-distance 2.2s cubic-bezier(.65,0,.25,1)}
+@keyframes dl-pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes dl-bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.07)}}
+@keyframes dl-spark{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+.dl-dotg{cursor:pointer}
+.dl-hit{fill:transparent}
+.dl-dot2{fill:var(--paper);stroke:var(--ink);stroke-width:2.2;transition:fill .3s}
+.dl-dotg:hover .dl-dot2{fill:var(--gold)}
+.dl-dotg.done .dl-dot2{fill:var(--teal)}
+.dl-dotg.on .dl-dot2{fill:var(--rust)}
+.dl-ring{display:none;fill:none;stroke:var(--rust);stroke-width:2;transform-box:fill-box;transform-origin:center}
+.dl-dotg.on .dl-ring{display:block;animation:dl-pulse 2s ease-out infinite}
+.dl-artg{cursor:pointer}
+.dl-art{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 1.5px 0 rgba(246,237,216,.95)) drop-shadow(0 0 2px rgba(246,237,216,.8))}
+.dl-artg:hover .dl-art{transform:scale(1.2) rotate(-2deg)}
+.dl-artg.on .dl-art{animation:dl-bob 1.8s ease-in-out infinite}
+.dl-pop{opacity:0;transform:scale(.2) translateY(10px);transition:transform .2s,opacity .2s;pointer-events:none}
+.dl-popw.on .dl-pop{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .25s}
+.dl-popw.late.on .dl-pop{transition-delay:1.9s}
+.dl-popw{pointer-events:none}
+.dl-pl1{font:700 10.5px 'DM Sans',sans-serif;letter-spacing:.18em;fill:var(--rust);text-anchor:middle}
+.dl-cs{transform:scale(calc(1 / var(--s,1)));transform-origin:0 0}
+.dl-wx{display:flex;align-items:center;justify-content:center;gap:8px;height:30px;font:600 12px 'DM Sans',sans-serif;color:#2a6a6e;white-space:nowrap}
+.dl-wx svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:#a94a25;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dl-pl4{font:600 11.5px 'DM Sans',sans-serif;fill:var(--teal);text-anchor:middle}
+.dl-pl3{font:500 11px 'DM Sans',sans-serif;fill:var(--muted);text-anchor:middle}
+.dl-pl2{font:700 13px 'DM Sans',sans-serif;fill:var(--ink);text-anchor:middle}
+.dl-sp{opacity:0}
+.dl-popw.on .dl-sp{animation:dl-spark .95s ease-out both}
+.dl-popw.late.on .dl-sp{animation-delay:1.95s}
+.dl-card{background:rgba(247,239,221,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(46,35,24,.18);border-radius:20px;box-shadow:0 22px 44px -22px rgba(46,35,24,.55),0 1px 0 rgba(255,255,255,.6) inset}
+.dl-eyebrow{font:700 11px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.dl-title{margin:6px 0 2px;font:700 32px/1.05 'Fraunces',serif;letter-spacing:-.01em}
+.dl-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(46,35,24,.07);font:600 12px 'DM Sans',sans-serif;color:var(--ink)}
+.dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(46,35,24,.28);background:#fffaf0;color:var(--ink);font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.dl-btn:hover{background:#fff}
+.dl-btn:disabled{opacity:.4;cursor:default}
+.dl-btn.pri{background:var(--rust);border-color:var(--rust);color:#fff}
+.dl-btn.pri:hover{background:#963f1d}
+.dl-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dl-tr .dl-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dl-btn:focus-visible,.dl-stop:focus-visible,.dl-dot:focus-visible,.dl-chip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.dl-btn svg,.dl-ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl-daynum{font:700 12px 'DM Sans',sans-serif;letter-spacing:.2em;color:var(--rust);text-transform:uppercase}
+.dl-h2{margin:6px 0 4px;font:700 28px/1.1 'Fraunces',serif;letter-spacing:-.01em}
+.dl-big{font:700 76px/0.9 'Fraunces',serif;color:rgba(46,35,24,.1);float:right;margin:-8px -2px 0 0}
+.dl-tag{margin:8px 0 14px;font-size:15px;line-height:1.45;color:#43352a}
+.dl-box{border-radius:14px;padding:11px 13px;margin:0 0 12px;background:rgba(42,106,110,.12);border:1px solid rgba(42,106,110,.3);font-size:13px;line-height:1.4}
+.dl-box b{display:block;font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+.dl-box.tip{background:rgba(200,146,47,.16);border-color:rgba(200,146,47,.45)}
+.dl-box.tip b{color:#7d5710}
+.dl-h3{margin:14px 0 6px;font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.dl-hl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dl-hl li{display:flex;gap:10px;font-size:14px;line-height:1.4}
+.dl-hl li:before{content:"";flex:0 0 8px;height:8px;margin-top:6px;border-radius:50%;background:var(--gold)}
+.dl-facts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+@media (prefers-reduced-motion:reduce){.dl-stage,.dl-car,.dl-route-done,.dl-route-case{transition:none}.dl-dotg.on .dl-ring,.dl-artg.on .dl-art,.dl-sp{animation:none}}
+
+.dl-menu{position:absolute;left:20px;top:20px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;cursor:pointer;z-index:12;color:var(--ink);padding:0}
+.dl-menu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dl-menu:hover{background:#fff}
+.dl-menu:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.dl-brand{position:absolute;left:84px;top:20px;min-height:52px;padding:4px 18px;z-index:5;display:flex;flex-direction:column;justify-content:center;border-radius:16px}
+.dl-wxs{font:600 10.5px 'DM Sans',sans-serif;letter-spacing:.04em;color:var(--muted);margin-top:3px}
+.dl-title2{font:700 20px/1.1 'Fraunces',serif}
+.dl-scrim{position:absolute;inset:0;background:rgba(46,35,24,.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.dl-scrim.on{opacity:1;pointer-events:auto}
+.dl-drawer{position:absolute;left:0;top:0;bottom:0;width:350px;max-width:92%;transform:translateX(-104%);visibility:hidden;transition:transform .38s cubic-bezier(.3,.8,.2,1),visibility 0s .38s;z-index:30;padding:20px 16px 24px;overflow-y:auto;border-radius:0 24px 24px 0;background:rgba(247,239,221,.97);border:1px solid rgba(46,35,24,.18);box-shadow:24px 0 48px -20px rgba(46,35,24,.5)}
+.dl-drawer.on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.3,.8,.2,1)}
+.dl-crew{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.dl-mem{display:flex;align-items:center;gap:12px;padding:7px 10px;border-radius:14px;min-height:56px}
+.dl-mem b{font:700 15px 'DM Sans',sans-serif}
+.dl-idx{width:20px;text-align:right;font:700 12px 'DM Sans',sans-serif;color:var(--muted)}
+.dl-av{width:42px;height:42px;flex:0 0 auto}
+.dl-hero{border-radius:50%;object-fit:cover;object-position:50% 40%;width:46px;height:46px;box-shadow:0 2px 6px rgba(46,35,24,.35)}
+.dl-mem{flex-wrap:wrap}
+.dl-chev{margin-left:8px;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(46,35,24,.3);background:rgba(255,250,240,.9);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0;color:var(--ink,#2e2318)}
+.dl-chev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.dl-chev.on svg{transform:rotate(180deg)}
+.dl-mem span+.dl-chev{margin-left:auto}
+.dl-drop{flex:0 0 100%;margin:4px 0 4px 0;padding:10px;border-radius:12px;background:rgba(247,239,221,.9);border:1px dashed rgba(46,35,24,.3)}
+.dl-tabs{display:flex;gap:8px;margin-bottom:10px}
+.dl-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border-radius:10px;border:1.5px solid rgba(46,35,24,.3);background:rgba(255,250,240,.9);font:700 13px 'DM Sans',sans-serif;cursor:pointer;color:#2e2318}
+.dl-tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl-tab.on{background:#a94a25;color:#fff7e8;border-color:#a94a25}
+.dl-dp{font:500 13px/1.45 'DM Sans',sans-serif;color:#2e2318}
+.dl-dp h4{margin:0 0 4px;font:700 16px 'Fraunces',serif}
+.dl-dp .dl-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid rgba(46,35,24,.12)}
+.dl-dp .dl-row span:first-child{color:var(--muted);font-weight:600}
+.dl-dp .dl-row span:last-child{text-align:right;font-weight:600}
+.dl-dp a{display:block;margin-top:8px;text-align:center;padding:9px;border-radius:10px;background:#2e2318;color:#fff7e8;font-weight:700;text-decoration:none}
+.dl-pic{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(46,35,24,.25)}
+.dl-dp .dl-empty{color:var(--muted);font-style:italic}
+.dl-fs{margin:0 0 8px;padding:12px 12px 10px;border-radius:12px;background:#202124;color:#e8eaed;font-family:'DM Sans',sans-serif}
+.dl-fs-top{display:flex;align-items:center;gap:6px;font-size:11px;color:#9aa0a6;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.dl-fs-top b{color:#81c995;font-size:11px}
+.dl-fs-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+.dl-fs-route strong{font:400 28px/1 'DM Sans',sans-serif;color:#f1f3f4}
+.dl-fs-line{position:relative;text-align:center;font-size:11px;color:#bdc1c6;padding-top:2px}
+.dl-fs-line i{display:block;height:2px;background:#5f6368;margin-top:6px;position:relative}
+.dl-fs-line svg{position:absolute;left:0;top:-9px;width:20px;height:20px;fill:#81c995}
+.dl-fs-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:12px;border-top:1px solid #3c4043;padding-top:10px}
+.dl-fs-col{padding-right:10px}.dl-fs-col+.dl-fs-col{padding:0 0 0 10px;border-left:1px solid #3c4043}
+.dl-fs-col h5{margin:0 0 6px;font:600 12px/1.25 'DM Sans',sans-serif;color:#e8eaed}
+.dl-fs-k{font-size:10.5px;color:#9aa0a6}
+.dl-fs-big{font:500 21px/1.1 'DM Sans',sans-serif;color:#81c995;margin:2px 0 2px}
+.dl-fs-old{font-size:12px;color:#9aa0a6;text-decoration:line-through}
+.dl-fs-tg{display:flex;gap:14px;margin-top:6px;font-size:11px;color:#9aa0a6}
+.dl-fs-tg b{display:block;font:600 14px 'DM Sans',sans-serif;color:#f1f3f4}
+.dl-fs-foot{margin-top:10px;padding-top:8px;border-top:1px solid #3c4043;font-size:10.5px;color:#9aa0a6}
+@keyframes dlIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dl-drop{animation:dlIn .22s ease-out}
+.dl-mem{transition:background .15s}
+.dl-mem:hover{background:rgba(255,250,240,.9)}
+.dl-chev{transition:background .15s,border-color .15s,box-shadow .15s}
+.dl-chev:hover{background:#fff;border-color:rgba(169,74,37,.7)}
+.dl-chev:focus-visible,.dl-tab:focus-visible,.dl-dp a:focus-visible,.dl-fs-btns a:focus-visible{outline:2.5px solid #a94a25;outline-offset:2px}
+.dl-tab{transition:background .15s,color .15s}
+.dl-tab:not(.on):hover{background:#fff}
+.dl-dp a{transition:background .15s,transform .1s}
+.dl-dp a:hover{background:#4a3827}
+.dl-dp a:active{transform:scale(.98)}
+.dl-fs{box-shadow:0 8px 20px -10px rgba(0,0,0,.6);animation:dlIn .28s ease-out}
+.dl-fs-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(129,201,149,.14);color:#81c995;font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.dl-fs-pill i{width:7px;height:7px;border-radius:50%;background:#81c995;display:block}
+.dl-fs-no{margin-left:auto;color:#f1f3f4;font:700 13px 'DM Sans',sans-serif;letter-spacing:.04em}
+.dl-fs-top{justify-content:flex-start;margin-bottom:10px}
+.dl-fs-btns{display:flex;gap:8px;margin-top:10px}
+.dl-fs-btns a{flex:1;text-align:center;padding:8px 6px;border-radius:9px;border:1px solid #5f6368;color:#e8eaed;text-decoration:none;font:600 12px 'DM Sans',sans-serif;transition:background .15s,border-color .15s}
+.dl-fs-btns a:hover{background:#303134;border-color:#81c995}
+.dl-fs-tag{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:4px;background:#3c4043;color:#fdd663;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:9.5px}
+@media (prefers-reduced-motion:reduce){.dl-drop,.dl-fs{animation:none}.dl-chev svg{transition:none}}
+.dl-fs-lab{margin:2px 2px 6px;font:700 11px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.dl-fs+.dl-fs-lab{margin-top:14px}
+.dl-fs-pill.pend{background:rgba(253,214,99,.14);color:#fdd663}.dl-fs-pill.pend i{background:#fdd663}
+.dl-fs-big.pend{color:#9aa0a6}
+
+.dl-fin{position:absolute;inset:0;z-index:40;overflow-y:auto;background:radial-gradient(1200px 600px at 80% -10%,rgba(99,102,241,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(20,184,166,.12),transparent 60%),rgba(9,11,16,.66);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);color:#e8eaed;font-family:'DM Sans',sans-serif;animation:dlIn .25s ease-out}
+.dl-fin *{box-sizing:border-box}
+.dl-fin-in{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+.dl-fin-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:26px}
+.dl-fin-h small{display:block;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7c86ff;margin-bottom:6px}
+.dl-fin-h h2{margin:0;font:600 32px/1.1 'Fraunces',serif;color:#f4f5f8}
+.dl-fin-x{width:42px;height:42px;border-radius:50%;border:1px solid #2c303a;background:#171a21;color:#e8eaed;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.dl-fin-x:hover{background:#20242d;border-color:#4b5163}
+.dl-fin-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dl-fin label,.dl-fin-lab{display:block;margin:0 0 8px;font:700 12px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9aa1b2}
+.dl-fin-f{position:relative;margin-bottom:20px}
+.dl-fin-f.open{z-index:6}
+.dl-fin input[type=text]{width:100%;height:56px;padding:0 18px;border-radius:14px;border:1px solid #2c303a;background:rgba(21,24,32,.78);color:#f4f5f8;font:500 17px 'DM Sans',sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.dl-fin input[type=text]::placeholder{color:#5c6376}
+.dl-fin input[type=text]:focus,.dl-fin-dd:focus-visible{border-color:#7c86ff;box-shadow:0 0 0 3px rgba(124,134,255,.25)}
+.dl-fin-dd{width:100%;height:56px;padding:0 18px;border-radius:14px;border:1px solid #2c303a;background:rgba(21,24,32,.78);color:#f4f5f8;font:500 17px 'DM Sans',sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;outline:none;transition:border-color .15s}
+.dl-fin-dd:hover{border-color:#4b5163}
+.dl-fin-dd.ph{color:#5c6376}
+.dl-fin-dd svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:#9aa1b2;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.dl-fin-f.open .dl-fin-dd svg{transform:rotate(180deg)}
+.dl-fin-list{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:280px;overflow-y:auto;padding:6px;border-radius:14px;border:1px solid #333847;background:#1a1d26;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);z-index:7;animation:dlIn .15s ease-out}
+.dl-fo{width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#e8eaed;font:500 16px 'DM Sans',sans-serif;cursor:pointer;text-align:left}
+.dl-fo:hover{background:#252a36}
+.dl-fo.on{background:rgba(124,134,255,.16);color:#fff}
+.dl-fo i{width:20px;height:20px;border-radius:6px;border:1.5px solid #4b5163;flex:0 0 auto;display:grid;place-items:center}
+.dl-fo.on i{background:#7c86ff;border-color:#7c86ff}
+.dl-fo i svg{width:12px;height:12px;fill:none;stroke:#0d0f14;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.dl-fo.on i svg{opacity:1}
+.dl-fo.all{font-weight:700;color:#aeb5ff;border-bottom:1px solid #2c303a;border-radius:10px 10px 0 0;margin-bottom:4px}
+.dl-fin-list.single .dl-fo i{display:none}
+.dl-fin-money{position:relative}
+.dl-fin-money span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:500 17px 'DM Sans',sans-serif;color:#9aa1b2;pointer-events:none}
+.dl-fin .dl-fin-money input{padding-left:34px}
+.dl-fo-av{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 40%;flex:0 0 auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.12)}
+.dl-fo-ini{display:grid;place-items:center;background:#2c3140;color:#c9cfdf;font:700 13px 'DM Sans',sans-serif}
+.dl-fo.on .dl-fo-ini{background:#4a52b8;color:#fff}
+.dl-fin-bd{position:fixed;inset:0;z-index:5}
+.dl-fin-add{width:100%;height:56px;border:0;border-radius:14px;background:linear-gradient(180deg,#8791ff,#6b74ee);color:#0d0f14;font:700 16px 'DM Sans',sans-serif;cursor:pointer;transition:filter .15s,transform .1s;margin-top:4px}
+.dl-fin-add:hover{filter:brightness(1.08)}.dl-fin-add:active{transform:scale(.99)}
+.dl-fin-err{margin:0 0 12px;color:#ff8f8f;font-size:14px}
+.dl-fin-sec{margin-top:36px}
+.dl-fin-sec h3{margin:0 0 12px;font:600 18px 'Fraunces',serif;color:#f4f5f8}
+.dl-fin-it{padding:14px 16px;border-radius:14px;border:1px solid #2c303a;background:rgba(21,24,32,.78);margin-bottom:10px}
+.dl-fin-it b{display:block;font:600 16px 'DM Sans',sans-serif;color:#f4f5f8}
+.dl-fin-it-main>span{display:block;margin-top:4px;font-size:13.5px;color:#9aa1b2}
+.dl-fin-it-main b span,.dl-fin-it-top strong span{display:inline;margin:0;font:inherit;color:inherit}
+.dl-fin-it.editing{border-color:#7c86ff;box-shadow:0 0 0 3px rgba(124,134,255,.22)}
+.dl-fin-it-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dl-fin-it-top strong{font:700 18px 'DM Sans',sans-serif;color:#f4f5f8;white-space:nowrap}
+.dl-fin-it-bar{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #2c303a}
+.dl-fin-sp{flex:1}
+.dl-fin-ib{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #2c303a;background:#1a1d26;color:#c9cfdf;font:600 13px 'DM Sans',sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.dl-fin-ib:hover{background:#252a36;border-color:#4b5163;color:#fff}
+.dl-fin-ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.dl-fin-ib.chev.on svg{transform:rotate(180deg)}
+.dl-fin-ib.del:hover{border-color:#ff7a7a;color:#ff9c9c}
+.dl-fin-ib.del.arm{background:#5a1f26;border-color:#ff7a7a;color:#ffd5d5}
+.dl-fin-ib:focus-visible,.dl-fin-cancel:focus-visible{outline:2.5px solid #7c86ff;outline-offset:2px}
+.dl-fin-who{margin-top:10px;padding:10px;border-radius:12px;background:rgba(10,12,18,.5);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;animation:dlIn .18s ease-out}
+.dl-fin-each{grid-column:1/-1;font:700 12px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#aeb5ff;padding:0 2px 4px}
+.dl-fin-pp{display:flex;align-items:center;gap:10px;font:500 14px 'DM Sans',sans-serif;color:#e8eaed;min-height:36px}
+.dl-fin-pp span:last-child{margin:0;font-size:14px;color:#e8eaed;display:inline}
+.dl-fin-row{display:flex;gap:10px;margin-top:4px}
+.dl-fin-row .dl-fin-add{margin-top:0;flex:1}
+.dl-fin-cancel{height:56px;padding:0 22px;border-radius:14px;border:1px solid #3a3f4f;background:rgba(21,24,32,.78);color:#e8eaed;font:700 15px 'DM Sans',sans-serif;cursor:pointer}
+.dl-fin-cancel:hover{background:#252a36}
+.dl-fin-sh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.dl-fin-sh h3{margin:0;flex:1}
+.dl-fin-sh span{font:600 13px 'DM Sans',sans-serif;color:#9aa1b2}
+.dl-fin-sh .dl-fin-tot{color:#aeb5ff}
+.dl-fin-empty{color:#5c6376;font-size:14px}
+.dl-couples{margin-top:16px;padding:10px;border-radius:20px;background:linear-gradient(180deg,rgba(214,120,110,.18),rgba(200,146,47,.16));border:1.5px solid rgba(169,74,37,.5)}
+.dl-couples-h{display:flex;align-items:center;gap:8px;padding:2px 6px 10px;font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+.dl-heart{width:18px;height:18px;fill:#c8493f;stroke:none;flex:0 0 auto}
+.dl-mem .dl-heart{margin-left:auto}
+.dl-bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:stretch;gap:10px;padding:10px;border-radius:24px;max-width:calc(100% - 32px);z-index:6}
+.dl-drive{flex:0 0 auto;min-height:58px;border-radius:16px;padding:0 20px;max-width:230px;text-align:left;line-height:1.2}
+.dl-days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.dl-day{flex:0 0 auto;min-width:84px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(46,35,24,.22);background:#fffaf0;color:var(--ink);cursor:pointer;padding:4px 8px;font-family:'DM Sans',sans-serif}
+.dl-day:hover{background:#fff}
+.dl-day .dl-dow{font:600 10.5px 'DM Sans',sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.dl-day b{font:700 15px 'DM Sans',sans-serif}
+.dl-day small{font:500 10.5px 'DM Sans',sans-serif;color:var(--muted);max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-day.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.dl-day.on .dl-dow,.dl-day.on small{color:rgba(255,255,255,.9)}
+.dl-day.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.dl-day.done .dl-dow,.dl-day.done small{color:rgba(255,255,255,.9)}
+.dl-day:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.dl-tr{position:absolute;right:20px;top:20px;display:flex;gap:8px;z-index:6}
+.dl-tr .dl-btn{min-height:52px;border-radius:16px;background:rgba(247,239,221,.92)}
+.dl-detail{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);width:min(780px,calc(100% - 32px));padding:16px 18px;z-index:6;border-radius:22px}
+.dl-detail-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dl-daynum{font:700 12px 'DM Sans',sans-serif;letter-spacing:.2em;color:var(--rust);text-transform:uppercase}
+.dl-h2{margin:4px 0 0;font:700 26px/1.1 'Fraunces',serif;letter-spacing:-.01em}
+.dl-tag{margin:8px 0 0;font-size:14px;line-height:1.45;color:#43352a}
+.dl-drive-note{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:rgba(42,106,110,.12);border:1px solid rgba(42,106,110,.3);font-size:13px}
+.dl-hl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:12px 0 0;padding:0}
+.dl-hl3 li{font-size:13px;line-height:1.4;padding:10px 12px;border-radius:12px;background:rgba(46,35,24,.06)}
+.dl-iconbtn{min-width:44px;padding:0}
+
+.dl-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.dl-tool{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 6px 8px;border-radius:18px;border:2px solid var(--ink);background:#fffaf0;cursor:pointer;box-shadow:0 3px 0 var(--ink);font-family:'DM Sans',sans-serif;color:var(--ink)}
+.dl-tool:hover{background:#fff}
+.dl-tool.on{background:#fff;box-shadow:0 1px 0 var(--ink);transform:translateY(2px);outline:3px solid var(--gold);outline-offset:1px}
+.dl-logo{width:100%;height:44px;display:grid;place-items:center}
+.dl-logo img{max-width:80%;max-height:44px;object-fit:contain;display:block}
+.dl-toolt{font-size:12.5px;font-weight:700;line-height:1.1;text-align:center}
+
+.dl-tool:hover{background:#fff}
+
+
+
+.dl-tool:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.dl-pan{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:12px}
+.dl-pan .dl-tag{margin:0}.dl-pn{margin:0;font-size:14px;line-height:1.45}
+.dl-pan a.dl-btn{text-decoration:none}
+.dl-cars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dl-rcar{padding:12px 14px;border-radius:14px;background:rgba(255,250,240,.9);border:1.5px solid rgba(46,35,24,.25);display:flex;flex-direction:column;gap:6px}
+.dl-rcar h4 small{font:600 12px "DM Sans",sans-serif;color:var(--muted);margin-left:4px}
+.dl-rcar h4{display:flex;align-items:center;margin:0 0 2px;font:700 17px 'Fraunces',serif}
+.dl-rcar div{display:flex;flex-direction:column;font:500 12px 'DM Sans',sans-serif}
+.dl-rcar span{color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+.dl-rcar b{font:700 14px 'DM Sans',sans-serif}
+.dl-carpic{display:flex;flex-direction:column;gap:6px}
+.dl-carpic>img,.dl-ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(46,35,24,.25);display:grid;place-items:center;background:rgba(46,35,24,.06);font:600 12px 'DM Sans',sans-serif;color:var(--muted)}
+.dl-ph{border-style:dashed}
+.dl-carpic span{display:flex;align-items:center;gap:8px;font:600 12px 'DM Sans',sans-serif;color:var(--muted)}
+@container dl (max-width:760px){.dl-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.dl-hl3{grid-template-columns:1fr}.dl-brand{display:none}.dl-detail{bottom:120px}}
+</style>
+</helmet>
+<div class="dl-root">
+
+<div class="dl-map">
+<img class="dl-bg" src="./assets/relief-map.jpg" alt="" aria-hidden="true" draggable="false">
+<div class="{{stageCls}}" style="{{stageStyle}}">
+<img class="dl-relief" src="./assets/relief-map.jpg" alt="Shaded relief map of Nevada, California, Arizona and Utah" draggable="false">
+<svg class="{{ovCls}}" viewBox="-140 -110 1290 1100" role="img" aria-label="Illustrated road map with the trip stops">
+<defs>
+<g id="s-peak"><path d="M-13,0 L-2,-22 L3,-14 L7,-20 L15,0Z" fill="#b9a789" stroke="#2e2318" stroke-width="1.6" stroke-linejoin="round"></path><path d="M-5.5,-11 L-2,-22 L1,-16 L-1,-14 L-3,-16Z M6,-12 L7,-20 L9.5,-14 L7.5,-13Z" fill="#fbf6e8" stroke="#2e2318" stroke-width=".8"></path></g>
+<g id="s-dome"><path d="M-12,0 L-12,-14 Q-12,-26 0,-28 L5,-23 L5,0Z" fill="#cfc3aa" stroke="#2e2318" stroke-width="1.6" stroke-linejoin="round"></path><path d="M-3,-26 L-3,0" stroke="#2e2318" stroke-width=".8" opacity=".55"></path><path d="M5,0 L16,0 L10,-8 L5,-8Z" fill="#8a9a5b" stroke="#2e2318" stroke-width="1.2"></path></g>
+<g id="s-gg"><path d="M-34,0 L34,0" stroke="#2e2318" stroke-width="3"></path><rect x="-14.5" y="-30" width="4" height="32" fill="#c0432a" stroke="#2e2318" stroke-width="1.2"></rect><rect x="10.5" y="-30" width="4" height="32" fill="#c0432a" stroke="#2e2318" stroke-width="1.2"></rect><path d="M-34,-3 Q-24,-28 -12.5,-28 Q0,-6 12.5,-28 Q24,-28 34,-3" fill="none" stroke="#2e2318" stroke-width="1.6"></path><path d="M-6,-12 V0 M0,-8 V0 M6,-12 V0 M-22,-14 V0 M22,-14 V0" stroke="#2e2318" stroke-width=".8"></path><path d="M-30,8 q4,-4 8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0" fill="none" stroke="#1f5a60" stroke-width="1.3"></path></g>
+<g id="s-strip"><rect x="-1.2" y="-36" width="2.4" height="36" fill="#cfc3aa" stroke="#2e2318" stroke-width="1"></rect><ellipse cx="0" cy="-27" rx="5" ry="2.6" fill="#f6edd8" stroke="#2e2318" stroke-width="1.2"></ellipse><path d="M-30,0 L-19,-17 L-8,0Z" fill="#2a6a6e" stroke="#2e2318" stroke-width="1.3"></path><rect x="7" y="-20" width="8" height="20" fill="#e3d2a8" stroke="#2e2318" stroke-width="1.2"></rect><rect x="17" y="-13" width="7" height="13" fill="#d8bf86" stroke="#2e2318" stroke-width="1.2"></rect><circle cx="31" cy="-8" r="8" fill="#c8922f" stroke="#2e2318" stroke-width="1.2"></circle><path d="M-34,0 H40" stroke="#2e2318" stroke-width="1.6"></path></g>
+<g id="s-canyon"><path d="M-22,-14 L-8,2 L0,-4 L10,6 L22,-14 L22,10 L-22,10Z" fill="#c4683a" stroke="#2e2318" stroke-width="1.5" stroke-linejoin="round"></path><path d="M-18,-8 L-8,5 L0,0 L10,9 L18,-8" fill="none" stroke="#f0c27d" stroke-width="2"></path><path d="M-12,2 L-8,8 L0,3 L10,10" fill="none" stroke="#7a2f1b" stroke-width="1.2"></path></g>
+<g id="s-buttes"><path d="M-22,0 L-19,-14 L-9,-14 L-6,0Z" fill="#c4683a" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"></path><path d="M-2,0 L1,-20 L8,-20 L11,0Z" fill="#b5562a" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"></path><path d="M14,0 L16,-11 L23,-11 L25,0Z" fill="#c4683a" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"></path></g>
+<g id="s-arch"><path d="M-14,0 L-14,-4 Q-14,-20 0,-20 Q14,-20 14,-4 L14,0 L8,0 L8,-4 Q8,-12 0,-12 Q-8,-12 -8,-4 L-8,0Z" fill="#c4683a" stroke="#2e2318" stroke-width="1.5" stroke-linejoin="round"></path></g>
+<g id="s-hoodoo"><path d="M-14,0 L-12,-14 L-9,-12 L-8,0Z M-5,0 L-4,-22 L0,-20 L2,0Z M6,0 L8,-16 L12,-13 L13,0Z" fill="#d98a52" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"></path></g>
+<g id="s-zion"><path d="M-20,0 L-20,-22 L-6,-22 L-4,0Z M4,0 L6,-22 L20,-22 L20,0Z" fill="#c4683a" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"></path><path d="M-4,0 L4,0" stroke="#2a6a6e" stroke-width="2"></path></g>
+<g id="s-sag"><path d="M-2,0 V-24 Q-2,-28 0,-28 Q2,-28 2,-24 V0Z M-2,-10 H-8 Q-10,-10 -10,-13 V-20 M2,-14 H8 Q10,-14 10,-17 V-22" fill="#6b8a43" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"></path></g>
+<g id="s-jt"><path d="M0,0 V-12 M0,-8 L-8,-15 M0,-10 L7,-18 M0,-12 L1,-22" fill="none" stroke="#2e2318" stroke-width="2.6" stroke-linecap="round"></path><circle cx="-8" cy="-16" r="3.4" fill="#6b8a43" stroke="#2e2318" stroke-width="1"></circle><circle cx="7" cy="-19" r="3.4" fill="#6b8a43" stroke="#2e2318" stroke-width="1"></circle><circle cx="1" cy="-23" r="3.4" fill="#6b8a43" stroke="#2e2318" stroke-width="1"></circle></g>
+<g id="s-dam"><path d="M-14,-10 Q0,-16 14,-10 L14,2 Q0,-4 -14,2Z" fill="#cfc3aa" stroke="#2e2318" stroke-width="1.5" stroke-linejoin="round"></path><path d="M-14,2 Q0,-4 14,2" fill="none" stroke="#1f5a60" stroke-width="2.5"></path></g>
+<g id="s-salt"><path d="M-12,-4 L-5,-9 L3,-7 L9,-10 L14,-3 L8,2 L-1,3 L-9,2Z" fill="#fbf6e8" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"></path><path d="M-4,-8 L-1,3 M3,-7 L1,3 M9,-10 L6,1" stroke="#2e2318" stroke-width=".8" opacity=".5"></path></g>
+<g id="s-city"><circle r="5" fill="#f6edd8" stroke="#2e2318" stroke-width="2.2"></circle><circle r="1.8" fill="#2e2318"></circle></g>
+<g id="s-lv"><rect x="-2" y="-46" width="4" height="46" fill="#cfc3aa" stroke="#2e2318" stroke-width="1.2"/><ellipse cx="0" cy="-36" rx="8" ry="3.6" fill="#f6edd8" stroke="#2e2318" stroke-width="1.3"/><path d="M-34,0 L-21,-22 L-8,0Z" fill="#2a6a6e" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"/><rect x="9" y="-28" width="11" height="28" fill="#e3d2a8" stroke="#2e2318" stroke-width="1.3"/><rect x="22" y="-18" width="9" height="18" fill="#d8bf86" stroke="#2e2318" stroke-width="1.3"/><rect x="12" y="-24" width="2" height="3" fill="#c8922f"/><rect x="16" y="-18" width="2" height="3" fill="#c8922f"/><rect x="-28" y="-50" width="11" height="11" rx="2.5" fill="#fffaf0" stroke="#2e2318" stroke-width="1.3" transform="rotate(-14 -22 -44)"/><circle cx="-25" cy="-47" r="1.2" fill="#2e2318"/><circle cx="-20" cy="-42" r="1.2" fill="#2e2318"/><path d="M-38,0 H36" stroke="#2e2318" stroke-width="1.6"/></g>
+<g id="s-dv"><path d="M-28,0 Q-16,-16 -4,-5 Q10,-18 28,0Z" fill="#e3bd7c" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"/><path d="M-4,-5 Q4,-2 10,-8" fill="none" stroke="#b5562a" stroke-width="1" opacity=".6"/><circle cx="10" cy="-30" r="8" fill="#f2b640" stroke="#2e2318" stroke-width="1.4"/><path d="M10,-43 V-40 M10,-20 V-17 M23,-30 H20 M-3,-30 H0 M19,-39 l-2,2 M1,-39 l2,2 M19,-21 l-2,-2 M1,-21 l2,-2" stroke="#2e2318" stroke-width="1.3" stroke-linecap="round"/><rect x="-26" y="-32" width="5" height="22" rx="2.5" fill="#fffaf0" stroke="#2e2318" stroke-width="1.2"/><circle cx="-23.5" cy="-9" r="4" fill="#c0432a" stroke="#2e2318" stroke-width="1.2"/><rect x="-24.5" y="-20" width="2" height="11" fill="#c0432a"/></g>
+<g id="s-sb"><path d="M-28,0 L-10,-32 L-2,-22 L8,-38 L28,0Z" fill="#b9a789" stroke="#2e2318" stroke-width="1.5" stroke-linejoin="round"/><path d="M-14,-24 L-10,-32 L-6,-26 L-9,-24Z M3,-28 L8,-38 L13,-28 L10,-26 L8,-28 L5,-26Z" fill="#fbf6e8" stroke="#2e2318" stroke-width=".9"/><path d="M26,0 Q24,-12 28,-22" fill="none" stroke="#2e2318" stroke-width="2.6" stroke-linecap="round"/><path d="M28,-22 q-8,-6 -14,-1 M28,-22 q8,-7 14,-2 M28,-22 q-3,-8 -9,-10 M28,-22 q4,-8 10,-9" fill="none" stroke="#4f7a3a" stroke-width="2.6" stroke-linecap="round"/></g>
+<g id="s-hw"><path d="M-36,0 Q-16,-18 0,-12 Q18,-20 36,0Z" fill="#b8a56e" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"/><path d="M-26,-8 V-3 M-14,-12 V-6 M0,-12 V-6 M12,-13 V-7 M24,-9 V-3" stroke="#2e2318" stroke-width="1"/><text x="0" y="-14" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="9.5" letter-spacing="1.3" fill="#fffaf0" stroke="#2e2318" stroke-width=".9" paint-order="stroke">HOLLYWOOD</text></g>
+<g id="s-jt2"><ellipse cx="-17" cy="-3" rx="11" ry="7" fill="#cdb79a" stroke="#2e2318" stroke-width="1.3"/><ellipse cx="19" cy="-2" rx="9" ry="6" fill="#c3ac8e" stroke="#2e2318" stroke-width="1.3"/><path d="M0,0 V-16 M0,-13 L-10,-24 M0,-18 L10,-28 M0,-22 L1,-38" fill="none" stroke="#2e2318" stroke-width="4.4" stroke-linecap="round"/><path d="M0,0 V-16 M0,-13 L-10,-24 M0,-18 L10,-28 M0,-22 L1,-38" fill="none" stroke="#a08a52" stroke-width="2" stroke-linecap="round"/><path d="M-10,-24 l-5,-4 M-10,-24 l-6,0 M-10,-24 l-4,5 M-10,-24 l0,-7 M10,-28 l5,-4 M10,-28 l6,1 M10,-28 l4,5 M10,-28 l0,-7 M1,-38 l-5,-4 M1,-38 l6,-4 M1,-38 l0,-8 M1,-38 l-7,1 M1,-38 l7,1" fill="none" stroke="#4f7a3a" stroke-width="1.7" stroke-linecap="round"/><path d="M29,0 V-14 Q29,-18 32,-18 Q35,-18 35,-14 V0Z M29,-8 H25 Q23,-8 23,-11 V-15" fill="#6b8a43" stroke="#2e2318" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g id="s-redwood"><rect x="-3" y="-9" width="6" height="9" fill="#8a5a3a" stroke="#2e2318" stroke-width="1.2"/><path d="M-13,-9 L0,-28 L13,-9Z M-10,-22 L0,-42 L10,-22Z" fill="#3f6b3a" stroke="#2e2318" stroke-width="1.3" stroke-linejoin="round"/></g>
+<g id="s-sail"><path d="M-14,0 Q0,7 14,0 L9,-6 H-9Z" fill="#fffaf0" stroke="#2e2318" stroke-width="1.3" stroke-linejoin="round"/><path d="M0,-7 V-30 L12,-9Z" fill="#fffaf0" stroke="#2e2318" stroke-width="1.3" stroke-linejoin="round"/><path d="M-2,-9 V-22 L-10,-9Z" fill="#e3bd7c" stroke="#2e2318" stroke-width="1.2" stroke-linejoin="round"/><path d="M-20,5 q4,-3 8,0 t8,0 t8,0 t8,0 t8,0" fill="none" stroke="#1f5a60" stroke-width="1.3"/></g>
+<g id="s-man"><path d="M-14,0 H14 M-10,0 V-6 H10 V0" fill="none" stroke="#2e2318" stroke-width="1.6"/><path d="M0,-6 V-24 M-9,-30 L0,-22 L9,-30 M0,-24 L-4,-14 M0,-24 L4,-14" fill="none" stroke="#2e2318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-27" r="3" fill="#f6edd8" stroke="#2e2318" stroke-width="1.4"/><path d="M-16,-2 q-3,-8 2,-12 q0,6 4,6 M16,-2 q3,-8 -2,-12 q0,6 -4,6" fill="#e8832a" stroke="#2e2318" stroke-width="1"/></g>
+<g id="s-ufo"><ellipse cx="0" cy="-22" rx="16" ry="5.5" fill="#cfd5c2" stroke="#2e2318" stroke-width="1.4"/><path d="M-7,-24 Q0,-36 7,-24Z" fill="#9bd0c8" stroke="#2e2318" stroke-width="1.3"/><path d="M-9,-17 L-16,0 H16 L9,-17Z" fill="#f2e6a0" opacity=".65"/><circle cx="-9" cy="-21" r="1.4" fill="#c8922f"/><circle cx="0" cy="-20" r="1.4" fill="#c8922f"/><circle cx="9" cy="-21" r="1.4" fill="#c8922f"/><path d="M-26,-34 l1.5,3.5 3.5,1.5 -3.5,1.5 -1.5,3.5 -1.5,-3.5 -3.5,-1.5 3.5,-1.5z" fill="#f6edd8" stroke="#2e2318" stroke-width=".8"/></g>
+<g id="s-bison"><path d="M-17,0 V-9 Q-18,-20 -6,-20 Q0,-23 5,-18 L13,-15 Q18,-11 15,-5 V0 H12 V-5 H8 V0 H5 V-6 H-9 V0 H-12 V-5 H-14 V0Z" fill="#7a553a" stroke="#2e2318" stroke-width="1.3" stroke-linejoin="round"/><path d="M13,-15 L17,-19 M14,-12 L18,-13" stroke="#2e2318" stroke-width="1.4" stroke-linecap="round"/></g>
+<g id="s-ski"><circle cx="0" cy="-16" r="13" fill="#e8f1f4" stroke="#2e2318" stroke-width="1.3"/><path d="M0,-27 V-5 M-9.5,-21.5 L9.5,-10.5 M-9.5,-10.5 L9.5,-21.5" stroke="#2a6a6e" stroke-width="1.8" stroke-linecap="round"/></g>
+<g id="s-sedona"><path d="M-24,0 L-22,-10 Q-20,-20 -12,-20 Q-4,-20 -3,-10 L-1,0Z" fill="#c4683a" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"/><path d="M-2,0 L0,-18 Q2,-30 11,-30 Q19,-30 19,-16 L22,0Z" fill="#b5562a" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"/><path d="M-20,-8 H-4 M1,-12 H20 M0,-20 H19" stroke="#f0c27d" stroke-width="1.3"/><path d="M24,0 q3,-10 9,0Z" fill="#6b8a43" stroke="#2e2318" stroke-width="1"/></g>
+<g id="s-bridge"><path d="M-26,-12 H26" stroke="#2e2318" stroke-width="3"/><path d="M-26,0 V-12 M26,0 V-12" stroke="#2e2318" stroke-width="2"/><path d="M-26,0 Q-17,-12 -8,0 M-8,0 Q0,-12 8,0 M8,0 Q17,-12 26,0" fill="#e3d2a8" stroke="#2e2318" stroke-width="1.5"/><path d="M-20,-12 V-20 M-6,-12 V-20 M6,-12 V-20 M20,-12 V-20" stroke="#2e2318" stroke-width="1.6"/><path d="M-30,6 q4,-3 8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t6,0" fill="none" stroke="#1f5a60" stroke-width="1.3"/></g>
+<g id="s-hat"><path d="M-18,-4 Q0,2 18,-4 Q10,-6 8,-12 Q4,-20 0,-14 Q-4,-20 -8,-12 Q-10,-6 -18,-4Z" fill="#b5834a" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"/><path d="M-8,-9 Q0,-6 8,-9" fill="none" stroke="#2e2318" stroke-width="1.2"/></g>
+<g id="s-wine"><path d="M-8,-26 H8 Q9,-10 0,-8 Q-9,-10 -8,-26Z" fill="#fffaf0" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"/><path d="M-8.4,-18 Q0,-14 8.4,-18 Q7,-10 0,-8 Q-7,-10 -8.4,-18Z" fill="#8a2a4a"/><path d="M0,-8 V-1 M-6,0 H6" stroke="#2e2318" stroke-width="1.6" stroke-linecap="round"/></g>
+<g id="s-town"><circle r="3.2" fill="#2e2318"></circle></g>
+<g id="s-compass"><circle r="52" fill="rgba(246,237,216,.55)" stroke="#2e2318" stroke-width="1.6"></circle><circle r="40" fill="none" stroke="#2e2318" stroke-width=".8"></circle><path d="M0,-50 L7,-7 L50,0 L7,7 L0,50 L-7,7 L-50,0 L-7,-7Z" fill="#f6edd8" stroke="#2e2318" stroke-width="1.4" stroke-linejoin="round"></path><path d="M0,-50 L7,-7 L0,0Z M0,50 L-7,7 L0,0Z M50,0 L7,7 L0,0Z M-50,0 L-7,-7 L0,0Z" fill="#2e2318"></path><path d="M0,-50 L-7,-7 L0,0Z" fill="#a94a25"></path><text y="-60" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="17" fill="#2e2318">N</text></g>
+</defs>
+
+<g fill="none" stroke="#2e2318" stroke-width="1" opacity=".26" stroke-dasharray="1.5 5">
+<path d="M166.4,-84 V974 M294.4,-84 V974 M422.4,-84 V974 M550.4,-84 V974 M678.4,-84 V974 M806.4,-84 V974 M934.4,-84 V974"></path>
+<path d="M-114,8 H1124 M-114,168 H1124 M-114,328 H1124 M-114,488 H1124 M-114,648 H1124 M-114,808 H1124"></path>
+</g>
+<rect x="-128" y="-98" width="1266" height="1086" fill="none" stroke="#2e2318" stroke-width="2.4" opacity=".7"></rect>
+<rect x="-114" y="-84" width="1238" height="1058" fill="none" stroke="#2e2318" stroke-width="1" opacity=".6"></rect>
+<g font-family="DM Sans,sans-serif" font-size="11" font-weight="700" fill="#2e2318" opacity=".6" text-anchor="middle">
+<text x="166" y="-70">122°W</text><text x="294" y="-70">120°</text><text x="422" y="-70">118°</text><text x="550" y="-70">116°</text><text x="678" y="-70">114°</text><text x="806" y="-70">112°</text><text x="934" y="-70">110°</text>
+<text x="166" y="966">122°W</text><text x="294" y="966">120°</text><text x="422" y="966">118°</text><text x="550" y="966">116°</text><text x="678" y="966">114°</text><text x="806" y="966">112°</text><text x="934" y="966">110°</text>
+<text x="-100" y="12">42°N</text><text x="-100" y="172">40°</text><text x="-100" y="332">38°</text><text x="-100" y="492">36°</text><text x="-100" y="652">34°</text><text x="-100" y="812">32°</text>
+<text x="1100" y="12">42°N</text><text x="1100" y="172">40°</text><text x="1100" y="332">38°</text><text x="1100" y="492">36°</text><text x="1100" y="652">34°</text><text x="1100" y="812">32°</text>
+</g>
+
+<g fill="none" stroke="#2e2318" stroke-width="1.7" stroke-dasharray="8 4 1.5 4" stroke-linejoin="round" opacity=".7">
+<path d="M25,8 L294,8 L294,248 L638,568 L640,580 L660,636 L640,680 L646,728 L632,750 L479,766 L462,712 L403,672 L397,668 L390,648 L352,640 L314,616 L264,612 L253,602 L253,560 L239,538 L212,514 L173,468 L173,440 L179,424 L166,412 L134,368 L134,344 L102,328 L98,304 L58,252 L51,212 L13,133 L26,104 L29,84 L26,28 Z"></path>
+<path d="M294,8 L676,8 L676,473 L631,486 L642,552 L638,568"></path>
+<path d="M676,8 L867,8 L867,88 L995,88 L995,408 L676,408"></path>
+<path d="M676,408 L995,408 L995,862 L866,862 L627,768 L632,750"></path>
+</g>
+<path d="M134,344 L145,335 L152,340 L150,352 L160,362 L170,372 L166,374 L155,366 L147,360 L140,350Z" fill="none"></path>
+
+<g aria-hidden="true">
+<text class="dl-st" x="480" y="190" text-anchor="middle" font-size="54">NEVADA</text>
+<text class="dl-st" x="215" y="480" text-anchor="middle" font-size="44" transform="rotate(62 215 480)">CALIFORNIA</text>
+<text class="dl-st" x="860" y="640" text-anchor="middle" font-size="54">ARIZONA</text>
+<text class="dl-st" x="800" y="250" text-anchor="middle" font-size="54">UTAH</text>
+<text class="dl-nb" x="200" y="-50" text-anchor="middle" font-size="26">OREGON</text>
+<text class="dl-nb" x="560" y="-50" text-anchor="middle" font-size="26">IDAHO</text>
+<text class="dl-nb" x="1020" y="50" text-anchor="middle" font-size="22">WYOMING</text>
+<text class="dl-nb" x="760" y="935" text-anchor="middle" font-size="26">MEXICO</text>
+<text class="dl-wt" x="100" y="560" text-anchor="middle" font-size="30" transform="rotate(52 100 560)" style="letter-spacing: .3em; opacity: .75">PACIFIC OCEAN</text>
+</g>
+
+<use href="#s-compass" transform="translate(30 850) scale(1.1)"></use>
+<g transform="translate(-100 950)" font-family="DM Sans,sans-serif" font-size="11" font-weight="700" fill="#2e2318">
+<path d="M0,0 H116 M0,-4 V4 M58,-3 V3 M116,-4 V4" stroke="#2e2318" stroke-width="1.6" fill="none"></path>
+<text x="0" y="-9" text-anchor="middle">0</text><text x="58" y="-9" text-anchor="middle">50</text><text x="116" y="-9" text-anchor="middle">100 mi</text>
+</g>
+
+<path class="dl-spur" d="M468,639 C448,630 426,640 409,644"></path>
+<path class="dl-route-base" d="{{routeD}}"></path>
+<path class="dl-route-case" d="{{routeD}}" pathLength="100" style="{{doneDash}}"></path>
+<path class="dl-route-done" d="{{routeD}}" pathLength="100" style="{{doneDash}}"></path>
+
+<g class="dl-lm">
+<g transform="translate(88 340) scale(1.15)"><title>Golden Gate Bridge · San Francisco</title><use href="#s-gg"></use></g>
+<g transform="translate(62 82) scale(1.1)"><title>Redwood National &amp; State Parks · the tallest trees on Earth</title><use href="#s-redwood"></use></g>
+<g transform="translate(155 64) scale(1.1)"><title>Mt. Shasta · a 14,179 ft volcano</title><use href="#s-peak"></use></g>
+<g class="dl-minor" transform="translate(150 286) scale(1)"><title>Napa Valley · wine country</title><use href="#s-wine"></use></g>
+<g transform="translate(292 246) scale(1.2)"><title>Lake Tahoe · alpine lake, beaches and ski resorts</title><use href="#s-sail"></use></g>
+<g transform="translate(348 384) scale(1.1)"><title>Yosemite · granite cliffs and waterfalls</title><use href="#s-dome"></use></g>
+<g transform="translate(346 124) scale(1)"><title>Black Rock Desert · where Burning Man happens</title><use href="#s-man"></use></g>
+<g transform="translate(545 350) scale(1)"><title>Extraterrestrial Highway · Area 51 country</title><use href="#s-ufo"></use></g>
+<g class="dl-minor" transform="translate(659 252) scale(1)"><title>Wheeler Peak · Great Basin National Park</title><use href="#s-peak"></use></g>
+<g transform="translate(772 100) scale(1)"><title>Antelope Island · bison herd on the Great Salt Lake</title><use href="#s-bison"></use></g>
+<g class="dl-minor" transform="translate(866 144) scale(1)"><title>Park City · world-class skiing</title><use href="#s-ski"></use></g>
+<g transform="translate(966 292) scale(1.1)"><title>Arches National Park · Delicate Arch</title><use href="#s-arch"></use></g>
+<g transform="translate(742 392) scale(1.1)"><title>Zion National Park · slot canyons and sandstone cliffs</title><use href="#s-zion"></use></g>
+<g class="dl-minor" transform="translate(800 368) scale(1)"><title>Bryce Canyon · forests of hoodoos</title><use href="#s-hoodoo"></use></g>
+<g transform="translate(929 416) scale(1.15)"><title>Monument Valley · iconic sandstone buttes</title><use href="#s-buttes"></use></g>
+<g transform="translate(800 482) scale(1.25)"><title>Grand Canyon · 277 miles long</title><use href="#s-canyon"></use></g>
+<g transform="translate(822 594) scale(1)"><title>Sedona · red rock country</title><use href="#s-sedona"></use></g>
+<g transform="translate(838 768) scale(1.5)"><title>Saguaro National Park · giant cacti</title><use href="#s-sag"></use></g>
+<g transform="translate(656 614) scale(1)"><title>Lake Havasu City · London Bridge</title><use href="#s-bridge"></use></g>
+<g class="dl-minor" transform="translate(930 834) scale(1)"><title>Tombstone · Old West town</title><use href="#s-hat"></use></g>
+<g class="dl-minor" transform="translate(520 488) scale(1)"><title>Badwater Basin salt flats</title><use href="#s-salt"></use></g>
+<g class="dl-minor" transform="translate(648 502) scale(1)"><title>Hoover Dam</title><use href="#s-dam"></use></g>
+<g class="dl-minor" transform="translate(836 546) scale(1)"><title>San Francisco Peaks · Flagstaff</title><use href="#s-peak"></use></g>
+<g class="dl-minor" transform="translate(770 750) scale(1)"><title></title><use href="#s-sag"></use></g>
+<g class="dl-minor" transform="translate(900 776) scale(1)"><title></title><use href="#s-sag"></use></g>
+<g transform="translate(812 107) scale(1)"><title>Salt Lake City</title><use href="#s-city"></use></g>
+<g transform="translate(800 692) scale(1)"><title>Phoenix</title><use href="#s-city"></use></g>
+<g class="dl-minor" transform="translate(318 205) scale(1)"><title>Reno</title><use href="#s-town"></use></g>
+<g class="dl-minor" transform="translate(200 281) scale(1)"><title>Sacramento</title><use href="#s-town"></use></g>
+<g class="dl-minor" transform="translate(319 430) scale(1)"><title>Fresno</title><use href="#s-town"></use></g>
+<g class="dl-minor" transform="translate(357 538) scale(1)"><title>Bakersfield</title><use href="#s-town"></use></g>
+<g class="dl-minor" transform="translate(870 790) scale(1)"><title>Tucson</title><use href="#s-town"></use></g>
+<g class="dl-minor" transform="translate(479 766) scale(1)"><title>San Diego</title><use href="#s-town"></use></g>
+<text class="dl-t" transform="translate(88 366)" text-anchor="middle" font-size="15">San Francisco</text>
+<text class="dl-t dl-minor" transform="translate(88 382)" text-anchor="middle" font-size="11">Golden Gate Bridge</text>
+<text class="dl-t" transform="translate(62 104)" text-anchor="middle" font-size="12">Redwoods</text>
+<text class="dl-t" transform="translate(155 86)" text-anchor="middle" font-size="13">Mt. Shasta</text>
+<text class="dl-t dl-minor" transform="translate(150 306)" text-anchor="middle" font-size="11">Napa</text>
+<text class="dl-t dl-wt" transform="translate(278 262)" text-anchor="end" font-size="13">Lake Tahoe</text>
+<text class="dl-t" transform="translate(348 404)" text-anchor="middle" font-size="12">Yosemite</text>
+<text class="dl-t" transform="translate(346 144)" text-anchor="middle" font-size="12">Black Rock Desert</text>
+<text class="dl-t" transform="translate(545 372)" text-anchor="middle" font-size="12">Area 51 country</text>
+<text class="dl-t" transform="translate(632 552)" text-anchor="start" font-size="19">Las Vegas</text>
+<text class="dl-t" transform="translate(470 440)" text-anchor="end" font-size="15">Death Valley</text>
+<text class="dl-t dl-minor" transform="translate(532 510)" text-anchor="start" font-size="11">Badwater · −282 ft</text>
+<text class="dl-t dl-minor" transform="translate(660 524)" text-anchor="start" font-size="11">Hoover Dam</text>
+<text class="dl-t" transform="translate(800 514)" text-anchor="middle" font-size="14">Grand Canyon</text>
+<text class="dl-t" transform="translate(929 440)" text-anchor="middle" font-size="12">Monument Valley</text>
+<text class="dl-t" transform="translate(966 314)" text-anchor="middle" font-size="12">Arches</text>
+<text class="dl-t" transform="translate(742 412)" text-anchor="middle" font-size="12">Zion</text>
+<text class="dl-t dl-minor" transform="translate(800 388)" text-anchor="middle" font-size="12">Bryce Canyon</text>
+<text class="dl-t dl-minor" transform="translate(659 272)" text-anchor="middle" font-size="11">Wheeler Peak</text>
+<text class="dl-t dl-minor" transform="translate(836 566)" text-anchor="middle" font-size="12">Flagstaff</text>
+<text class="dl-t" transform="translate(822 614)" text-anchor="middle" font-size="12">Sedona</text>
+<text class="dl-t" transform="translate(824 104)" text-anchor="start" font-size="14">Salt Lake City</text>
+<text class="dl-t dl-wt" transform="translate(771 62)" text-anchor="middle" font-size="13">Great Salt Lake</text>
+<text class="dl-t dl-minor" transform="translate(866 164)" text-anchor="middle" font-size="11">Park City</text>
+<text class="dl-t" transform="translate(812 696)" text-anchor="start" font-size="14">Phoenix</text>
+<text class="dl-t" transform="translate(838 790)" text-anchor="middle" font-size="12">Saguaro NP</text>
+<text class="dl-t dl-minor" transform="translate(884 810)" text-anchor="start" font-size="12">Tucson</text>
+<text class="dl-t" transform="translate(656 636)" text-anchor="middle" font-size="11">Lake Havasu</text>
+<text class="dl-t dl-minor" transform="translate(930 854)" text-anchor="middle" font-size="11">Tombstone</text>
+<text class="dl-t" transform="translate(398 654)" text-anchor="end" font-size="15">Los Angeles</text>
+<text class="dl-t dl-minor" transform="translate(468 772)" text-anchor="end" font-size="12">San Diego</text>
+<text class="dl-t" transform="translate(468 662)" text-anchor="middle" font-size="13">San Bernardino</text>
+<text class="dl-t" transform="translate(554 672)" text-anchor="middle" font-size="13">Joshua Tree NP</text>
+<text class="dl-t dl-minor" transform="translate(326 200)" text-anchor="start" font-size="12">Reno</text>
+<text class="dl-t dl-minor" transform="translate(208 276)" text-anchor="start" font-size="12">Sacramento</text>
+<text class="dl-t dl-minor" transform="translate(327 434)" text-anchor="start" font-size="12">Fresno</text>
+<text class="dl-t dl-minor" transform="translate(365 542)" text-anchor="start" font-size="12">Bakersfield</text>
+<text class="dl-t dl-wt dl-minor" transform="translate(372 334)" text-anchor="start" font-size="12">Mono Lake</text>
+<text class="dl-t dl-wt dl-minor" transform="translate(690 496)" text-anchor="start" font-size="12">Lake Mead</text>
+<text class="dl-t dl-wt dl-minor" transform="translate(868 398)" text-anchor="start" font-size="12">Lake Powell</text>
+<text class="dl-t dl-wt dl-minor" transform="translate(572 708)" text-anchor="start" font-size="12">Salton Sea</text>
+<text class="dl-t dl-rg" transform="translate(338 318) rotate(68)" text-anchor="middle" font-size="17">SIERRA NEVADA</text>
+<text class="dl-t dl-rg dl-minor" transform="translate(832 178) rotate(88)" text-anchor="middle" font-size="12">WASATCH RANGE</text>
+<text class="dl-t dl-rg dl-minor" transform="translate(916 104)" text-anchor="middle" font-size="12">UINTA MTS</text>
+<text class="dl-t dl-rg dl-minor" transform="translate(168 96) rotate(70)" text-anchor="middle" font-size="12">CASCADES</text>
+
+</g>
+
+
+
+<circle cx="407" cy="644" r="4.5" fill="#2a6a6e" stroke="#2e2318" stroke-width="2"></circle>
+
+<sc-for list="{{arts}}" as="a" hint-placeholder-count="5">
+<g transform="{{a.tf}}" class="{{a.cls}}" onClick="{{a.pick}}" aria-label="{{a.label}}"><g class="dl-art"><use href="{{a.sym}}"></use></g></g>
+</sc-for>
+
+<sc-for list="{{dots}}" as="p" hint-placeholder-count="8">
+<g transform="{{p.tf}}" class="{{p.cls}}" onClick="{{p.pick}}" aria-label="{{p.label}}"><circle class="dl-hit" r="{{p.hit}}"></circle><circle class="dl-ring" r="11"></circle><circle class="dl-dot2" r="5.5"></circle></g>
+</sc-for>
+
+<g transform="translate(605 408)" class="{{pc0}}"><g class="dl-sp" style="--dx:-46px;--dy:-62px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:44px;--dy:-64px"><circle cy="-70" r="2.6" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:-62px;--dy:-30px"><circle cy="-70" r="2.4" fill="#2a6a6e"></circle></g><g class="dl-sp" style="--dx:60px;--dy:-34px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:-20px;--dy:-78px"><circle cy="-70" r="2.4" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:22px;--dy:-80px"><circle cy="-70" r="2.6" fill="#2a6a6e"></circle></g><g class="dl-cs"><g class="dl-pop"><path d="M-6,-13 L0,0 L6,-13Z" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8" stroke-linejoin="round"></path><rect x="-179.0" y="-104" width="358" height="92" rx="14" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8"></rect><path d="M-4.5,-12.4 H4.5" stroke="#f6edd8" stroke-width="3"></path><text class="dl-pl1" y="-88">DAY 1 · FRI DEC 25</text><text class="dl-pl2" y="-70">Las Vegas</text><text class="dl-pl3" y="-53">Neon desert city on the Strip</text><foreignObject x="-170" y="-48" width="340" height="30"><div class="dl-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{wp0.d}}"/></svg><span>{{wp0.txt}}</span></div></foreignObject></g></g></g>
+<g transform="translate(495 397)" class="{{pc1}}"><g class="dl-sp" style="--dx:-46px;--dy:-62px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:44px;--dy:-64px"><circle cy="-70" r="2.6" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:-62px;--dy:-30px"><circle cy="-70" r="2.4" fill="#2a6a6e"></circle></g><g class="dl-sp" style="--dx:60px;--dy:-34px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:-20px;--dy:-78px"><circle cy="-70" r="2.4" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:22px;--dy:-80px"><circle cy="-70" r="2.6" fill="#2a6a6e"></circle></g><g class="dl-cs"><g class="dl-pop"><path d="M-6,-13 L0,0 L6,-13Z" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8" stroke-linejoin="round"></path><rect x="-197.0" y="-104" width="394" height="92" rx="14" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8"></rect><path d="M-4.5,-12.4 H4.5" stroke="#f6edd8" stroke-width="3"></path><text class="dl-pl1" y="-88">DAY 2 · SAT DEC 26</text><text class="dl-pl2" y="-70">Death Valley NP</text><text class="dl-pl3" y="-53">Hottest, driest, lowest park in the US</text><foreignObject x="-170" y="-48" width="340" height="30"><div class="dl-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{wp1.d}}"/></svg><span>{{wp1.txt}}</span></div></foreignObject></g></g></g>
+<g transform="translate(468 586)" class="{{pc2}}"><g class="dl-sp" style="--dx:-46px;--dy:-62px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:44px;--dy:-64px"><circle cy="-70" r="2.6" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:-62px;--dy:-30px"><circle cy="-70" r="2.4" fill="#2a6a6e"></circle></g><g class="dl-sp" style="--dx:60px;--dy:-34px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:-20px;--dy:-78px"><circle cy="-70" r="2.4" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:22px;--dy:-80px"><circle cy="-70" r="2.6" fill="#2a6a6e"></circle></g><g class="dl-cs"><g class="dl-pop"><path d="M-6,-13 L0,0 L6,-13Z" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8" stroke-linejoin="round"></path><rect x="-203.0" y="-104" width="406" height="92" rx="14" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8"></rect><path d="M-4.5,-12.4 H4.5" stroke="#f6edd8" stroke-width="3"></path><text class="dl-pl1" y="-88">DAY 3 · SUN DEC 27</text><text class="dl-pl2" y="-70">San Bernardino &amp; LA</text><text class="dl-pl3" y="-53">Gateway to Los Angeles &amp; SoCal</text><foreignObject x="-170" y="-48" width="340" height="30"><div class="dl-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{wp2.d}}"/></svg><span>{{wp2.txt}}</span></div></foreignObject></g></g></g>
+<g transform="translate(554 592)" class="{{pc3}}"><g class="dl-sp" style="--dx:-46px;--dy:-62px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:44px;--dy:-64px"><circle cy="-70" r="2.6" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:-62px;--dy:-30px"><circle cy="-70" r="2.4" fill="#2a6a6e"></circle></g><g class="dl-sp" style="--dx:60px;--dy:-34px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:-20px;--dy:-78px"><circle cy="-70" r="2.4" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:22px;--dy:-80px"><circle cy="-70" r="2.6" fill="#2a6a6e"></circle></g><g class="dl-cs"><g class="dl-pop"><path d="M-6,-13 L0,0 L6,-13Z" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8" stroke-linejoin="round"></path><rect x="-211.5" y="-104" width="423" height="92" rx="14" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8"></rect><path d="M-4.5,-12.4 H4.5" stroke="#f6edd8" stroke-width="3"></path><text class="dl-pl1" y="-88">DAY 4 · MON DEC 28</text><text class="dl-pl2" y="-70">Joshua Tree NP</text><text class="dl-pl3" y="-53">Boulders and twisted yuccas</text><foreignObject x="-170" y="-48" width="340" height="30"><div class="dl-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{wp3.d}}"/></svg><span>{{wp3.txt}}</span></div></foreignObject></g></g></g>
+<g transform="translate(605 408)" class="{{pc4}}"><g class="dl-sp" style="--dx:-46px;--dy:-62px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:44px;--dy:-64px"><circle cy="-70" r="2.6" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:-62px;--dy:-30px"><circle cy="-70" r="2.4" fill="#2a6a6e"></circle></g><g class="dl-sp" style="--dx:60px;--dy:-34px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:-20px;--dy:-78px"><circle cy="-70" r="2.4" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:22px;--dy:-80px"><circle cy="-70" r="2.6" fill="#2a6a6e"></circle></g><g class="dl-cs"><g class="dl-pop"><path d="M-6,-13 L0,0 L6,-13Z" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8" stroke-linejoin="round"></path><rect x="-214.5" y="-104" width="429" height="92" rx="14" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8"></rect><path d="M-4.5,-12.4 H4.5" stroke="#f6edd8" stroke-width="3"></path><text class="dl-pl1" y="-88">DAY 5 · TUE DEC 29</text><text class="dl-pl2" y="-70">Las Vegas</text><text class="dl-pl3" y="-53">Neon desert city on the Strip</text><foreignObject x="-170" y="-48" width="340" height="30"><div class="dl-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{wp4.d}}"/></svg><span>{{wp4.txt}}</span></div></foreignObject></g></g></g>
+<g transform="translate(605 408)" class="{{pc5}}"><g class="dl-sp" style="--dx:-46px;--dy:-62px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:44px;--dy:-64px"><circle cy="-70" r="2.6" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:-62px;--dy:-30px"><circle cy="-70" r="2.4" fill="#2a6a6e"></circle></g><g class="dl-sp" style="--dx:60px;--dy:-34px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:-20px;--dy:-78px"><circle cy="-70" r="2.4" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:22px;--dy:-80px"><circle cy="-70" r="2.6" fill="#2a6a6e"></circle></g><g class="dl-cs"><g class="dl-pop"><path d="M-6,-13 L0,0 L6,-13Z" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8" stroke-linejoin="round"></path><rect x="-152.5" y="-104" width="305" height="92" rx="14" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8"></rect><path d="M-4.5,-12.4 H4.5" stroke="#f6edd8" stroke-width="3"></path><text class="dl-pl1" y="-88">DAY 6 · WED DEC 30</text><text class="dl-pl2" y="-70">Las Vegas</text><text class="dl-pl3" y="-53">Neon desert city on the Strip</text><foreignObject x="-170" y="-48" width="340" height="30"><div class="dl-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{wp5.d}}"/></svg><span>{{wp5.txt}}</span></div></foreignObject></g></g></g>
+<g transform="translate(605 408)" class="{{pc6}}"><g class="dl-sp" style="--dx:-46px;--dy:-62px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:44px;--dy:-64px"><circle cy="-70" r="2.6" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:-62px;--dy:-30px"><circle cy="-70" r="2.4" fill="#2a6a6e"></circle></g><g class="dl-sp" style="--dx:60px;--dy:-34px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:-20px;--dy:-78px"><circle cy="-70" r="2.4" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:22px;--dy:-80px"><circle cy="-70" r="2.6" fill="#2a6a6e"></circle></g><g class="dl-cs"><g class="dl-pop"><path d="M-6,-13 L0,0 L6,-13Z" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8" stroke-linejoin="round"></path><rect x="-209.0" y="-104" width="418" height="92" rx="14" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8"></rect><path d="M-4.5,-12.4 H4.5" stroke="#f6edd8" stroke-width="3"></path><text class="dl-pl1" y="-88">DAY 7 · THU DEC 31</text><text class="dl-pl2" y="-70">Las Vegas</text><text class="dl-pl3" y="-53">Neon desert city on the Strip</text><foreignObject x="-170" y="-48" width="340" height="30"><div class="dl-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{wp6.d}}"/></svg><span>{{wp6.txt}}</span></div></foreignObject></g></g></g>
+<g transform="translate(605 408)" class="{{pc7}}"><g class="dl-sp" style="--dx:-46px;--dy:-62px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:44px;--dy:-64px"><circle cy="-70" r="2.6" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:-62px;--dy:-30px"><circle cy="-70" r="2.4" fill="#2a6a6e"></circle></g><g class="dl-sp" style="--dx:60px;--dy:-34px"><circle cy="-70" r="3" fill="#c8922f"></circle></g><g class="dl-sp" style="--dx:-20px;--dy:-78px"><circle cy="-70" r="2.4" fill="#a94a25"></circle></g><g class="dl-sp" style="--dx:22px;--dy:-80px"><circle cy="-70" r="2.6" fill="#2a6a6e"></circle></g><g class="dl-cs"><g class="dl-pop"><path d="M-6,-13 L0,0 L6,-13Z" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8" stroke-linejoin="round"></path><rect x="-179.0" y="-104" width="358" height="92" rx="14" fill="#f6edd8" stroke="#2e2318" stroke-width="1.8"></rect><path d="M-4.5,-12.4 H4.5" stroke="#f6edd8" stroke-width="3"></path><text class="dl-pl1" y="-88">DAY 8 · FRI JAN 1</text><text class="dl-pl2" y="-70">Las Vegas</text><text class="dl-pl3" y="-53">Neon desert city on the Strip</text><foreignObject x="-170" y="-48" width="340" height="30"><div class="dl-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{wp7.d}}"/></svg><span>{{wp7.txt}}</span></div></foreignObject></g></g></g>
+
+
+<g class="dl-car" style="{{carStyle}}">
+<g transform="scale(.95)">
+<ellipse cx="2" cy="3" rx="22" ry="9.500" fill="rgba(46,35,24,.34)"></ellipse>
+<rect x="-10" y="-9.800" width="7" height="2.600" rx="1.100" fill="#15161a"></rect><rect x="8" y="-9.800" width="7" height="2.600" rx="1.100" fill="#15161a"></rect>
+<rect x="-10" y="7.200" width="7" height="2.600" rx="1.100" fill="#15161a"></rect><rect x="8" y="7.200" width="7" height="2.600" rx="1.100" fill="#15161a"></rect>
+<rect x="-19" y="-8" width="38" height="16" rx="6.500" fill="#2b2e36" stroke="#f6edd8" stroke-width="1.500"></rect>
+<rect x="-14.500" y="-6" width="21" height="12" rx="3" fill="#3d414c" stroke="#1c1e24" stroke-width=".8"></rect>
+
+<path d="M8,-6 L13,-4.800 L13,4.800 L8,6 Z" fill="#a9cfe3" stroke="#1c1e24" stroke-width=".8" stroke-linejoin="round"></path>
+<rect x="-18" y="-4.800" width="3" height="9.600" rx="1" fill="#a9cfe3" stroke="#1c1e24" stroke-width=".7"></rect>
+<circle cx="18" cy="-4.800" r="1.700" fill="#ffd978"></circle><circle cx="18" cy="4.800" r="1.700" fill="#ffd978"></circle>
+<rect x="-19.800" y="-6" width="2" height="3.200" fill="#ff6a4d"></rect><rect x="-19.800" y="2.800" width="2" height="3.200" fill="#ff6a4d"></rect>
+</g>
+</g>
+</svg>
+</div>
+</div>
+
+
+
+
+
+<button class="dl-card dl-menu" onClick="{{onMenu}}" aria-label="Open the travel crew menu" aria-expanded="{{menuOpen}}">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+</button>
+<div class="dl-card dl-brand">
+<div class="dl-title2">Project Odyssey</div>
+<div class="dl-wxs">{{wxStatus}}</div>
+</div>
+
+<div class="dl-tr">
+<button class="dl-btn" onClick="{{onLm}}" aria-pressed="{{lmPressed}}" aria-label="Show landmarks and labels">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg>
+Landmarks
+</button>
+</div>
+
+<section class="dl-card dl-detail" aria-live="polite" aria-label="Day details">
+<div class="dl-detail-h">
+<div onClick="{{onDetail}}" style="cursor:pointer">
+<div class="dl-daynum">Day {{cur.n}} · {{cur.dow}}, {{cur.md}} · {{cur.st}}</div>
+<h2 class="dl-h2">{{cur.place}}</h2>
+</div>
+<button class="dl-btn dl-iconbtn" onClick="{{onDetail}}" aria-label="{{detailLabel}}" aria-expanded="{{detailOpen}}">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{detailPath}}"/></svg>
+</button>
+</div>
+<sc-if value="{{detailOpen}}" hint-placeholder-val="{{ true }}">
+<div>
+<div class="dl-tools" role="group" aria-label="Trip tools for this day">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="4">
+<button class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" aria-label="{{t.aria}}" title="{{t.aria}}">
+<span class="dl-logo"><img src="{{t.img}}" alt=""></span><span class="dl-toolt">{{t.label}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{tStay}}" hint-placeholder-val="{{ false }}">
+<div class="dl-pan"><p class="dl-tag">Where you're staying in {{cur.place}}</p><p class="dl-pn">{{stayMsg}}</p><a class="dl-btn pri" href="{{stayUrl}}" target="_blank" rel="noopener">{{stayLabel}}</a></div>
+</sc-if>
+<sc-if value="{{tMusic}}" hint-placeholder-val="{{ false }}">
+<div class="dl-pan"><p class="dl-tag">Soundtrack for the drive to {{cur.place}}</p><p class="dl-pn">Build one shared playlist everyone adds to, then play it on the road.</p><a class="dl-btn pri" href="{{musicUrl}}" target="_blank" rel="noopener">Find road trip playlists on Spotify</a></div>
+</sc-if>
+
+<sc-if value="{{tCar}}" hint-placeholder-val="{{ false }}">
+<div class="dl-cars">
+<div class="dl-rcar"><h4>Car 1 <small>(Chrysler Pacifica)</small></h4><div><span>Pickup</span><b>Fri, Dec 25 · 3:30 PM PST</b></div><div><span>Return</span><b>Fri, Jan 1 · 10:30 AM PST</b></div></div>
+<div class="dl-rcar"><h4>Car 2 <small>(Chrysler Pacifica)</small></h4><div><span>Pickup</span><b>Fri, Dec 25 · 9:30 PM PST</b></div><div><span>Return</span><b>Fri, Jan 1 · 7:00 AM PST</b></div></div>
+<div class="dl-carpic"><sc-if value="{{carExt}}" hint-placeholder-val="{{ false }}"><img src="{{carExt}}" alt="Chrysler Pacifica exterior"></sc-if><sc-if value="{{noCarExt}}" hint-placeholder-val="{{ true }}"><div class="dl-ph">Exterior photo</div></sc-if><span>Chrysler Pacifica · Exterior</span></div>
+<div class="dl-carpic"><sc-if value="{{carInt}}" hint-placeholder-val="{{ false }}"><img src="{{carInt}}" alt="Chrysler Pacifica interior"></sc-if><sc-if value="{{noCarInt}}" hint-placeholder-val="{{ true }}"><div class="dl-ph">Interior photo</div></sc-if><span>Chrysler Pacifica · Interior</span></div>
+</div>
+</sc-if>
+<sc-if value="{{tItin}}" hint-placeholder-val="{{ true }}">
+<div>
+<p class="dl-tag">{{cur.tag}}</p>
+<sc-if value="{{cur.drive}}" hint-placeholder-val="{{ true }}">
+<div class="dl-drive-note"><b>Getting here:</b> {{cur.drive}}</div>
+</sc-if>
+<ul class="dl-hl3">
+<sc-for list="{{cur.hl}}" as="h" hint-placeholder-count="3">
+<li>{{h.t}}</li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</section>
+
+<nav class="dl-card dl-bar" aria-label="Trip days">
+<div class="dl-days">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="8">
+<button class="{{d.dayCls}}" onClick="{{d.pick}}" aria-label="{{d.label}}"><span class="dl-dow">{{d.dow}}</span><b>{{d.md}}</b><small>{{d.short}}</small></button>
+</sc-for>
+</div>
+<button class="dl-btn" onClick="{{onFocus}}" aria-label="{{focusLabel}}" style="min-height: 58px">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+<span>{{focusText}}</span>
+</button>
+</nav>
+
+<div class="{{scrimCls}}" onClick="{{onMenu}}"></div>
+<aside class="{{drawerCls}}" aria-label="Travel crew">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px">
+<div>
+<div class="dl-eyebrow">12 travellers</div>
+<h2 class="dl-title" style="font-size: 28px">The Crew</h2>
+</div>
+<button class="dl-btn" style="min-width: 44px; padding: 0" onClick="{{onMenu}}" aria-label="Close the travel crew menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
+<ul class="dl-crew">
+<sc-for list="{{crew}}" as="m" hint-placeholder-count="7">
+<li class="dl-mem">
+<span class="dl-idx">{{m.i}}</span>
+<sc-if value="{{m.img}}" hint-placeholder-val="{{ false }}">
+<img class="dl-av dl-hero" src="{{m.img}}" alt="{{m.name}} avatar">
+</sc-if>
+<span><b>{{m.name}}</b></span>
+<button class="{{m.chevCls}}" onClick="{{m.tgl}}" aria-expanded="{{m.open}}" aria-label="{{m.aria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{m.open}}" hint-placeholder-val="{{ false }}">
+<div class="dl-drop">
+<div class="dl-tabs">
+<button class="{{m.fCls}}" aria-pressed="{{m.fOn}}" onClick="{{m.pickF}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 13.500l8-2.500-4-7 2-.5 7 6.500 5-1.500c1.500-.4 2.500 1.200 1 2l-5 2.500 1 7-2 .5-3.500-6-5 1.500z"/></svg>Flight</button>
+<button class="{{m.cCls}}" aria-pressed="{{m.cOn}}" onClick="{{m.pickC}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l6-3v16M10 21V3l10 4v14M3 21h18M13 10h4M13 14h4"/></svg>Home city</button>
+</div>
+<sc-if value="{{m.noCity}}"><div class="dl-dp"><span class="dl-empty">Home city not added yet.</span></div></sc-if>
+<sc-if value="{{m.showDet}}"><div class="dl-dp">
+<h4>{{m.o.from}} to Las Vegas</h4>
+<div class="dl-row"><span>Airports</span><span>{{m.o.airports}}</span></div>
+<div class="dl-row"><span>Typical flight</span><span>{{m.o.dur}}</span></div>
+<div class="dl-row"><span>Distance</span><span>{{m.o.dist}}</span></div>
+<div class="dl-row"><span>Arrive</span><span>Fri, Dec 25</span></div>
+<a href="{{m.o.url}}" target="_blank" rel="noopener">Search flights</a>
+</div></sc-if>
+<sc-if value="{{m.showSt}}">
+<div class="dl-fs-lab">Arrival · to Las Vegas</div>
+<div class="dl-fs">
+<div class="dl-fs-top"><span class="{{m.o.st.pillCls}}"><i></i>{{m.o.st.state}}</span><span class="dl-fs-no">{{m.o.st.no}}</span></div>
+<div class="dl-fs-route"><strong>{{m.o.st.from}}</strong><div class="dl-fs-line">{{m.o.st.dur}}<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 13.500l8-2.500-4-7 2-.5 7 6.500 5-1.500c1.500-.4 2.500 1.200 1 2l-5 2.500 1 7-2 .5-3.500-6-5 1.500z"/></svg></i></div><strong>{{m.o.st.to}}</strong></div>
+<div class="dl-fs-cols">
+<div class="dl-fs-col"><h5>{{m.o.st.fromCity}} · {{m.o.st.date}}</h5><div class="dl-fs-k">Scheduled departure</div><div class="dl-fs-big">{{m.o.st.dep}}</div>
+<div class="dl-fs-tg"><span>Terminal<b>{{m.o.st.depT}}</b></span><span>Gate<b>{{m.o.st.depG}}</b></span></div></div>
+<div class="dl-fs-col"><h5>{{m.o.st.toCity}} · {{m.o.st.date}}</h5><div class="dl-fs-k">Estimated arrival</div><div class="dl-fs-big">{{m.o.st.arr}}</div><div class="dl-fs-old">{{m.o.st.arrOld}}</div>
+<div class="dl-fs-tg"><span>Terminal<b>{{m.o.st.arrT}}</b></span><span>Gate<b>{{m.o.st.arrG}}</b></span></div></div>
+</div>
+<div class="dl-fs-foot"><span class="dl-fs-tag">Snapshot</span>{{m.o.st.foot}}</div>
+</div>
+</sc-if><sc-if value="{{m.showRt}}">
+<div class="dl-fs-lab">Return · Las Vegas to Chicago to Washington</div>
+<div class="dl-fs">
+<div class="dl-fs-top"><span class="{{m.o.rt.pillCls}}"><i></i>{{m.o.rt.state}}</span><span class="dl-fs-no">{{m.o.rt.no}}</span></div>
+<div class="dl-fs-route"><strong>{{m.o.rt.from}}</strong><div class="dl-fs-line">{{m.o.rt.dur}}<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 13.500l8-2.500-4-7 2-.5 7 6.500 5-1.500c1.500-.4 2.500 1.200 1 2l-5 2.500 1 7-2 .5-3.500-6-5 1.500z"/></svg></i></div><strong>{{m.o.rt.to}}</strong></div>
+<div class="dl-fs-cols">
+<div class="dl-fs-col"><h5>{{m.o.rt.fromCity}} · {{m.o.rt.date}}</h5><div class="dl-fs-k">Scheduled departure</div><div class="dl-fs-big pend">{{m.o.rt.dep}}</div>
+<div class="dl-fs-tg"><span>Terminal<b>{{m.o.rt.depT}}</b></span><span>Gate<b>{{m.o.rt.depG}}</b></span></div></div>
+<div class="dl-fs-col"><h5>{{m.o.rt.toCity}} · {{m.o.rt.date}}</h5><div class="dl-fs-k">Estimated arrival</div><div class="dl-fs-big pend">{{m.o.rt.arr}}</div><div class="dl-fs-old">{{m.o.rt.arrOld}}</div>
+<div class="dl-fs-tg"><span>Terminal<b>{{m.o.rt.arrT}}</b></span><span>Gate<b>{{m.o.rt.arrG}}</b></span></div></div>
+</div>
+<div class="dl-fs-foot"><span class="dl-fs-tag">Pending</span>{{m.o.rt.foot}}</div>
+</div>
+</sc-if>
+<sc-if value="{{m.showC}}"><div class="dl-dp">
+<h4>{{m.o.city}}</h4>
+<sc-if value="{{m.a_dc}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}">
+<rect width="300" height="140" rx="10" fill="#f3d9a4"/>
+<circle cx="214" cy="40" r="22" fill="#e8a65a" opacity=".85"/>
+<rect y="104" width="300" height="36" fill="#9fb07a"/>
+<rect y="104" width="300" height="5" fill="#7d9060"/>
+<path d="M20 100h110v6H20z" fill="#d9cfb8"/>
+<path d="M30 100V86h90v14z" fill="#efe6d0" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M44 86V74h62v12z" fill="#efe6d0" stroke="#a99d82" stroke-width="1.200"/>
+<g stroke="#a99d82" stroke-width="1"><path d="M38 88v12M50 88v12M62 88v12M74 88v12M86 88v12M98 88v12M110 88v12"/></g>
+<path d="M52 74c0-22 46-22 46 0z" fill="#f6efdc" stroke="#a99d82" stroke-width="1.200"/>
+<rect x="68" y="50" width="14" height="8" fill="#efe6d0" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M66 50c0-12 18-12 18 0z" fill="#f6efdc" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M75 38V28" stroke="#a99d82" stroke-width="1.500"/><path d="M75 28l8 3-8 3z" fill="#b5452f"/>
+<path d="M232 104L238 24h4l6 80z" fill="#f6efdc" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M237.500 24L240 10l2.500 14z" fill="#e4d9bd" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M200 106h80" stroke="#8aa3b8" stroke-width="5" opacity=".7"/>
+<g fill="#e7a3b0"><circle cx="160" cy="92" r="8"/><circle cx="170" cy="86" r="9"/><circle cx="180" cy="93" r="8"/><circle cx="168" cy="96" r="7"/></g>
+<path d="M170 100V94" stroke="#6b4a36" stroke-width="3"/>
+</svg></sc-if>
+<sc-if value="{{m.a_ind}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f1dca9"/><circle cx="70" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="30" y="78" width="40" height="26" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="190" y="64" width="50" height="40" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="245" y="82" width="35" height="22" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M138 104V50h24v54z" fill="#efe6d0" stroke="#8d7f63" stroke-width="1.200"/><path d="M142 50l8-26 8 26z" fill="#efe6d0" stroke="#8d7f63" stroke-width="1.200"/><circle cx="150" cy="22" r="4" fill="#b5452f"/><rect x="128" y="96" width="44" height="8" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M100 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="100" cy="90" r="8" fill="#6f8f58"/><path d="M275 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="275" cy="90" r="8" fill="#7aa062"/></svg></sc-if>
+<sc-if value="{{m.a_dal}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f4d49b"/><circle cx="230" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="30" y="56" width="34" height="48" fill="#d8e3e8" stroke="#8d7f63" stroke-width="1.200"/><rect x="70" y="72" width="28" height="32" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="215" y="44" width="36" height="60" fill="#cfdde2" stroke="#8d7f63" stroke-width="1.200"/><rect x="255" y="68" width="28" height="36" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M148 104L150 62l2 42z" fill="#8d7f63"/><path d="M146 104L150 64l4 40z" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><circle cx="150" cy="48" r="14" fill="#d9ecf2" stroke="#8d7f63" stroke-width="1.200"/><circle cx="150" cy="48" r="14" fill="none" stroke="#7aa0b3" stroke-width="1"/><path d="M150 34v-12" stroke="#8d7f63" stroke-width="2"/><path d="M110 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="110" cy="90" r="8" fill="#6f8f58"/></svg></sc-if>
+<sc-if value="{{m.a_stl}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f2d6a2"/><circle cx="235" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="30" y="74" width="28" height="30" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="60" y="60" width="22" height="44" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="235" y="66" width="30" height="38" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="268" y="78" width="22" height="26" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M96 104C96 40 204 40 204 104h-14C190 56 110 56 110 104z" fill="#d8dde0" stroke="#8d7f63" stroke-width="1.400"/><path d="M0 108h300" stroke="#8aa3b8" stroke-width="5" opacity=".6"/></svg></sc-if>
+<sc-if value="{{m.a_chi}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f0d9a8"/><circle cx="60" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="14" y="70" width="26" height="34" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="44" y="54" width="22" height="50" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="70" y="64" width="30" height="40" fill="#d9d2c0" stroke="#8d7f63" stroke-width="1.200"/><path d="M110 104V30h14v74zM126 104V44h12v60z" fill="#4a4a50" stroke="#8d7f63" stroke-width="1.200"/><path d="M112 30v-14M121 30v-10" stroke="#4a4a50" stroke-width="2"/><path d="M142 104V58h22v46z" fill="#d8e3e8" stroke="#8d7f63" stroke-width="1.200"/><path d="M168 104V70h22v34z" fill="#cdbfa5" stroke="#8d7f63" stroke-width="1.200"/><rect x="200" y="48" width="34" height="56" fill="#d8e3e8" stroke="#8d7f63" stroke-width="1.200"/><rect x="240" y="64" width="26" height="40" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="268" y="76" width="22" height="28" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M0 108h300" stroke="#8aa3b8" stroke-width="5" opacity=".6"/></svg></sc-if>
+<sc-if value="{{m.a_aus}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f4d49b"/><circle cx="235" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><path d="M80 104V76h140v28z" fill="#d9a592" stroke="#8d7f63" stroke-width="1.200"/><path d="M96 76V62h108v14z" fill="#d9a592" stroke="#8d7f63" stroke-width="1.200"/><g stroke="#8d7f63" stroke-width="1"><path d="M92 80v24M108 80v24M124 80v24M140 80v24M156 80v24M172 80v24M188 80v24M204 80v24"/></g><path d="M122 62c0-34 56-34 56 0z" fill="#d9a592" stroke="#8d7f63" stroke-width="1.200"/><rect x="143" y="30" width="14" height="10" fill="#d9a592" stroke="#8d7f63" stroke-width="1.200"/><path d="M150 30V18" stroke="#8d7f63" stroke-width="2"/><path d="M150 18l-4-4 4-4 4 4z" fill="#b5452f"/><path d="M50 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="50" cy="90" r="8" fill="#6f8f58"/><path d="M260 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="260" cy="90" r="8" fill="#6f8f58"/></svg></sc-if>
+<sc-if value="{{m.a_la}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f7d3a0"/><circle cx="215" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><path d="M0 104L50 70l30 18 40-30 40 28 40-22 50 26 50-12v26z" fill="#c9b58a" opacity=".9"/><path d="M0 104L40 84l30 10 50-22 50 20 50-14 80 26z" fill="#b8a478"/><text x="150" y="68" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="2" fill="#ffffff" stroke="#8d7f63" stroke-width=".8">HOLLYWOOD</text><path d="M36 104V70" stroke="#6b4a36" stroke-width="3"/><path d="M36 70c-12-8-20-2-24 4M36 70c12-8 20-2 24 4M36 70c-6-14-16-14-20-8M36 70c6-14 16-14 20-8" fill="none" stroke="#4f7a45" stroke-width="3" stroke-linecap="round"/><path d="M264 104V70" stroke="#6b4a36" stroke-width="3"/><path d="M264 70c-12-8-20-2-24 4M264 70c12-8 20-2 24 4M264 70c-6-14-16-14-20-8M264 70c6-14 16-14 20-8" fill="none" stroke="#4f7a45" stroke-width="3" stroke-linecap="round"/><path d="M238 104V70" stroke="#6b4a36" stroke-width="3"/><path d="M238 70c-12-8-20-2-24 4M238 70c12-8 20-2 24 4M238 70c-6-14-16-14-20-8M238 70c6-14 16-14 20-8" fill="none" stroke="#4f7a45" stroke-width="3" stroke-linecap="round"/></svg></sc-if>
+<sc-if value="{{m.a_rdu}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f1dca9"/><circle cx="235" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="120" y="64" width="22" height="40" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="146" y="52" width="26" height="52" fill="#d9d2c0" stroke="#8d7f63" stroke-width="1.200"/><rect x="176" y="70" width="22" height="34" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M34 104V62h16v42z" fill="#b9a98a" stroke="#8d7f63" stroke-width="1.200"/><path d="M32 62l10-18 10 18z" fill="#a89878" stroke="#8d7f63" stroke-width="1.200"/><path d="M38 104v-10h8v10z" fill="#6b4a36"/><path d="M80 104V76M80 52l-10 24h20z" stroke="#4d6b3e" stroke-width="2" fill="#5d7f4a"/><path d="M80 40l-12 22h24z" fill="#5d7f4a"/><path d="M215 104V76M215 52l-10 24h20z" stroke="#4d6b3e" stroke-width="2" fill="#5d7f4a"/><path d="M215 40l-12 22h24z" fill="#5d7f4a"/><path d="M250 104V76M250 52l-10 24h20z" stroke="#4d6b3e" stroke-width="2" fill="#5d7f4a"/><path d="M250 40l-12 22h24z" fill="#5d7f4a"/><path d="M275 104V76M275 52l-10 24h20z" stroke="#4d6b3e" stroke-width="2" fill="#5d7f4a"/><path d="M275 40l-12 22h24z" fill="#5d7f4a"/></svg></sc-if>
+<sc-if value="{{m.a_bos}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f0d9a8"/><circle cx="70" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="30" y="74" width="26" height="30" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="60" y="62" width="22" height="42" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M120 104V34h40v70z" fill="#a9c3d6" stroke="#8d7f63" stroke-width="1.200"/><path d="M130 34V26h20v8z" fill="#a9c3d6" stroke="#8d7f63" stroke-width="1.200"/><g stroke="#8aa3b8" stroke-width="1"><path d="M126 46h28M126 58h28M126 70h28M126 82h28M126 94h28"/></g><rect x="166" y="48" width="30" height="56" fill="#d8e3e8" stroke="#8d7f63" stroke-width="1.200"/><rect x="200" y="64" width="26" height="40" fill="#c9694a" stroke="#8d7f63" stroke-width="1.200"/><rect x="230" y="56" width="24" height="48" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="258" y="74" width="24" height="30" fill="#c9694a" stroke="#8d7f63" stroke-width="1.200"/><path d="M0 108h300" stroke="#8aa3b8" stroke-width="5" opacity=".6"/></svg></sc-if>
+</div></sc-if>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+<div class="dl-couples">
+<div class="dl-couples-h">
+<svg class="dl-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.500-4.600-9.500-9.200C1 8 3.500 4.500 7 4.500c2 0 3.500 1 5 3 1.500-2 3-3 5-3 3.500 0 6 3.500 4.500 7.300C19.500 16.400 12 21 12 21z"/></svg>
+Couples · 5 to 12
+</div>
+<ul class="dl-crew">
+<sc-for list="{{couples}}" as="m" hint-placeholder-count="5">
+<li class="dl-mem" style="background: rgba(255, 250, 240, .75)">
+<span class="dl-idx">{{m.i}}</span>
+<sc-if value="{{m.img}}" hint-placeholder-val="{{ false }}">
+<img class="dl-av dl-hero" src="{{m.img}}" alt="{{m.name}} avatar">
+</sc-if>
+<span><b>{{m.name}}</b></span>
+<svg class="dl-heart" viewBox="0 0 24 24" aria-label="Couple"><path d="M12 21s-7.500-4.600-9.500-9.200C1 8 3.500 4.500 7 4.500c2 0 3.500 1 5 3 1.500-2 3-3 5-3 3.500 0 6 3.500 4.500 7.300C19.500 16.400 12 21 12 21z"/></svg>
+<button class="{{m.chevCls}}" onClick="{{m.tgl}}" aria-expanded="{{m.open}}" aria-label="{{m.aria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{m.open}}" hint-placeholder-val="{{ false }}">
+<div class="dl-drop">
+<div class="dl-tabs">
+<button class="{{m.fCls}}" aria-pressed="{{m.fOn}}" onClick="{{m.pickF}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 13.500l8-2.500-4-7 2-.5 7 6.500 5-1.500c1.500-.4 2.500 1.200 1 2l-5 2.500 1 7-2 .5-3.500-6-5 1.500z"/></svg>Flight</button>
+<button class="{{m.cCls}}" aria-pressed="{{m.cOn}}" onClick="{{m.pickC}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l6-3v16M10 21V3l10 4v14M3 21h18M13 10h4M13 14h4"/></svg>Home city</button>
+</div>
+<sc-if value="{{m.noCity}}"><div class="dl-dp"><span class="dl-empty">Home city not added yet.</span></div></sc-if>
+<sc-if value="{{m.showDet}}"><div class="dl-dp">
+<h4>{{m.o.from}} to Las Vegas</h4>
+<div class="dl-row"><span>Airports</span><span>{{m.o.airports}}</span></div>
+<div class="dl-row"><span>Typical flight</span><span>{{m.o.dur}}</span></div>
+<div class="dl-row"><span>Distance</span><span>{{m.o.dist}}</span></div>
+<div class="dl-row"><span>Arrive</span><span>Fri, Dec 25</span></div>
+<a href="{{m.o.url}}" target="_blank" rel="noopener">Search flights</a>
+</div></sc-if>
+<sc-if value="{{m.showSt}}">
+<div class="dl-fs-lab">Arrival · to Las Vegas</div>
+<div class="dl-fs">
+<div class="dl-fs-top"><span class="{{m.o.st.pillCls}}"><i></i>{{m.o.st.state}}</span><span class="dl-fs-no">{{m.o.st.no}}</span></div>
+<div class="dl-fs-route"><strong>{{m.o.st.from}}</strong><div class="dl-fs-line">{{m.o.st.dur}}<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 13.500l8-2.500-4-7 2-.5 7 6.500 5-1.500c1.500-.4 2.500 1.200 1 2l-5 2.500 1 7-2 .5-3.500-6-5 1.500z"/></svg></i></div><strong>{{m.o.st.to}}</strong></div>
+<div class="dl-fs-cols">
+<div class="dl-fs-col"><h5>{{m.o.st.fromCity}} · {{m.o.st.date}}</h5><div class="dl-fs-k">Scheduled departure</div><div class="dl-fs-big">{{m.o.st.dep}}</div>
+<div class="dl-fs-tg"><span>Terminal<b>{{m.o.st.depT}}</b></span><span>Gate<b>{{m.o.st.depG}}</b></span></div></div>
+<div class="dl-fs-col"><h5>{{m.o.st.toCity}} · {{m.o.st.date}}</h5><div class="dl-fs-k">Estimated arrival</div><div class="dl-fs-big">{{m.o.st.arr}}</div><div class="dl-fs-old">{{m.o.st.arrOld}}</div>
+<div class="dl-fs-tg"><span>Terminal<b>{{m.o.st.arrT}}</b></span><span>Gate<b>{{m.o.st.arrG}}</b></span></div></div>
+</div>
+<div class="dl-fs-foot"><span class="dl-fs-tag">Snapshot</span>{{m.o.st.foot}}</div>
+</div>
+</sc-if><sc-if value="{{m.showRt}}">
+<div class="dl-fs-lab">Return · Las Vegas to Chicago to Washington</div>
+<div class="dl-fs">
+<div class="dl-fs-top"><span class="{{m.o.rt.pillCls}}"><i></i>{{m.o.rt.state}}</span><span class="dl-fs-no">{{m.o.rt.no}}</span></div>
+<div class="dl-fs-route"><strong>{{m.o.rt.from}}</strong><div class="dl-fs-line">{{m.o.rt.dur}}<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 13.500l8-2.500-4-7 2-.5 7 6.500 5-1.500c1.500-.4 2.500 1.200 1 2l-5 2.500 1 7-2 .5-3.500-6-5 1.500z"/></svg></i></div><strong>{{m.o.rt.to}}</strong></div>
+<div class="dl-fs-cols">
+<div class="dl-fs-col"><h5>{{m.o.rt.fromCity}} · {{m.o.rt.date}}</h5><div class="dl-fs-k">Scheduled departure</div><div class="dl-fs-big pend">{{m.o.rt.dep}}</div>
+<div class="dl-fs-tg"><span>Terminal<b>{{m.o.rt.depT}}</b></span><span>Gate<b>{{m.o.rt.depG}}</b></span></div></div>
+<div class="dl-fs-col"><h5>{{m.o.rt.toCity}} · {{m.o.rt.date}}</h5><div class="dl-fs-k">Estimated arrival</div><div class="dl-fs-big pend">{{m.o.rt.arr}}</div><div class="dl-fs-old">{{m.o.rt.arrOld}}</div>
+<div class="dl-fs-tg"><span>Terminal<b>{{m.o.rt.arrT}}</b></span><span>Gate<b>{{m.o.rt.arrG}}</b></span></div></div>
+</div>
+<div class="dl-fs-foot"><span class="dl-fs-tag">Pending</span>{{m.o.rt.foot}}</div>
+</div>
+</sc-if>
+<sc-if value="{{m.showC}}"><div class="dl-dp">
+<h4>{{m.o.city}}</h4>
+<sc-if value="{{m.a_dc}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}">
+<rect width="300" height="140" rx="10" fill="#f3d9a4"/>
+<circle cx="214" cy="40" r="22" fill="#e8a65a" opacity=".85"/>
+<rect y="104" width="300" height="36" fill="#9fb07a"/>
+<rect y="104" width="300" height="5" fill="#7d9060"/>
+<path d="M20 100h110v6H20z" fill="#d9cfb8"/>
+<path d="M30 100V86h90v14z" fill="#efe6d0" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M44 86V74h62v12z" fill="#efe6d0" stroke="#a99d82" stroke-width="1.200"/>
+<g stroke="#a99d82" stroke-width="1"><path d="M38 88v12M50 88v12M62 88v12M74 88v12M86 88v12M98 88v12M110 88v12"/></g>
+<path d="M52 74c0-22 46-22 46 0z" fill="#f6efdc" stroke="#a99d82" stroke-width="1.200"/>
+<rect x="68" y="50" width="14" height="8" fill="#efe6d0" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M66 50c0-12 18-12 18 0z" fill="#f6efdc" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M75 38V28" stroke="#a99d82" stroke-width="1.500"/><path d="M75 28l8 3-8 3z" fill="#b5452f"/>
+<path d="M232 104L238 24h4l6 80z" fill="#f6efdc" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M237.500 24L240 10l2.500 14z" fill="#e4d9bd" stroke="#a99d82" stroke-width="1.200"/>
+<path d="M200 106h80" stroke="#8aa3b8" stroke-width="5" opacity=".7"/>
+<g fill="#e7a3b0"><circle cx="160" cy="92" r="8"/><circle cx="170" cy="86" r="9"/><circle cx="180" cy="93" r="8"/><circle cx="168" cy="96" r="7"/></g>
+<path d="M170 100V94" stroke="#6b4a36" stroke-width="3"/>
+</svg></sc-if>
+<sc-if value="{{m.a_ind}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f1dca9"/><circle cx="70" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="30" y="78" width="40" height="26" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="190" y="64" width="50" height="40" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="245" y="82" width="35" height="22" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M138 104V50h24v54z" fill="#efe6d0" stroke="#8d7f63" stroke-width="1.200"/><path d="M142 50l8-26 8 26z" fill="#efe6d0" stroke="#8d7f63" stroke-width="1.200"/><circle cx="150" cy="22" r="4" fill="#b5452f"/><rect x="128" y="96" width="44" height="8" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M100 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="100" cy="90" r="8" fill="#6f8f58"/><path d="M275 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="275" cy="90" r="8" fill="#7aa062"/></svg></sc-if>
+<sc-if value="{{m.a_dal}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f4d49b"/><circle cx="230" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="30" y="56" width="34" height="48" fill="#d8e3e8" stroke="#8d7f63" stroke-width="1.200"/><rect x="70" y="72" width="28" height="32" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="215" y="44" width="36" height="60" fill="#cfdde2" stroke="#8d7f63" stroke-width="1.200"/><rect x="255" y="68" width="28" height="36" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M148 104L150 62l2 42z" fill="#8d7f63"/><path d="M146 104L150 64l4 40z" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><circle cx="150" cy="48" r="14" fill="#d9ecf2" stroke="#8d7f63" stroke-width="1.200"/><circle cx="150" cy="48" r="14" fill="none" stroke="#7aa0b3" stroke-width="1"/><path d="M150 34v-12" stroke="#8d7f63" stroke-width="2"/><path d="M110 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="110" cy="90" r="8" fill="#6f8f58"/></svg></sc-if>
+<sc-if value="{{m.a_stl}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f2d6a2"/><circle cx="235" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="30" y="74" width="28" height="30" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="60" y="60" width="22" height="44" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="235" y="66" width="30" height="38" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="268" y="78" width="22" height="26" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M96 104C96 40 204 40 204 104h-14C190 56 110 56 110 104z" fill="#d8dde0" stroke="#8d7f63" stroke-width="1.400"/><path d="M0 108h300" stroke="#8aa3b8" stroke-width="5" opacity=".6"/></svg></sc-if>
+<sc-if value="{{m.a_chi}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f0d9a8"/><circle cx="60" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="14" y="70" width="26" height="34" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="44" y="54" width="22" height="50" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="70" y="64" width="30" height="40" fill="#d9d2c0" stroke="#8d7f63" stroke-width="1.200"/><path d="M110 104V30h14v74zM126 104V44h12v60z" fill="#4a4a50" stroke="#8d7f63" stroke-width="1.200"/><path d="M112 30v-14M121 30v-10" stroke="#4a4a50" stroke-width="2"/><path d="M142 104V58h22v46z" fill="#d8e3e8" stroke="#8d7f63" stroke-width="1.200"/><path d="M168 104V70h22v34z" fill="#cdbfa5" stroke="#8d7f63" stroke-width="1.200"/><rect x="200" y="48" width="34" height="56" fill="#d8e3e8" stroke="#8d7f63" stroke-width="1.200"/><rect x="240" y="64" width="26" height="40" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="268" y="76" width="22" height="28" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M0 108h300" stroke="#8aa3b8" stroke-width="5" opacity=".6"/></svg></sc-if>
+<sc-if value="{{m.a_aus}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f4d49b"/><circle cx="235" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><path d="M80 104V76h140v28z" fill="#d9a592" stroke="#8d7f63" stroke-width="1.200"/><path d="M96 76V62h108v14z" fill="#d9a592" stroke="#8d7f63" stroke-width="1.200"/><g stroke="#8d7f63" stroke-width="1"><path d="M92 80v24M108 80v24M124 80v24M140 80v24M156 80v24M172 80v24M188 80v24M204 80v24"/></g><path d="M122 62c0-34 56-34 56 0z" fill="#d9a592" stroke="#8d7f63" stroke-width="1.200"/><rect x="143" y="30" width="14" height="10" fill="#d9a592" stroke="#8d7f63" stroke-width="1.200"/><path d="M150 30V18" stroke="#8d7f63" stroke-width="2"/><path d="M150 18l-4-4 4-4 4 4z" fill="#b5452f"/><path d="M50 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="50" cy="90" r="8" fill="#6f8f58"/><path d="M260 104v-8" stroke="#6b4a36" stroke-width="3"/><circle cx="260" cy="90" r="8" fill="#6f8f58"/></svg></sc-if>
+<sc-if value="{{m.a_la}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f7d3a0"/><circle cx="215" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><path d="M0 104L50 70l30 18 40-30 40 28 40-22 50 26 50-12v26z" fill="#c9b58a" opacity=".9"/><path d="M0 104L40 84l30 10 50-22 50 20 50-14 80 26z" fill="#b8a478"/><text x="150" y="68" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="2" fill="#ffffff" stroke="#8d7f63" stroke-width=".8">HOLLYWOOD</text><path d="M36 104V70" stroke="#6b4a36" stroke-width="3"/><path d="M36 70c-12-8-20-2-24 4M36 70c12-8 20-2 24 4M36 70c-6-14-16-14-20-8M36 70c6-14 16-14 20-8" fill="none" stroke="#4f7a45" stroke-width="3" stroke-linecap="round"/><path d="M264 104V70" stroke="#6b4a36" stroke-width="3"/><path d="M264 70c-12-8-20-2-24 4M264 70c12-8 20-2 24 4M264 70c-6-14-16-14-20-8M264 70c6-14 16-14 20-8" fill="none" stroke="#4f7a45" stroke-width="3" stroke-linecap="round"/><path d="M238 104V70" stroke="#6b4a36" stroke-width="3"/><path d="M238 70c-12-8-20-2-24 4M238 70c12-8 20-2 24 4M238 70c-6-14-16-14-20-8M238 70c6-14 16-14 20-8" fill="none" stroke="#4f7a45" stroke-width="3" stroke-linecap="round"/></svg></sc-if>
+<sc-if value="{{m.a_rdu}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f1dca9"/><circle cx="235" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="120" y="64" width="22" height="40" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="146" y="52" width="26" height="52" fill="#d9d2c0" stroke="#8d7f63" stroke-width="1.200"/><rect x="176" y="70" width="22" height="34" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M34 104V62h16v42z" fill="#b9a98a" stroke="#8d7f63" stroke-width="1.200"/><path d="M32 62l10-18 10 18z" fill="#a89878" stroke="#8d7f63" stroke-width="1.200"/><path d="M38 104v-10h8v10z" fill="#6b4a36"/><path d="M80 104V76M80 52l-10 24h20z" stroke="#4d6b3e" stroke-width="2" fill="#5d7f4a"/><path d="M80 40l-12 22h24z" fill="#5d7f4a"/><path d="M215 104V76M215 52l-10 24h20z" stroke="#4d6b3e" stroke-width="2" fill="#5d7f4a"/><path d="M215 40l-12 22h24z" fill="#5d7f4a"/><path d="M250 104V76M250 52l-10 24h20z" stroke="#4d6b3e" stroke-width="2" fill="#5d7f4a"/><path d="M250 40l-12 22h24z" fill="#5d7f4a"/><path d="M275 104V76M275 52l-10 24h20z" stroke="#4d6b3e" stroke-width="2" fill="#5d7f4a"/><path d="M275 40l-12 22h24z" fill="#5d7f4a"/></svg></sc-if>
+<sc-if value="{{m.a_bos}}"><svg class="dl-pic" viewBox="0 0 300 140" role="img" aria-label="Illustration of {{m.o.city}}"><rect width="300" height="140" rx="10" fill="#f0d9a8"/><circle cx="70" cy="38" r="22" fill="#e8a65a" opacity=".85"/><rect y="104" width="300" height="36" fill="#9fb07a"/><rect y="104" width="300" height="5" fill="#7d9060"/><rect x="30" y="74" width="26" height="30" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="60" y="62" width="22" height="42" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><path d="M120 104V34h40v70z" fill="#a9c3d6" stroke="#8d7f63" stroke-width="1.200"/><path d="M130 34V26h20v8z" fill="#a9c3d6" stroke="#8d7f63" stroke-width="1.200"/><g stroke="#8aa3b8" stroke-width="1"><path d="M126 46h28M126 58h28M126 70h28M126 82h28M126 94h28"/></g><rect x="166" y="48" width="30" height="56" fill="#d8e3e8" stroke="#8d7f63" stroke-width="1.200"/><rect x="200" y="64" width="26" height="40" fill="#c9694a" stroke="#8d7f63" stroke-width="1.200"/><rect x="230" y="56" width="24" height="48" fill="#e6dcc2" stroke="#8d7f63" stroke-width="1.200"/><rect x="258" y="74" width="24" height="30" fill="#c9694a" stroke="#8d7f63" stroke-width="1.200"/><path d="M0 108h300" stroke="#8aa3b8" stroke-width="5" opacity=".6"/></svg></sc-if>
+</div></sc-if>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+</div>
+</aside>
+<sc-if value="{{tSplit}}" hint-placeholder-val="{{ false }}">
+<section class="dl-fin" aria-label="Finances">
+<div class="dl-fin-in">
+<div class="dl-fin-h"><div><small>{{finDay}}</small><h2>Finances</h2></div>
+<button class="dl-fin-x" onClick="{{finClose}}" aria-label="Close finances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<sc-if value="{{finAny}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-bd" onClick="{{finCloseDd}}"></div></sc-if>
+<div class="dl-fin-f"><label for="dl-fin-name">Name of the expense</label><input type="text" id="dl-fin-name" placeholder="Name of the expense" autocomplete="off" onInput="{{onName}}"></div>
+<div class="dl-fin-f"><label for="dl-fin-amt">Amount</label><div class="dl-fin-money"><span aria-hidden="true">$</span><input type="text" id="dl-fin-amt" inputmode="decimal" placeholder="0.00" autocomplete="off" onInput="{{onAmt}}"></div></div>
+<div class="{{catCls}}"><span class="dl-fin-lab">Category</span>
+<button class="{{catBtn}}" onClick="{{catTgl}}" aria-expanded="{{catOpen}}">{{catLabel}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{catOpen}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-list single"><sc-for list="{{catItems}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></i><sc-if value="{{o.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{o.img}}" alt=""></sc-if><sc-if value="{{o.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{o.ini}}</span></sc-if><span>{{o.name}}</span></button></sc-for></div></sc-if>
+</div>
+<div class="{{paidCls}}"><span class="dl-fin-lab">Who paid</span>
+<button class="{{paidBtn}}" onClick="{{paidTgl}}" aria-expanded="{{paidOpen}}">{{paidLabel}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{paidOpen}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-list single"><sc-for list="{{paidItems}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></i><sc-if value="{{o.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{o.img}}" alt=""></sc-if><sc-if value="{{o.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{o.ini}}</span></sc-if><span>{{o.name}}</span></button></sc-for></div></sc-if>
+</div>
+<div class="{{incCls}}"><span class="dl-fin-lab">Who is included</span>
+<button class="{{incBtn}}" onClick="{{incTgl}}" aria-expanded="{{incOpen}}">{{incLabel}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{incOpen}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-list"><button class="{{incAllCls}}" onClick="{{incAll}}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></i><span>Everyone</span></button><sc-for list="{{incItems}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></i><sc-if value="{{o.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{o.img}}" alt=""></sc-if><sc-if value="{{o.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{o.ini}}</span></sc-if><span>{{o.name}}</span></button></sc-for></div></sc-if>
+</div>
+
+<sc-if value="{{finErr}}" hint-placeholder-val="{{ false }}"><p class="dl-fin-err">{{finErr}}</p></sc-if>
+<div class="dl-fin-row"><button class="dl-fin-add" onClick="{{finAdd}}">{{addLabel}}</button><sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><button class="dl-fin-cancel" onClick="{{finCancel}}">Cancel</button></sc-if></div>
+<div class="dl-fin-sec"><div class="dl-fin-sh"><h3>Added expenses</h3><span>{{finCount}}</span><span class="dl-fin-tot">{{finTotal}}</span></div>
+<sc-if value="{{noFin}}" hint-placeholder-val="{{ true }}"><p class="dl-fin-empty">Nothing added yet.</p></sc-if>
+<sc-for list="{{finItems}}" as="e" hint-placeholder-count="1"><div class="{{e.cls}}">
+<div class="dl-fin-it-top"><div class="dl-fin-it-main"><b>{{e.name}}</b><span>{{e.line}}</span></div><strong>{{e.amt}}</strong></div>
+<div class="dl-fin-it-bar">
+<button class="{{e.chevCls}}" onClick="{{e.tgl}}" aria-expanded="{{e.open}}" aria-label="Show who is included"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>{{e.count}} included</span></button>
+<span class="dl-fin-sp"></span>
+<button class="dl-fin-ib" onClick="{{e.edit}}" aria-label="Edit expense"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.500 6.500l4 4"/></svg><span>Edit</span></button>
+<button class="{{e.delCls}}" onClick="{{e.del}}" aria-label="{{e.delAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>{{e.delText}}</span></button>
+</div>
+<sc-if value="{{e.open}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-who"><div class="dl-fin-each">{{e.each}}</div><sc-for list="{{e.people}}" as="q" hint-placeholder-count="3"><div class="dl-fin-pp"><sc-if value="{{q.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{q.img}}" alt=""></sc-if><sc-if value="{{q.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{q.ini}}</span></sc-if><span>{{q.name}}</span></div></sc-for></div></sc-if>
+</div></sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const H = (a) => a.map((t) => ({ t }));
+const DAYS = [
+  { n: 1, dow: 'Fri', md: 'Dec 25th', place: 'Las Vegas', st: 'Nevada', short: 'Vegas', leg: '≈ 2 h 15 m · 120 mi',
+    tag: 'Touch down, check in and see the Strip lit up after dark.', drive: '',
+    elev: '2,030 ft', hl: H(['Bellagio fountains and the Strip at night', 'Fremont Street Experience downtown', 'Stock up on water, snacks and sunscreen for the desert days']),
+    land: 'A Mojave Desert basin hemmed in by the Spring Mountains to the west and the Sheep Range to the north.',
+    tip: 'Pick up the rental car on arrival and fill the tank. Gas gets scarce and pricey out in the desert.' },
+  { n: 2, dow: 'Sat', md: 'Dec 26th', place: 'Death Valley National Park', st: 'California', short: 'Death Valley', leg: '≈ 4 h 30 m · 250 mi',
+    tag: 'The lowest, driest and hottest place in North America.', drive: '≈ 2 h 15 m · 120 mi from Las Vegas via Pahrump',
+    elev: '−190 ft', hl: H(['Badwater Basin, 282 ft below sea level', 'Zabriskie Point at sunrise or golden hour', 'Mesquite Flat Sand Dunes and Artists Palette']),
+    land: 'A sunken salt-flat trough between the Panamint Range, with peaks above 11,000 ft, and the Amargosa Range.',
+    tip: 'Carry a gallon of water per person and download offline maps. Cell signal is patchy inside the park.' },
+  { n: 3, dow: 'Sun', md: 'Dec 27th', place: 'San Bernardino / Los Angeles', st: 'California', short: 'SB / LA', leg: '≈ 1 h 30 m · 75 mi',
+    tag: 'Leave the desert behind for Southern California sunshine.', drive: '≈ 4 h 30 m · 250 mi via Shoshone, Baker and Barstow',
+    elev: '1,080 ft', hl: H(['Roadside stop in Baker on the way out of the Mojave', 'Optional drive up into the San Bernardino Mountains', 'Day trip into Los Angeles, about an hour west']),
+    land: 'The Inland Empire at the foot of the San Gabriel and San Bernardino Mountains, reached through Cajon Pass.',
+    tip: 'Friday and Sunday traffic on I-15 and I-10 can double the drive time. Start early.' },
+  { n: 4, dow: 'Mon', md: 'Dec 28th', place: 'Joshua Tree National Park', st: 'California', short: 'Joshua Tree', leg: '≈ 4 h 30 m · 260 mi',
+    tag: 'Boulder piles, twisted yucca forests and enormous night skies.', drive: '≈ 1 h 30 m · 75 mi via I-10 and Highway 62',
+    elev: '1,000 – 5,800 ft', hl: H(['Hidden Valley and Skull Rock', 'Keys View for sunset over the Coachella Valley', 'Cholla Cactus Garden at golden hour']),
+    land: 'Where the high Mojave and the low Colorado deserts meet, two ecosystems inside one park.',
+    tip: 'There is no gas or food inside the park. Fill up in Yucca Valley or Twentynine Palms.' },
+  { n: 5, dow: 'Tue', md: 'Dec 29th', place: 'Las Vegas', st: 'Nevada', short: 'Vegas', leg: '',
+    tag: 'Back to the bright lights for shows, dinner and pool time.', drive: '≈ 4 h 30 m · 260 mi via Amboy, Kelso and I-15',
+    elev: '2,030 ft', hl: H(['Pick a show and a big dinner', 'Slow morning and pool time', 'Optional: Seven Magic Mountains on the way in']),
+    land: 'The route home crosses Mojave National Preserve, with lava flows, dunes and the Kelso Depot.',
+    tip: 'Book shows and popular restaurants a few days ahead for the group.' },
+  { n: 6, dow: 'Wed', md: 'Dec 30th', place: 'Las Vegas', st: 'Nevada', short: 'Vegas', leg: '',
+    tag: 'A free day. Pick your own adventure.', drive: '',
+    elev: '2,030 ft', hl: H(['Red Rock Canyon scenic drive, about 30 minutes out', 'Hoover Dam and Lake Mead, about 45 minutes out', 'The Neon Museum and Old Vegas']),
+    land: 'Red sandstone cliffs of the Calico Hills to the west, the dammed Colorado River to the southeast.',
+    tip: 'Red Rock Canyon uses timed-entry tickets in busy seasons. Check before you go.' },
+  { n: 7, dow: 'Thu', md: 'Dec 31st', place: 'Las Vegas', st: 'Nevada', short: 'Vegas', leg: '',
+    tag: 'New Year\'s Eve on the Strip.', drive: '',
+    elev: '2,030 ft', hl: H(['Early group dinner before the crowds', 'Watch the midnight fireworks along the Strip', 'Plan a slow morning. Everyone will need it']),
+    land: 'The Strip sits on the valley floor, with the Spring Mountains glowing at sunset to the west.',
+    tip: 'Strip traffic and crowds are extreme on New Year\'s Eve. Book dinners early and plan rides well ahead.' },
+  { n: 8, dow: 'Fri', md: 'Jan 1st', place: 'Las Vegas', st: 'Nevada', short: 'Vegas', leg: '',
+    tag: 'Last day: brunch, souvenirs and the trip home.', drive: '',
+    elev: '2,030 ft', hl: H(['Farewell brunch', 'Return the rental car', 'One last look at the Strip']),
+    land: 'Back where it began, a bright oasis in the middle of the Mojave.',
+    tip: 'Leave extra time for the airport and rental return.' }
+];
+const WP = [[605,474],[552,471],[524,464],[495,451],[501,469],[533,490],[546,547],[485,576],[468,605],[457,622],[468,639],[473,643],[494,653],[509,650],[523,638],[554,652],[547,637],[567,612],[573,567],[582,549],[580,530],[590,519],[605,474]];
+const SI = [0, 3, 10, 15, 22];
+const ST = [[605,474],[495,451],[468,639],[554,652],[605,474],[605,474],[605,474],[605,474]];
+const LEGT = ['2h 15m', '4h 30m', '1h 30m', '4h 30m'];
+const POPN = ['Las Vegas', 'Death Valley NP', 'San Bernardino & LA', 'Joshua Tree NP', 'Las Vegas', 'Las Vegas', 'Las Vegas', 'Las Vegas'];
+const POPD = ['Neon desert city on the Strip', 'Hottest, driest, lowest park in the US', 'Gateway to Los Angeles & SoCal', 'Boulders and twisted yuccas', 'Neon desert city on the Strip', 'Neon desert city on the Strip', 'Neon desert city on the Strip', 'Neon desert city on the Strip'];
+const POPTIP = [[605, 408], [495, 397], [468, 586], [554, 592], [605, 408], [605, 408], [605, 408], [605, 408]];
+const ARTS = [
+  { x: 605, y: 462, sym: 'lv', days: [0, 4, 5, 6, 7], label: 'Las Vegas' },
+  { x: 495, y: 443, sym: 'dv', days: [1], label: 'Death Valley National Park' },
+  { x: 468, y: 630, sym: 'sb', days: [2], label: 'San Bernardino' },
+  { x: 410, y: 628, sym: 'hw', days: [2], label: 'Los Angeles' },
+  { x: 554, y: 644, sym: 'jt2', days: [3], label: 'Joshua Tree National Park' }
+];
+const L = (t, x, y, o) => { o = o || {}; return { t: t, fs: o.fs || 14, a: o.a || 'middle', cls: 'dl-t' + (o.c ? ' ' + o.c : '') + (o.m ? ' dl-minor' : ''), tf: 'translate(' + x + ' ' + y + ')' + (o.r ? ' rotate(' + o.r + ')' : '') }; };
+const I = (sym, x, y, s, m, t) => ({ sym: '#s-' + sym, tf: 'translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')', cls: m ? 'dl-minor' : '', t: t || '' });
+const ICONS = [
+  I('gg', 88, 340, 1.15, 0, 'Golden Gate Bridge · San Francisco'),
+  I('redwood', 62, 82, 1.1, 0, 'Redwood National & State Parks · the tallest trees on Earth'),
+  I('peak', 155, 64, 1.1, 0, 'Mt. Shasta · a 14,179 ft volcano'),
+  I('wine', 150, 286, 1, 1, 'Napa Valley · wine country'),
+  I('sail', 292, 246, 1.2, 0, 'Lake Tahoe · alpine lake, beaches and ski resorts'),
+  I('dome', 348, 384, 1.1, 0, 'Yosemite · granite cliffs and waterfalls'),
+  I('peak', 404, 440, 1.2, 0, 'Mt. Whitney · highest peak in the lower 48'),
+  I('man', 346, 124, 1, 0, 'Black Rock Desert · where Burning Man happens'),
+  I('ufo', 563, 388, 1, 0, 'Extraterrestrial Highway · Area 51 country'),
+  I('peak', 659, 252, 1, 1, 'Wheeler Peak · Great Basin National Park'),
+  I('bison', 772, 100, 1, 0, 'Antelope Island · bison herd on the Great Salt Lake'),
+  I('ski', 866, 144, 1, 1, 'Park City · world-class skiing'),
+  I('arch', 966, 292, 1.1, 0, 'Arches National Park · Delicate Arch'),
+  I('zion', 742, 392, 1.1, 0, 'Zion National Park · slot canyons and sandstone cliffs'),
+  I('hoodoo', 800, 368, 1, 1, 'Bryce Canyon · forests of hoodoos'),
+  I('buttes', 929, 416, 1.15, 0, 'Monument Valley · iconic sandstone buttes'),
+  I('canyon', 800, 482, 1.25, 0, 'Grand Canyon · 277 miles long'),
+  I('sedona', 822, 594, 1, 0, 'Sedona · red rock country'),
+  I('sag', 838, 768, 1.5, 0, 'Saguaro National Park · giant cacti'),
+  I('bridge', 656, 614, 1, 0, 'Lake Havasu City · London Bridge'),
+  I('hat', 930, 834, 1, 1, 'Tombstone · Old West town'),
+  I('salt', 520, 488, 1, 1, 'Badwater Basin salt flats'), I('dam', 648, 502, 1, 1, 'Hoover Dam'),
+  I('peak', 836, 546, 1, 1, 'San Francisco Peaks · Flagstaff'), I('sag', 770, 750, 1, 1, ''), I('sag', 900, 776, 1, 1, ''),
+  I('city', 812, 107, 1, 0, 'Salt Lake City'), I('city', 800, 692, 1, 0, 'Phoenix'),
+  I('town', 318, 205, 1, 1, 'Reno'), I('town', 200, 281, 1, 1, 'Sacramento'), I('town', 319, 430, 1, 1, 'Fresno'),
+  I('town', 357, 538, 1, 1, 'Bakersfield'), I('town', 870, 790, 1, 1, 'Tucson'), I('town', 479, 766, 1, 1, 'San Diego')
+];
+const LABELS = [
+  L('San Francisco', 88, 366, { fs: 15 }), L('Golden Gate Bridge', 88, 382, { fs: 11, m: 1 }), L('Redwoods', 62, 104, { fs: 12 }),
+  L('Mt. Shasta', 155, 86, { fs: 13 }), L('Napa', 150, 306, { fs: 11, m: 1 }),
+  L('Lake Tahoe', 308, 254, { c: 'dl-wt', fs: 13, a: 'start' }), L('Yosemite', 348, 404, { fs: 12 }), L('Mt. Whitney', 404, 462, { fs: 12 }),
+  L('Black Rock Desert', 346, 144, { fs: 12 }), L('Area 51 country', 563, 410, { fs: 12 }),
+  L('Las Vegas', 632, 552, { fs: 19, a: 'start' }), L('Death Valley', 470, 440, { fs: 15, a: 'end' }),
+  L('Badwater · −282 ft', 532, 510, { fs: 11, a: 'start', m: 1 }), L('Hoover Dam', 660, 524, { fs: 11, a: 'start', m: 1 }),
+  L('Grand Canyon', 800, 514, { fs: 14 }), L('Monument Valley', 929, 440, { fs: 12 }), L('Arches', 966, 314, { fs: 12 }),
+  L('Zion', 742, 412, { fs: 12 }), L('Bryce Canyon', 800, 388, { fs: 12, m: 1 }), L('Wheeler Peak', 659, 272, { fs: 11, m: 1 }),
+  L('Flagstaff', 836, 566, { fs: 12, m: 1 }), L('Sedona', 822, 614, { fs: 12 }),
+  L('Salt Lake City', 824, 104, { fs: 14, a: 'start' }), L('Great Salt Lake', 771, 62, { c: 'dl-wt', fs: 13 }), L('Park City', 866, 164, { fs: 11, m: 1 }),
+  L('Phoenix', 812, 696, { fs: 14, a: 'start' }), L('Saguaro NP', 838, 790, { fs: 12 }), L('Tucson', 884, 810, { fs: 12, a: 'start', m: 1 }),
+  L('Lake Havasu', 656, 636, { fs: 11 }), L('Tombstone', 930, 854, { fs: 11, m: 1 }),
+  L('Los Angeles', 398, 654, { fs: 15, a: 'end' }), L('San Diego', 468, 772, { fs: 12, a: 'end', m: 1 }),
+  L('San Bernardino', 468, 662, { fs: 13 }), L('Joshua Tree NP', 554, 672, { fs: 13 }),
+  L('Reno', 326, 200, { fs: 12, a: 'start', m: 1 }), L('Sacramento', 208, 276, { fs: 12, a: 'start', m: 1 }),
+  L('Fresno', 327, 434, { fs: 12, a: 'start', m: 1 }), L('Bakersfield', 365, 542, { fs: 12, a: 'start', m: 1 }),
+  L('Mono Lake', 372, 334, { c: 'dl-wt', fs: 12, a: 'start', m: 1 }),
+  L('Lake Mead', 690, 496, { c: 'dl-wt', fs: 12, a: 'start', m: 1 }), L('Lake Powell', 868, 398, { c: 'dl-wt', fs: 12, a: 'start', m: 1 }),
+  L('Salton Sea', 572, 708, { c: 'dl-wt', fs: 12, a: 'start', m: 1 }),
+  L('SIERRA NEVADA', 338, 318, { c: 'dl-rg', fs: 17, r: 68 }), L('GREAT CENTRAL VALLEY', 252, 372, { c: 'dl-rg', fs: 14, r: 66 }),
+  L('GREAT BASIN', 512, 300, { c: 'dl-rg', fs: 18 }), L('COLORADO PLATEAU', 880, 330, { c: 'dl-rg', fs: 16 }),
+  L('MOJAVE DESERT', 500, 600, { c: 'dl-rg', fs: 15, a: 'start' }), L('SONORAN DESERT', 760, 814, { c: 'dl-rg', fs: 16 }),
+  L('WASATCH RANGE', 832, 178, { c: 'dl-rg', fs: 12, r: 88, m: 1 }),
+  L('UINTA MTS', 916, 104, { c: 'dl-rg', fs: 12, m: 1 }), L('CASCADES', 168, 96, { c: 'dl-rg', fs: 12, r: 70, m: 1 })
+];
+const HERO = ['./assets/avatar-roshan.png', './assets/avatar-mahender.png', './assets/avatar-sushi.png', './assets/avatar-rithusha.png', '', './assets/avatar-shruthee.png', './assets/avatar-nikhil.png', './assets/avatar-yasaswini.png', './assets/avatar-phani.png', './assets/avatar-sudha.png', './assets/avatar-teja.png', ''];
+const CREW = [['Roshan','m'],['Mahender','m'],['Sushi','m'],['Rithusha','f'],['Rohit','m'],['Shruthee','f'],['Nikhil','m'],['Yasaswini','f'],['Phani','m'],['Sudha','f'],['Teja','m'],['Deepika','f']].map((c, k) => ({ i: k + 1, name: c[0], male: c[1] === 'm' && !HERO[k], female: c[1] === 'f' && !HERO[k], img: HERO[k] || '' }));
+
+const CARIMG = { ext: './assets/pacifica-exterior.jpg', int: './assets/pacifica-interior.jpg' };
+const ORIGIN = {
+ 0: { from: 'Washington, D.C.', city: 'Washington, D.C.', rt: { no: 'Flight TBD', pillCls: 'dl-fs-pill pend', state: 'Details pending', from: 'LAS', to: 'IAD', dur: 'via ORD', fromCity: 'Las Vegas', toCity: 'Washington', date: 'Date TBD', dep: '--:--', depT: '-', depG: '-', arr: '--:--', arrOld: '', arrT: '-', arrG: '-', foot: 'Add the flight number to track it' },
+  st: { pillCls: 'dl-fs-pill', no: 'UA 2156', state: 'Arriving early', from: 'IAD', to: 'LAS', dur: '5h 21m', fromCity: 'Washington', toCity: 'Las Vegas', date: 'Fri, Nov 13', dep: '12:56 PM', depT: '-', depG: 'D19', arr: '2:52 PM', arrOld: '3:17 PM', arrT: '3', arrG: 'D56', foot: 'Nov 13, 11:59 AM ET · Source: OAG', faUrl: 'https://www.flightaware.com/live/flight/UAL2156', uaUrl: 'https://www.united.com/en/us/flightstatus/details/2156' }, art: 'dc', airports: 'DCA / IAD to LAS', dur: '~5 hr nonstop', dist: '~2,070 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Washington%20DC%20to%20Las%20Vegas%20on%202026-12-25' },
+ 1: { from: 'Indianapolis, IN', city: 'Indianapolis, IN', art: 'ind', airports: 'IND to LAS', dur: '~4 hr nonstop', dist: '~1,580 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Indianapolis%20IN%20to%20Las%20Vegas%20on%202026-12-25' },
+ 2: { from: 'Dallas, TX', city: 'Dallas, TX', art: 'dal', airports: 'DFW / DAL to LAS', dur: '~3 hr nonstop', dist: '~1,070 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Dallas%20TX%20to%20Las%20Vegas%20on%202026-12-25' },
+ 3: { from: 'St. Louis, MO', city: 'St. Louis, MO', art: 'stl', airports: 'STL to LAS', dur: '~3.5 hr nonstop', dist: '~1,370 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20St.%20Louis%20MO%20to%20Las%20Vegas%20on%202026-12-25' },
+ 5: { from: 'Chicago, IL', city: 'Chicago, IL', art: 'chi', airports: 'ORD / MDW to LAS', dur: '~4 hr nonstop', dist: '~1,520 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Chicago%20IL%20to%20Las%20Vegas%20on%202026-12-25' },
+ 6: { from: 'Washington, D.C.', city: 'Washington, D.C.', art: 'dc', airports: 'DCA / IAD to LAS', dur: '~5 hr nonstop', dist: '~2,070 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Washington%20D.C.%20to%20Las%20Vegas%20on%202026-12-25' },
+ 7: { from: 'Austin, TX', city: 'Austin, TX', art: 'aus', airports: 'AUS to LAS', dur: '~3 hr nonstop', dist: '~1,170 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Austin%20TX%20to%20Las%20Vegas%20on%202026-12-25' },
+ 8: { from: 'Los Angeles, CA', city: 'Los Angeles, CA', art: 'la', airports: 'LAX to LAS', dur: '~1 hr nonstop', dist: '~235 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Los%20Angeles%20CA%20to%20Las%20Vegas%20on%202026-12-25' },
+ 9: { from: 'Raleigh-Durham, NC', city: 'Raleigh-Durham, NC', art: 'rdu', airports: 'RDU to LAS', dur: '~5 hr, nonstop or 1 stop', dist: '~2,060 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Raleigh-Durham%20NC%20to%20Las%20Vegas%20on%202026-12-25' },
+ 10: { from: 'Boston, MA', city: 'Boston, MA', art: 'bos', airports: 'BOS to LAS', dur: '~5.5 hr nonstop', dist: '~2,380 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Boston%20MA%20to%20Las%20Vegas%20on%202026-12-25' },
+ 11: { from: 'Boston, MA', city: 'Boston, MA', art: 'bos', airports: 'BOS to LAS', dur: '~5.5 hr nonstop', dist: '~2,380 mi', url: 'https://www.google.com/travel/flights?q=Flights%20from%20Boston%20MA%20to%20Las%20Vegas%20on%202026-12-25' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { active: 0, prev: 0, focus: false, playing: false, lm: true, menu: false, detail: true, tool: 'itin', wx: null, wxAt: '', mem: 0, memTab: 'flight', finOpen: '', finCat: '', finPaid: '', finInc: CREW.map((c) => c.name), finErr: '', finList: [], finEdit: 0, finX: {}, finDel: 0, finSeq: 1 };
+    this.timer = null;
+    this.geo = this.buildGeo();
+  }
+  buildGeo() {
+    const f = (n) => Math.round(n * 10) / 10;
+    const n = WP.length;
+    let d = 'M' + WP[0][0] + ' ' + WP[0][1];
+    let len = 0;
+    const samp = [{ x: WP[0][0], y: WP[0][1], l: 0 }];
+    const cum = [0];
+    for (let i = 0; i < n - 1; i++) {
+      const p0 = WP[Math.max(0, i - 1)], p1 = WP[i], p2 = WP[i + 1], p3 = WP[Math.min(n - 1, i + 2)];
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ' C' + f(c1[0]) + ' ' + f(c1[1]) + ' ' + f(c2[0]) + ' ' + f(c2[1]) + ' ' + p2[0] + ' ' + p2[1];
+      let px = p1[0], py = p1[1];
+      for (let s = 1; s <= 24; s++) {
+        const t = s / 24, m = 1 - t;
+        const x = m * m * m * p1[0] + 3 * m * m * t * c1[0] + 3 * m * t * t * c2[0] + t * t * t * p2[0];
+        const y = m * m * m * p1[1] + 3 * m * m * t * c1[1] + 3 * m * t * t * c2[1] + t * t * t * p2[1];
+        len += Math.hypot(x - px, y - py);
+        px = x; py = y;
+        samp.push({ x: x, y: y, l: len });
+      }
+      cum[i + 1] = len;
+    }
+    const fr = SI.map((k) => cum[k] / len);
+    const legs = [];
+    for (let j = 0; j < 4; j++) {
+      const target = (cum[SI[j]] + cum[SI[j + 1]]) / 2;
+      let q = samp[0];
+      for (let s = 0; s < samp.length; s++) { if (samp[s].l >= target) { q = samp[s]; break; } }
+      legs.push({ tf: 'translate(' + f(q.x) + ' ' + f(q.y) + ')', t: LEGT[j] });
+    }
+    return { d: d, fr: [fr[0], fr[1], fr[2], fr[3], 1, 1, 1, 1], legs: legs };
+  }
+  componentDidMount() {
+    this.loadWx();
+    this.wxTimer = setInterval(() => this.loadWx(), 600000);
+  }
+  loadWx() {
+    try {
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=36.17,36.46,34.1,34.0&longitude=-115.14,-116.87,-117.29,-116.31&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,is_day&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=auto&forecast_days=1';
+      fetch(url).then((r) => r.json()).then((j) => {
+        const a = Array.isArray(j) ? j : [j];
+        if (a.length < 4 || !a[0].current) return;
+        const wx = a.map((o) => ({ t: Math.round(o.current.temperature_2m), h: Math.round(o.current.relative_humidity_2m), p: o.daily && o.daily.precipitation_probability_max ? Math.round(o.daily.precipitation_probability_max[0]) : 0, code: o.current.weather_code, day: o.current.is_day === 1 }));
+        const d = new Date();
+        this.setState({ wx: wx, wxAt: d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) });
+      }).catch(() => {});
+    } catch (e) {}
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); if (this.wxTimer) clearInterval(this.wxTimer); }
+  pick(i) { this.setState({ prev: this.state.active, active: i, focus: true }); }
+  stopPlay() { if (this.timer) { clearInterval(this.timer); this.timer = null; } this.setState({ playing: false }); }
+  togglePlay() {
+    if (this.state.playing) { this.stopPlay(); return; }
+    const start = 0;
+    this.setState({ playing: true, focus: true, prev: this.state.active, active: start });
+    this.timer = setInterval(() => {
+      const a = this.state.active;
+      if (a >= 7) { this.stopPlay(); return; }
+      this.setState({ prev: a, active: a + 1 });
+    }, 4200);
+  }
+  renderVals() {
+    const { active, focus, playing, lm, menu, detail, tool } = this.state;
+    const g = this.geo;
+    const cur = DAYS[active];
+    const days = DAYS.map((d, i) => {
+      const st = i === active ? ' on' : (i < active ? ' done' : '');
+      return Object.assign({}, d, {
+        i: i, cls: 'dl-stop' + st, dotCls: 'dl-dot' + st, chipCls: 'dl-chip' + st, dayCls: 'dl-day' + st,
+        label: 'Day ' + d.n + ', ' + d.place, pick: () => this.pick(i)
+      });
+    });
+    const prev = this.state.prev == null ? 0 : this.state.prev;
+    const moved = Math.abs(g.fr[active] - g.fr[prev]) > 0.001;
+    const dotPos = (i) => (i === 0 ? [575, 492] : (i >= 4 ? [[590, 605, 620, 635][i - 4], 492] : ST[i]));
+    const dots = DAYS.map((d, i) => {
+      const p = dotPos(i);
+      return {
+        tf: 'translate(' + p[0] + ' ' + p[1] + ')', hit: (i === 0 || i >= 4) ? 8 : 14,
+        cls: 'dl-dotg' + (i === active ? ' on' : (i < active ? ' done' : '')),
+        pick: () => this.pick(i), label: 'Day ' + d.n + ', ' + d.dow + ' ' + d.md + ': ' + d.place
+      };
+    });
+    const arts = ARTS.map((a) => ({
+      tf: 'translate(' + a.x + ' ' + a.y + ')', sym: '#s-' + a.sym, label: a.label,
+      cls: 'dl-artg' + (a.days.indexOf(active) >= 0 ? ' on' : ''), pick: () => this.pick(a.days[0])
+    }));
+    const SNAP = [{ t: 68, h: null, p: 0, code: 0, day: false }, { t: 74, h: null, p: 0, code: 2, day: false }, { t: 73, h: null, p: 0, code: 0, day: false }, { t: 57, h: null, p: 0, code: 0, day: false }];
+    const live = !!this.state.wx;
+    const WX = live ? this.state.wx : SNAP;
+    const IC = {
+      sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+      moon: 'M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z',
+      partly: 'M9 4a3 3 0 012.6 4.5M5 8H3.5M6.3 3.8l-1-1M12.8 3.8l1-1M7 20h9a4 4 0 000-8 5 5 0 00-9.6 1.2A3.4 3.4 0 007 20z',
+      cloud: 'M7 19h10a4 4 0 000-8 5.5 5.5 0 00-10.7 1.4A3.4 3.4 0 007 19z',
+      rain: 'M7 15h10a4 4 0 000-8 5.5 5.5 0 00-10.7 1.4A3.4 3.4 0 007 15zM8 19l1-2M12 19l1-2M16 19l1-2',
+      snow: 'M7 15h10a4 4 0 000-8 5.5 5.5 0 00-10.7 1.4A3.4 3.4 0 007 15zM8 19h.01M12 19h.01M16 19h.01M10 21h.01M14 21h.01',
+      fog: 'M4 8h16M6 12h14M4 16h16M8 20h10',
+      storm: 'M7 14h10a4 4 0 000-8 5.5 5.5 0 00-10.7 1.4A3.4 3.4 0 007 14zM12 15l-2 3h4l-2 3'
+    };
+    const icFor = (w) => { const c = w.code; if (c === 0 || c === 1) return w.day ? IC.sun : IC.moon; if (c === 2) return IC.partly; if (c === 3) return IC.cloud; if (c === 45 || c === 48) return IC.fog; if (c >= 71 && c <= 77 || c === 85 || c === 86) return IC.snow; if (c >= 95) return IC.storm; if (c >= 51) return IC.rain; return IC.cloud; };
+    const wpOf = (k) => { const w = WX[k]; return { d: icFor(w), txt: w.t + '° now' + (w.h === null ? '' : ' · ' + w.h + '% humidity') + ' · ' + w.p + '% rain' }; };
+    const PL = [0, 1, 2, 3, 0, 0, 0, 0];
+    const wp = PL.map((k) => wpOf(k));
+    const wxStatus = live ? 'Live weather · updated ' + this.state.wxAt : 'Weather: Nov 7 snapshot';
+    const pc = DAYS.map((d, i) => 'dl-popw' + (i === active ? ' on' : '') + (moved ? ' late' : ''));
+    const cx = ST[active][0], cy = ST[active][1];
+    const U = focus ? Math.round((cx + 140) / 12.9 * 100) / 100 : 50;
+    const V = focus ? Math.round((cy + 110) / 11 * 100) / 100 : 50;
+    const pct = Math.round(g.fr[active] * 10000) / 100;
+    const st = this.state;
+    const mk = (m) => {
+      const o = ORIGIN[m.i - 1], open = st.mem === m.i, tab = st.memTab || 'flight';
+      return Object.assign({}, m, { o: o || {}, open: open, noCity: open && !o, showF: open && !!o && tab === 'flight', showC: open && !!o && tab === 'city', showDet: open && !!o && !o.st && tab === 'flight', showSt: open && !!o && !!o.st && tab === 'flight', showRt: open && !!o && !!o.rt && tab === 'flight', a_dc: !!o && o.art === 'dc', a_ind: !!o && o.art === 'ind', a_dal: !!o && o.art === 'dal', a_stl: !!o && o.art === 'stl', a_chi: !!o && o.art === 'chi', a_aus: !!o && o.art === 'aus', a_la: !!o && o.art === 'la', a_rdu: !!o && o.art === 'rdu', a_bos: !!o && o.art === 'bos',
+        fOn: tab === 'flight', cOn: tab === 'city', chevCls: 'dl-chev' + (open ? ' on' : ''), aria: (open ? 'Hide' : 'Show') + ' travel options for ' + m.name,
+        fCls: 'dl-tab' + (tab === 'flight' ? ' on' : ''), cCls: 'dl-tab' + (tab === 'city' ? ' on' : ''),
+        tgl: () => this.setState({ mem: open ? 0 : m.i, memTab: 'flight' }),
+        pickF: () => this.setState({ memTab: 'flight' }), pickC: () => this.setState({ memTab: 'city' }) });
+    };
+    const fs = this.state, FOPEN = fs.finOpen;
+    const CATS = ['Stay', 'Food and drinks', 'Groceries', 'Fuel', 'Car rental', 'Flights', 'Activities and tickets', 'Shopping', 'Other'];
+    const okc = (on) => 'dl-fo' + (on ? ' on' : '');
+    const tg = (k) => () => this.setState({ finOpen: fs.finOpen === k ? '' : k });
+    const incN = fs.finInc.length, allN = CREW.length;
+    const resetForm = () => { const el = document.getElementById('dl-fin-name'); if (el) el.value = ''; const ea = document.getElementById('dl-fin-amt'); if (ea) ea.value = ''; this.finName = ''; this.finAmt = ''; };
+    const fin = {
+      finDay: 'Day ' + DAYS[active].n + ' · ' + DAYS[active].dow + ', ' + DAYS[active].md + ' · ' + DAYS[active].place,
+      finClose: () => this.setState({ tool: 'itin', finOpen: '' }), finCloseDd: () => this.setState({ finOpen: '' }), finAny: !!FOPEN,
+      onName: (e) => { this.finName = e.target.value; }, onAmt: (e) => { this.finAmt = e.target.value; },
+      catCls: 'dl-fin-f' + (FOPEN === 'cat' ? ' open' : ''), catOpen: FOPEN === 'cat', catTgl: tg('cat'), catBtn: 'dl-fin-dd' + (fs.finCat ? '' : ' ph'), catLabel: fs.finCat || 'Select a category',
+      catItems: CATS.map((c) => ({ name: c, cls: okc(fs.finCat === c), pick: () => this.setState({ finCat: c, finOpen: '' }) })),
+      paidCls: 'dl-fin-f' + (FOPEN === 'paid' ? ' open' : ''), paidOpen: FOPEN === 'paid', paidTgl: tg('paid'), paidBtn: 'dl-fin-dd' + (fs.finPaid ? '' : ' ph'), paidLabel: fs.finPaid || 'Select who paid',
+      paidItems: CREW.map((c) => ({ img: c.img, ini: c.img ? '' : c.name[0], name: c.name, cls: okc(fs.finPaid === c.name), pick: () => this.setState({ finPaid: c.name, finOpen: '' }) })),
+      incCls: 'dl-fin-f' + (FOPEN === 'inc' ? ' open' : ''), incOpen: FOPEN === 'inc', incTgl: tg('inc'), incBtn: 'dl-fin-dd' + (incN ? '' : ' ph'),
+      incLabel: incN === allN ? 'Everyone (12)' : incN === 0 ? 'Select people' : incN <= 3 ? fs.finInc.join(', ') : incN + ' people',
+      incAllCls: okc(incN === allN) + ' all', incAll: () => this.setState({ finInc: incN === allN ? [] : CREW.map((c) => c.name) }),
+      incItems: CREW.map((c) => ({ img: c.img, ini: c.img ? '' : c.name[0], name: c.name, cls: okc(fs.finInc.indexOf(c.name) >= 0), pick: () => this.setState({ finInc: fs.finInc.indexOf(c.name) >= 0 ? fs.finInc.filter((n) => n !== c.name) : fs.finInc.concat(c.name) }) })),
+      finErr: fs.finErr,
+      finAdd: () => {
+        const nm = (this.finName || '').trim();
+        if (!nm) return this.setState({ finErr: 'Add a name for the expense.' });
+        const amt = parseFloat(String(this.finAmt || '').replace(/[$,\s]/g, ''));
+        if (!(amt > 0)) return this.setState({ finErr: 'Enter an amount greater than 0.' });
+        if (!fs.finCat) return this.setState({ finErr: 'Choose a category.' });
+        if (!fs.finPaid) return this.setState({ finErr: 'Choose who paid.' });
+        if (!incN) return this.setState({ finErr: 'Choose who is included.' });
+        const rec = { id: fs.finEdit || fs.finSeq, name: nm, amt: amt, cat: fs.finCat, paid: fs.finPaid, inc: fs.finInc.slice(), day: DAYS[active].n };
+        resetForm();
+        if (fs.finEdit) {
+          this.setState({ finErr: '', finEdit: 0, finCat: '', finPaid: '', finInc: CREW.map((c) => c.name), finList: fs.finList.map((x) => (x.id === fs.finEdit ? Object.assign({}, rec, { day: x.day }) : x)) });
+        } else {
+          this.setState({ finErr: '', finCat: '', finPaid: '', finInc: CREW.map((c) => c.name), finSeq: fs.finSeq + 1, finList: [rec].concat(fs.finList) });
+        }
+      },
+      finCancel: () => { resetForm(); this.setState({ finErr: '', finEdit: 0, finCat: '', finPaid: '', finInc: CREW.map((c) => c.name) }); },
+      editing: !!fs.finEdit, addLabel: fs.finEdit ? 'Save changes' : 'Add expense', formTitle: fs.finEdit ? 'Editing expense' : 'New expense',
+      noFin: fs.finList.length === 0, finCount: fs.finList.length ? fs.finList.length + (fs.finList.length === 1 ? ' expense' : ' expenses') : '', finTotal: fs.finList.length ? 'Total $' + fs.finList.reduce((t, x) => t + x.amt, 0).toFixed(2) : '',
+      finItems: fs.finList.map((e) => {
+        const open = !!fs.finX[e.id], arm = fs.finDel === e.id, n = e.inc.length;
+        return {
+          id: e.id, name: e.name, amt: '$' + e.amt.toFixed(2), count: n === allN ? 'Everyone' : n + (n === 1 ? ' person' : ' people'),
+          line: e.cat + ' · Paid by ' + e.paid + ' · Day ' + e.day, each: '$' + (e.amt / n).toFixed(2) + ' each',
+          cls: 'dl-fin-it' + (fs.finEdit === e.id ? ' editing' : ''), open: open, chevCls: 'dl-fin-ib chev' + (open ? ' on' : ''),
+          tgl: () => this.setState({ finX: Object.assign({}, fs.finX, { [e.id]: !open }) }),
+          delCls: 'dl-fin-ib del' + (arm ? ' arm' : ''), delText: arm ? 'Confirm' : 'Delete', delAria: 'Delete ' + e.name, noArm: !arm,
+          del: () => { if (!arm) return this.setState({ finDel: e.id }); if (fs.finEdit === e.id) resetForm(); this.setState({ finDel: 0, finEdit: fs.finEdit === e.id ? 0 : fs.finEdit, finList: fs.finList.filter((x) => x.id !== e.id) }); },
+          edit: () => {
+            const el = document.getElementById('dl-fin-name'), ea = document.getElementById('dl-fin-amt');
+            if (el) el.value = e.name; if (ea) ea.value = String(e.amt); this.finName = e.name; this.finAmt = String(e.amt);
+            this.setState({ finEdit: e.id, finCat: e.cat, finPaid: e.paid, finInc: e.inc.slice(), finErr: '', finOpen: '', finDel: 0 });
+            if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          },
+          people: e.inc.map((nm) => { const c = CREW.find((x) => x.name === nm); return { name: nm, img: c ? c.img : '', ini: c && c.img ? '' : nm[0] }; })
+        };
+      })
+    };
+    return {
+      ...fin,
+      stageCls: 'dl-stage ' + (focus ? 'f' : 'o'),
+      stageStyle: 'transform-origin:' + U + '% ' + V + '%;transform:translate(' + (-U) + '%,' + (-V) + '%) scale(var(--s))',
+      ovCls: 'dl-ov' + (lm ? '' : ' dl-lmoff'),
+      routeD: g.d,
+      doneDash: 'stroke-dasharray:' + pct + ' 100',
+      carStyle: "offset-path:path('" + g.d + "');offset-distance:" + pct + '%;offset-rotate:auto',
+      dots: dots, arts: arts, wp0: wp[0], wp1: wp[1], wp2: wp[2], wp3: wp[3], wp4: wp[4], wp5: wp[5], wp6: wp[6], wp7: wp[7], wxStatus: wxStatus, pc0: pc[0], pc1: pc[1], pc2: pc[2], pc3: pc[3], pc4: pc[4], pc5: pc[5], pc6: pc[6], pc7: pc[7],
+      days: days, cur: cur,
+      crew: CREW.slice(0, 4).map(mk), couples: CREW.slice(4).map(mk),
+      menuOpen: menu, onMenu: () => this.setState({ menu: !this.state.menu }),
+      drawerCls: 'dl-drawer' + (menu ? ' on' : ''), scrimCls: 'dl-scrim' + (menu ? ' on' : ''),
+      tools: [
+        { k: 'stay', label: 'Airbnb', img: './assets/logo-airbnb.png' },
+        { k: 'music', label: 'Spotify', img: './assets/logo-spotify.png' },
+        { k: 'itin', label: 'Itinerary', img: './assets/logo-itinerary.png' },
+        { k: 'split', label: 'Finances', img: './assets/logo-finances.png' },
+        { k: 'car', label: 'Car Rentals', img: './assets/logo-hertz.png' }
+      ].map((t) => ({ ...t, cls: 'dl-tool' + (tool === t.k ? ' on' : ''), pressed: tool === t.k ? 'true' : 'false', pick: () => this.setState({ tool: t.k }), aria: t.label })),
+      tStay: tool === 'stay', tMusic: tool === 'music', tSplit: tool === 'split', tCar: tool === 'car', carExt: CARIMG.ext, carInt: CARIMG.int, noCarExt: !CARIMG.ext, noCarInt: !CARIMG.int, carUrl: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(DAYS[active].place), tItin: tool === 'itin',
+      stayUrl: ['https://www.airbnb.com/rooms/1725404053056696611?source_impression_id=p3_1794116838_P3J-Fx_UWoCR3qIb', 'https://www.airbnb.com/rooms/1272738808718080796?source_impression_id=p3_1794116838_P3J-Fx_UWoCR3qIb', 'https://www.airbnb.com/rooms/1272738808718080796?source_impression_id=p3_1794116838_P3J-Fx_UWoCR3qIb', 'https://www.airbnb.com/rooms/771250235792838054?source_impression_id=p3_1794116838_P3J-Fx_UWoCR3qIb', 'https://www.airbnb.com/rooms/1347358301911737693?photo_id=2080855005&source_impression_id=p3_b19ee8f7-f71f-483f-9ea5-76448a8a8f8d_1347358301911737693_2&previous_page_section_name=1000', 'https://www.airbnb.com/rooms/1347358301911737693?photo_id=2080855005&source_impression_id=p3_b19ee8f7-f71f-483f-9ea5-76448a8a8f8d_1347358301911737693_2&previous_page_section_name=1000', 'https://www.airbnb.com/rooms/1347358301911737693?photo_id=2080855005&source_impression_id=p3_b19ee8f7-f71f-483f-9ea5-76448a8a8f8d_1347358301911737693_2&previous_page_section_name=1000', ''][active] || ('https://www.airbnb.com/s/' + encodeURIComponent(DAYS[active].place) + '/homes'),
+      stayLabel: active < 7 ? 'Open your Airbnb booking' : 'Search stays on Airbnb',
+      stayMsg: active < 7 ? 'This is where the group is staying tonight.' : 'No stay added for this day yet.',
+      musicUrl: 'https://open.spotify.com/search/' + encodeURIComponent(DAYS[active].place + ' road trip'),
+      splitUrl: 'https://secure.splitwise.com/',
+      detailOpen: detail, onDetail: () => this.setState({ detail: !this.state.detail }),
+      detailLabel: detail ? 'Collapse the day details' : 'Expand the day details',
+      detailPath: detail ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+      noPrev: active === 0, noNext: active === 7,
+      onPrev: () => { this.stopPlay(); this.pick(Math.max(0, this.state.active - 1)); },
+      onNext: () => { this.stopPlay(); this.pick(Math.min(7, this.state.active + 1)); },
+      onPlay: () => this.togglePlay(),
+      onFocus: () => this.setState({ focus: !this.state.focus }),
+      onLm: () => this.setState({ lm: !this.state.lm }),
+      lmPressed: lm,
+      playText: playing ? 'Pause the trip' : 'Drive me through the entire trip',
+      playLabel: playing ? 'Pause the drive' : 'Drive me through the entire trip',
+      playPath: playing ? 'M7 4h4v16H7zM13 4h4v16h-4z' : 'M6 4l14 8-14 8z',
+      focusText: focus ? 'Whole map' : 'Zoom in',
+      focusLabel: focus ? 'Zoom out to the whole map' : 'Zoom in to the current stop'
+    };
+  }
+}
+</script>
+</body>
+</html>
