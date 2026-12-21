@@ -44,6 +44,8 @@ body{margin:0}
 .dl-itc.lt{background:#f5f5f7;color:#1d1d1f}
 .dl-itart{position:relative;aspect-ratio:16/8.4;overflow:hidden}
 .dl-itart video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.dl-snd{position:absolute;right:12px;top:12px;z-index:3;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 13px;font:600 12px/1 -apple-system,system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.dl-snd svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dl-itart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block;-webkit-user-drag:none}
 .dl-itsc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.62))}
 .dl-ittx{position:absolute;left:0;right:0;bottom:0;padding:0 28px clamp(20px,4vw,38px);text-align:center;color:#fff}
@@ -320,9 +322,16 @@ body{margin:0}
 .dl-fm-h h3{margin:0;font:600 24px/1.15 'Fraunces',serif;color:#f4f5f8;overflow-wrap:anywhere}
 .dl-fm .dl-fin-list{max-height:220px}
 .dl-fin-hb{display:flex;align-items:center;gap:10px}
-.dl-fin-agg{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid #3a3f6e;background:linear-gradient(180deg,#232846,#1b1f38);color:#cfd4ff;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
-.dl-fin-agg:hover{background:#2b3158;border-color:#7c86ff;color:#fff}
-.dl-fin-agg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dl-fin-agg{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 8px;border-radius:16px;border:1px solid #7c86ff;background:linear-gradient(180deg,#5b66e6,#434cc4);color:#fff;font:700 14px 'DM Sans',sans-serif;cursor:pointer;text-align:left;box-shadow:0 8px 22px -8px rgba(110,122,255,.8);animation:dlAggP 2.6s ease-in-out infinite;transition:transform .15s,filter .15s}
+.dl-fin-agg:hover{filter:brightness(1.1);transform:translateY(-1px);animation:none;box-shadow:0 10px 26px -8px rgba(124,134,255,.95)}
+.dl-agg-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.18)}
+.dl-fin-agg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dl-agg-tx{display:flex;flex-direction:column;gap:3px;line-height:1}
+.dl-agg-tx b{font:700 15px 'DM Sans',sans-serif}
+.dl-agg-tx small{font:500 11px 'DM Sans',sans-serif;color:#dfe2ff;opacity:.9;white-space:nowrap}
+.dl-fin-agg .dl-agg-go{width:18px;height:18px;opacity:.9;margin-left:2px}
+@keyframes dlAggP{0%,100%{box-shadow:0 8px 22px -8px rgba(110,122,255,.8),0 0 0 0 rgba(124,134,255,.55)}60%{box-shadow:0 8px 22px -8px rgba(110,122,255,.8),0 0 0 10px rgba(124,134,255,0)}}
+@media(prefers-reduced-motion:reduce){.dl-fin-agg{animation:none}}
 .dl-fin-agg:focus-visible{outline:2.5px solid #7c86ff;outline-offset:2px}
 .dl-xs{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 2px;padding:10px 16px 10px 14px;border-radius:18px;border:2px solid var(--ink);background:linear-gradient(120deg,#16101f,#2b1840 55%,#4a1f3a);color:#f8efe0;cursor:pointer;box-shadow:0 3px 0 var(--ink);font-family:'DM Sans',sans-serif;text-align:left;transition:transform .12s,box-shadow .12s}
 .dl-xs:hover{transform:translateY(1px);box-shadow:0 2px 0 var(--ink)}
@@ -358,10 +367,52 @@ body{margin:0}
 .dl-xs-nav button:hover:not(:disabled){background:#272c3a}
 .dl-xs-nav button:disabled{opacity:.35;cursor:default}
 .dl-xs-nav button:focus-visible{outline:3px solid #7c86ff;outline-offset:2px}
+.dl-shr{margin-bottom:20px}
+.dl-shr-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#0f1218;border:1px solid #2c303a;margin-top:8px}
+.dl-shr-seg button{height:42px;border:0;border-radius:10px;background:transparent;color:#9aa3b5;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.dl-shr-seg button.on{background:#262b3b;color:#f4f5f8;box-shadow:0 0 0 1px #3a3f6e inset}
+.dl-shr-seg button:focus-visible,.dl-shr-ev:focus-visible,.dl-ag-st:focus-visible,.dl-ag-undo:focus-visible{outline:3px solid #7c86ff;outline-offset:2px}
+.dl-shr-box{margin-top:10px;padding:6px 12px 12px;border-radius:14px;border:1px solid #2c303a;background:rgba(21,24,32,.78)}
+.dl-shr-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #20242d;font:500 14.5px 'DM Sans',sans-serif;color:#e8eaed}
+.dl-shr-row>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-shr-row .dl-fo-av{width:30px;height:30px}
+.dl-shr-in{position:relative;flex:none;width:128px}
+.dl-shr-in span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9aa1b2;font:500 15px 'DM Sans',sans-serif;pointer-events:none}
+.dl-shr-in input{width:100%;height:40px;padding:0 12px 0 26px;border-radius:10px;border:1px solid #333847;background:#0f1218;color:#f4f5f8;font:600 15px 'DM Sans',sans-serif;text-align:right;box-sizing:border-box}
+.dl-shr-in input:focus{outline:2px solid #7c86ff;outline-offset:1px}
+.dl-shr-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;flex-wrap:wrap}
+.dl-shr-sum{font:700 14px 'DM Sans',sans-serif;color:#aeb5ff}
+.dl-shr-sum.ok{color:#7ee0a6}.dl-shr-sum.bad{color:#ff8f8f}
+.dl-shr-ev{height:34px;padding:0 14px;border-radius:999px;border:1px solid #3a3f6e;background:rgba(124,134,255,.12);color:#c9ceff;font:700 13px 'DM Sans',sans-serif;cursor:pointer}
+.dl-pp-amt{margin-left:auto;font:700 14px 'DM Sans',sans-serif;color:#aeb5ff}
+.dl-ag-st{flex:none;height:36px;padding:0 16px;border-radius:999px;border:1px solid #3d7a5a;background:rgba(126,224,166,.12);color:#7ee0a6;font:700 14px 'DM Sans',sans-serif;cursor:pointer;margin-left:6px}
+.dl-ag-st:hover{background:rgba(126,224,166,.22)}
+.dl-ag-st.arm{background:#7ee0a6;color:#0d0f14}
+.dl-ag-sa{flex:none;display:flex;align-items:center;gap:8px;margin-left:10px}
+.dl-ag-sl{font:600 12px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9aa3b5}
+.dl-ag-sa .dl-shr-in{width:112px}.dl-ag-sa .dl-shr-in input{height:36px}
+.dl-ag-serr{flex-basis:100%;margin:0;text-align:right;font:600 13px 'DM Sans',sans-serif;color:#ff8f8f}
+.dl-ag-undo{flex:none;height:30px;padding:0 12px;border-radius:999px;border:1px solid #3a3f4f;background:transparent;color:#c4c9d6;font:600 12.5px 'DM Sans',sans-serif;cursor:pointer}
+.dl-ag-undo:hover{background:#1c202b}
 .dl-ag{width:min(780px,100%)}
 .dl-ag-tabs{display:flex;gap:6px;padding:4px;margin-bottom:18px;border-radius:14px;background:#0d0f15;border:1px solid #2c303a}
 .dl-ag-tab{flex:1;height:44px;border:0;border-radius:10px;background:transparent;color:#9aa1b2;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:background .15s,color .15s}
 .dl-ag-tab:hover{color:#fff}.dl-ag-tab.on{background:#2a3050;color:#fff;box-shadow:0 0 0 1px #4a539a inset}
+.dl-an-pw{display:flex;justify-content:center;padding:6px 0 16px}
+.dl-an-pie{width:230px;height:230px;border-radius:50%;box-shadow:0 0 0 3px #13161d,0 0 0 4px #2c303a,0 18px 40px -16px rgba(0,0,0,.7)}
+.dl-an-stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#1c202b;margin:4px 0 14px;gap:2px}
+.dl-an-stack i{display:block;height:100%}
+.dl-an-row{padding:10px 4px 12px;border-bottom:1px solid #20242d}
+.dl-an-top{display:flex;align-items:center;gap:10px}
+.dl-an-top b{font:600 14.5px 'DM Sans',sans-serif;color:#f4f5f8;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-an-n{flex:1 1 auto;min-width:0;font:500 12.5px 'DM Sans',sans-serif;color:#8a91a3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-an-top strong{flex:0 0 auto;font:700 15px 'DM Sans',sans-serif;color:#f4f5f8}
+.dl-an-top em{flex:0 0 58px;text-align:right;font:700 13px 'DM Sans',sans-serif;font-style:normal;color:#aeb5ff}
+.dl-an-dot{flex:0 0 10px;height:10px;border-radius:50%}
+.dl-an-bar{height:8px;border-radius:999px;background:#1c202b;margin-top:9px;overflow:hidden}
+.dl-an-bar i{display:block;height:100%;border-radius:999px}
+.dl-an-note{margin:-4px 0 6px;font:500 12.5px 'DM Sans',sans-serif;color:#8a91a3}
+.dl-an-top .dl-fo-av{width:28px;height:28px;font-size:12px;flex:none}
 .dl-ag-day{margin-bottom:14px}
 .dl-ag-ln{display:flex;align-items:center;gap:10px;height:46px;padding:0 4px;border-bottom:1px solid #20242d}
 .dl-ag-dot{flex:0 0 6px;height:6px;border-radius:50%;background:#7c86ff}
@@ -396,7 +447,7 @@ body{margin:0}
 .dl-ag-brow .dl-fo-av{width:28px;height:28px}
 .dl-ag-brow span{flex:1}.dl-ag-brow em{font-style:normal;font-weight:700}
 .dl-ag-bal.pos{color:#7ee0a6}.dl-ag-bal.neg{color:#ff9c9c}
-@media(max-width:560px){.dl-ag-k{flex-basis:100%;padding-top:0}.dl-ag-row{flex-wrap:wrap;gap:4px}.dl-fin-agg span{display:none}.dl-fin-agg{padding:0 12px}}
+@media(max-width:560px){.dl-ag-k{flex-basis:100%;padding-top:0}.dl-ag-row{flex-wrap:wrap;gap:4px}.dl-agg-tx small{display:none}.dl-fin-agg{padding:0 10px 0 6px;height:48px}}
 .dl-fin-sh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
 .dl-fin-sh h3{margin:0;flex:1}
 .dl-fin-sh span{font:600 13px 'DM Sans',sans-serif;color:#9aa1b2}
@@ -429,6 +480,15 @@ body{margin:0}
 .dl-drive-note{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:rgba(42,106,110,.12);border:1px solid rgba(42,106,110,.3);font-size:13px}
 .dl-hl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:12px 0 0;padding:0}
 .dl-hl3 li{font-size:13px;line-height:1.4;padding:10px 12px;border-radius:12px;background:rgba(46,35,24,.06)}
+.dl-dtl{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 16px;border-radius:999px;font:700 13.5px 'DM Sans',sans-serif;white-space:nowrap;flex:none}
+.dl-dtl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dl-dtl.hint{background:#a2492c;border-color:#a2492c;color:#fff;animation:dlDtlP 2.4s ease-in-out infinite}
+.dl-dtl.hint:hover{filter:brightness(1.1);animation:none}
+.dl-dtl.hint svg{animation:dlDtlB 1.4s ease-in-out infinite}
+@keyframes dlDtlB{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
+@keyframes dlDtlP{0%,100%{box-shadow:0 0 0 0 rgba(162,73,44,.5)}60%{box-shadow:0 0 0 10px rgba(162,73,44,0)}}
+@media(prefers-reduced-motion:reduce){.dl-dtl.hint,.dl-dtl.hint svg{animation:none}}
+@media(max-width:420px){.dl-dtl .dl-dtl-t{display:none}.dl-dtl{padding:0 12px}.dl-dtl.hint .dl-dtl-t{display:inline}}
 .dl-iconbtn{min-width:44px;padding:0}
 
 .dl-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 4px}
@@ -447,6 +507,14 @@ body{margin:0}
 .dl-pan{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:12px}
 .dl-pan .dl-tag{margin:0}.dl-pn{margin:0;font-size:14px;line-height:1.45}
 .dl-pan a.dl-btn{text-decoration:none}
+.dl-addr{align-self:stretch;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:#fffaf0;border:1.5px dashed rgba(46,35,24,.4)}
+.dl-addr-k{font:700 10.5px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+.dl-addr-r{display:flex;align-items:flex-start;gap:10px}
+.dl-addr-r svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--rust);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl-addr-t{font:600 17px/1.35 'DM Sans',sans-serif;font-style:normal;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:text}
+.dl-addr-a{display:flex;flex-wrap:wrap;gap:8px}
+.dl-addr-c{display:flex;align-items:baseline;gap:12px;margin-top:4px;padding-top:10px;border-top:1px dashed rgba(46,35,24,.3)}
+.dl-addr-cv{font:700 17px 'DM Sans',sans-serif;color:var(--ink);user-select:all;-webkit-user-select:all}
 .dl-cars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .dl-rcar{padding:12px 14px;border-radius:14px;background:rgba(255,250,240,.9);border:1.5px solid rgba(46,35,24,.25);display:flex;flex-direction:column;gap:6px}
 .dl-rcar h4 small{font:600 12px "DM Sans",sans-serif;color:var(--muted);margin-left:4px}
@@ -691,12 +759,12 @@ body{margin:0}
 <article class="dl-itc dl-itd" data-t="11:30 AM – 12:00 PM" style="--g1:#3a5a7e;--g2:#d9a04a"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">1 / 9</span></div><h3>Drive to Lunch</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Las Vegas Airbnb</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>Lunch</b></div></div><p class="dl-itdvia">out for lunch</p><div class="dl-itdmeta"><div><span>Time</span><b>11:30 AM – 12:00 PM</b></div><div><span>Duration</span><b>30 min</b></div><p>A short drive to lunch before heading out to the dam.</p></div></article>
 <article class="dl-itc" data-t="12:00 PM – 1:00 PM"><div class="dl-itart"><img src="./assets/dec31-01.jpg" alt="A colorful lunch spread with bowls, sandwiches and fruit" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Lunch · Stop 1</p><h3>Lunch</h3></div><span class="dl-itn">2 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>12:00 PM – 1:00 PM</b></div><div><span>Duration</span><b>1 hr</b></div><p>A proper sit-down lunch to fuel up for the afternoon.</p></div></article>
 <article class="dl-itc dl-itd" data-t="1:00 PM – 2:00 PM" style="--g1:#6a5238;--g2:#d79a52"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">3 / 9</span></div><h3>Drive to Hoover Dam</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Lunch</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>Hoover Dam</b></div></div><p class="dl-itdvia">out of the city</p><div class="dl-itdmeta"><div><span>Time</span><b>1:00 PM – 2:00 PM</b></div><div><span>Duration</span><b>1 hr</b></div><p>Head southeast out of the city to the Nevada and Arizona border.</p></div></article>
-<article class="dl-itc" data-t="2:00 PM – 3:30 PM"><div class="dl-itart"><img src="./assets/dec31-02.jpg" alt="Hoover Dam intake towers and the bypass bridge above the blue reservoir" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 2</p><h3>Hoover Dam Tour</h3></div><span class="dl-itn">4 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>2:00 PM – 3:30 PM</b></div><div><span>Duration</span><b>1 hr 30 min</b></div><p>Tour Hoover Dam. Walk the top of the dam, look down the face to the Colorado River and learn how it was built.</p></div></article>
+<article class="dl-itc" data-t="2:00 PM – 3:30 PM"><div class="dl-itart"><img src="./assets/dec31-02.jpg" alt="Hoover Dam and its power plant in the canyon at sunset" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 2</p><h3>Hoover Dam Tour</h3></div><span class="dl-itn">4 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>2:00 PM – 3:30 PM</b></div><div><span>Duration</span><b>1 hr 30 min</b></div><p>Tour Hoover Dam. Walk the top of the dam, look down the face to the Colorado River and learn how it was built.</p></div></article>
 <article class="dl-itc dl-itd" data-t="3:30 PM – 4:30 PM" style="--g1:#3a4a6e;--g2:#c9743f"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">5 / 9</span></div><h3>Drive to the Las Vegas Strip</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Hoover Dam</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>The Strip</b></div></div><p class="dl-itdvia">back to Vegas</p><div class="dl-itdmeta"><div><span>Time</span><b>3:30 PM – 4:30 PM</b></div><div><span>Duration</span><b>1 hr</b></div><p>Back to Las Vegas and onto the Strip.</p></div></article>
-<article class="dl-itc" data-t="4:30 PM – 6:30 PM"><div class="dl-itart"><img src="./assets/dec31-03.jpg" alt="The Las Vegas Strip and Bellagio fountains lit up at night" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 3</p><h3>Las Vegas Strip: Another Tour</h3></div><span class="dl-itn">6 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>4:30 PM – 6:30 PM</b></div><div><span>Duration</span><b>2 hr 15 min</b></div><p>A second slow lap of the Strip in the evening light, with more hotels, more neon and more photos.</p></div></article>
+<article class="dl-itc" data-t="4:30 PM – 6:30 PM"><div class="dl-itart"><img src="./assets/dec31-03.jpg" alt="The Las Vegas Strip from above at night, with the Eiffel Tower replica and the High Roller" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 3</p><h3>Las Vegas Strip: Another Tour</h3></div><span class="dl-itn">6 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>4:30 PM – 6:30 PM</b></div><div><span>Duration</span><b>2 hr 15 min</b></div><p>A second slow lap of the Strip in the evening light, with more hotels, more neon and more photos.</p></div></article>
 <article class="dl-itc" data-t="6:30 PM – 7:30 PM"><div class="dl-itart"><img src="./assets/dec31-04.jpg" alt="A back-lit bar shelf stocked with bottles" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 4</p><h3>New Year’s Shopping</h3></div><span class="dl-itn">7 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>6:30 PM – 7:30 PM</b></div><div><span>Duration</span><b>1 hr</b></div><p>Pick up snacks, drinks and party supplies for tonight.</p></div></article>
-<article class="dl-itc" data-t="7:30 PM – 9:00 PM"><div class="dl-itart"><img src="./assets/dec31-05.jpg" alt="The Airbnb pool and lounge chairs at sunset" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 5</p><h3>Drive to the Airbnb, Relax and Packing</h3></div><span class="dl-itn">8 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>7:30 PM – 9:00 PM</b></div><div><span>Duration</span><b>1 hr 30 min</b></div><p>Head back to the Airbnb, then rest, get ready and start packing, because the trip wraps up tomorrow.</p></div></article>
-<article class="dl-itc" data-t="9:00 PM onward"><div class="dl-itart"><video src="./assets/dec31-party.mp4" poster="./assets/dec31-party-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Party clip"></video><div class="dl-itsc"></div><div class="dl-ittx"><p>New Year’s Eve · Stop 6</p><h3>New Year’s Party Start</h3></div><span class="dl-itn">9 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>9:00 PM onward</b></div><div><span>Duration</span><b>Open ended</b></div><p>The party starts. Dinner is ordered using Uber Eats or DoorDash, so nobody has to leave the Airbnb.</p></div></article>
+<article class="dl-itc" data-t="7:30 PM – 9:00 PM"><div class="dl-itart"><img src="./assets/dec31-05.jpg" alt="The Airbnb backyard with a putting green and pickleball court" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 5</p><h3>Drive to the Airbnb, Relax and Packing</h3></div><span class="dl-itn">8 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>7:30 PM – 9:00 PM</b></div><div><span>Duration</span><b>1 hr 30 min</b></div><p>Head back to the Airbnb, then rest, get ready and start packing, because the trip wraps up tomorrow.</p></div></article>
+<article class="dl-itc" data-t="9:00 PM onward"><div class="dl-itart"><video src="./assets/dec31-party.mp4" poster="./assets/dec31-party-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Party clip" data-snd="1"></video><div class="dl-itsc"></div><div class="dl-ittx"><p>New Year’s Eve · Stop 6</p><h3>New Year’s Party Start</h3></div><span class="dl-itn">9 / 9</span></div><div class="dl-itmeta"><div><span>Time</span><b>9:00 PM onward</b></div><div><span>Duration</span><b>Open ended</b></div><p>The party starts. Dinner is ordered using Uber Eats or DoorDash, so nobody has to leave the Airbnb.</p></div></article>
 </div>
 <section class="dl-itend"><h2>Happy New Year.</h2><p>Pack up, order dinner and ring in the new year together. One more day to go.</p><button onClick="{{it6Close}}">Back to the map</button></section>
 </div>
@@ -704,29 +772,29 @@ body{margin:0}
 <header class="dl-ithd"><button class="dl-itback" onClick="{{it5Close}}" aria-label="Close the itinerary and zoom back out to the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to map</button><span class="dl-ittl">Las Vegas &#183; Wed, Dec 30</span><span class="dl-itnow">{{it5Now}}</span><div class="dl-ittrack"><div class="dl-itfill" style="{{it5Fill}}"></div><i class="dl-itcar" style="{{it5Car}}"></i></div></header>
 <section class="dl-ithero"><p class="dl-iteye">Day 6 &#183; Wednesday, December 30</p><h1>The big Vegas day.<br>Sign to Sphere to XS.</h1><p>Group photos at the sign, a walk down the Strip through the big casinos, lunch at Eataly, the Sphere show, dinner at Esther&#8217;s Kitchen and a night out at XS. Scroll to follow the day hour by hour.</p><div class="dl-itstats"><div><b>10:30 AM</b><span>Leave the Airbnb</span></div><div><b>13</b><span>Stops</span></div><div><b>2 hr</b><span>Sphere show</span></div><div><b>1:30 AM</b><span>Back to Airbnb</span></div></div></section>
 <div class="dl-itlist">
-<article class="dl-itc" data-t="10:30 AM"><div class="dl-itart"><img src="./assets/dec30-01.jpg" alt="The Airbnb pool at sunset" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 1</p><h3>Leave the Airbnb</h3></div><span class="dl-itn">1 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>10:30 AM</b></div><div><span>Duration</span><b>Departure</b></div><p>Everyone in the cars and out the door. Check that you have your ID, your phone charger and your camera before heading out.</p></div></article>
+<article class="dl-itc" data-t="10:30 AM"><div class="dl-itart"><img src="./assets/dec30-01.jpg" alt="The Airbnb backyard with a putting green and pickleball court" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 1</p><h3>Leave the Airbnb</h3></div><span class="dl-itn">1 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>10:30 AM</b></div><div><span>Duration</span><b>Departure</b></div><p>Everyone in the cars and out the door. Check that you have your ID, your phone charger and your camera before heading out.</p></div></article>
 <article class="dl-itc dl-itd" data-t="10:30 AM – 11:00 AM" style="--g1:#2a5d7a;--g2:#d79a52"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">2 / 24</span></div><h3>Drive to the Las Vegas Sign</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Las Vegas Airbnb</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>Las Vegas Sign</b></div></div><p class="dl-itdvia">to the famous sign</p><div class="dl-itdmeta"><div><span>Time</span><b>10:30 AM – 11:00 AM</b></div><div><span>Duration</span><b>30 min</b></div><p>Drive to the Welcome to Fabulous Las Vegas sign for the classic photo stop.</p></div></article>
 <article class="dl-itc" data-t="11:00 AM – 11:20 AM"><div class="dl-itart"><img src="./assets/dec30-02.jpg" alt="The Welcome to Fabulous Las Vegas sign" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 2</p><h3>Group Photographs</h3></div><span class="dl-itn">3 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>11:00 AM – 11:20 AM</b></div><div><span>Duration</span><b>20 min</b></div><p>Line up at the sign for the big group photo. Take turns with the camera so everyone gets a shot.</p></div></article>
 <article class="dl-itc dl-itd" data-t="11:20 AM – 11:35 AM" style="--g1:#3a4a8e;--g2:#c9503f"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">4 / 24</span></div><h3>Drive to New York-New York Hotel &amp; Casino</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Las Vegas Sign</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>New York-New York</b></div></div><p class="dl-itdvia">onto the Strip</p><div class="dl-itdmeta"><div><span>Time</span><b>11:20 AM – 11:35 AM</b></div><div><span>Duration</span><b>15 min</b></div><p>A short drive up onto the Strip.</p></div></article>
-<article class="dl-itc" data-t="11:35 AM – 12:10 PM"><div class="dl-itart"><img src="./assets/dec30-03.jpg" alt="New York-New York Hotel & Casino at night" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 3</p><h3>New York-New York Hotel &amp; Casino</h3></div><span class="dl-itn">5 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>11:35 AM – 12:10 PM</b></div><div><span>Duration</span><b>35 min</b></div><p>Wander the casino floor and the Manhattan-style streets inside the hotel.</p></div></article>
+<article class="dl-itc" data-t="11:35 AM – 12:10 PM"><div class="dl-itart"><img src="./assets/dec30-03.jpg" alt="New York-New York Hotel & Casino towers and roller coaster by day" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 3</p><h3>New York-New York Hotel &amp; Casino</h3></div><span class="dl-itn">5 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>11:35 AM – 12:10 PM</b></div><div><span>Duration</span><b>35 min</b></div><p>Wander the casino floor and the Manhattan-style streets inside the hotel.</p></div></article>
 <article class="dl-itc dl-itd" data-t="12:10 PM – 12:25 PM" style="--g1:#3a4a8e;--g2:#2e7a5a"><div class="dl-itdtop"><span class="dl-itdtag">Walk</span><span class="dl-itdn">6 / 24</span></div><h3>Walk towards MGM Grand</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>New York-New York</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-20 -44 40 48" aria-hidden="true"><circle cx="0" cy="-36" r="6" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></circle><path d="M0,-29 L0,-12 M0,-24 L-9,-16 M0,-24 L9,-18 M0,-12 L-8,2 M0,-12 L8,2" fill="none" stroke="#f5f1e8" stroke-width="5" stroke-linecap="round"></path></svg></div><div class="dl-itdend r"><i></i><b>MGM Grand</b></div></div><p class="dl-itdvia">a stroll down the Strip</p><div class="dl-itdmeta"><div><span>Time</span><b>12:10 PM – 12:25 PM</b></div><div><span>Duration</span><b>15 min</b></div><p>A short walk down the Strip to MGM Grand.</p></div></article>
-<article class="dl-itc" data-t="12:25 PM – 12:45 PM"><div class="dl-itart"><img src="./assets/dec30-04.jpg" alt="Park MGM and Eataly" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 4</p><h3>MGM Grand Tour</h3></div><span class="dl-itn">7 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>12:25 PM – 12:45 PM</b></div><div><span>Duration</span><b>20 min</b></div><p>A quick look around MGM Grand, one of the biggest resorts on the Strip.</p></div></article>
+<article class="dl-itc" data-t="12:25 PM – 12:45 PM"><div class="dl-itart"><img src="./assets/dec30-04.jpg" alt="Park MGM and the Strip skyline at night" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 4</p><h3>MGM Grand Tour</h3></div><span class="dl-itn">7 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>12:25 PM – 12:45 PM</b></div><div><span>Duration</span><b>20 min</b></div><p>A quick look around MGM Grand, one of the biggest resorts on the Strip.</p></div></article>
 <article class="dl-itc dl-itd" data-t="12:45 PM – 1:00 PM" style="--g1:#2e6a4a;--g2:#c9784a"><div class="dl-itdtop"><span class="dl-itdtag">Walk</span><span class="dl-itdn">8 / 24</span></div><h3>Walk towards Eataly</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>MGM Grand</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-20 -44 40 48" aria-hidden="true"><circle cx="0" cy="-36" r="6" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></circle><path d="M0,-29 L0,-12 M0,-24 L-9,-16 M0,-24 L9,-18 M0,-12 L-8,2 M0,-12 L8,2" fill="none" stroke="#f5f1e8" stroke-width="5" stroke-linecap="round"></path></svg></div><div class="dl-itdend r"><i></i><b>Eataly</b></div></div><p class="dl-itdvia">heading to lunch</p><div class="dl-itdmeta"><div><span>Time</span><b>12:45 PM – 1:00 PM</b></div><div><span>Duration</span><b>15 min</b></div><p>Walk over for lunch.</p></div></article>
-<article class="dl-itc" data-t="1:00 PM – 1:45 PM"><div class="dl-itart"><img src="./assets/dec30-05.jpg" alt="Eataly and Park MGM casino entrance" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Lunch · Stop 5</p><h3>Lunch @ Eataly</h3></div><span class="dl-itn">9 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>1:00 PM – 1:45 PM</b></div><div><span>Duration</span><b>45 min</b></div><p>Lunch at Eataly, the Italian restaurant and market. Refuel before the afternoon of casinos.</p></div></article>
+<article class="dl-itc" data-t="1:00 PM – 1:45 PM"><div class="dl-itart"><img src="./assets/dec30-05.jpg" alt="Eataly Las Vegas market hall with the clock and L’Aperitivo bar" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Lunch · Stop 5</p><h3>Lunch @ Eataly</h3></div><span class="dl-itn">9 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>1:00 PM – 1:45 PM</b></div><div><span>Duration</span><b>45 min</b></div><p>Lunch at Eataly, the Italian restaurant and market. Refuel before the afternoon of casinos.</p></div></article>
 <article class="dl-itc dl-itd" data-t="1:45 PM – 2:00 PM" style="--g1:#6a4a3e;--g2:#d79a52"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">10 / 24</span></div><h3>Drive to Bellagio</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Eataly</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>Bellagio</b></div></div><p class="dl-itdvia">up the Strip</p><div class="dl-itdmeta"><div><span>Time</span><b>1:45 PM – 2:00 PM</b></div><div><span>Duration</span><b>15 min</b></div><p>A short drive up the Strip to Bellagio.</p></div></article>
-<article class="dl-itc" data-t="2:00 PM – 3:30 PM"><div class="dl-itart"><img src="./assets/dec30-06.jpg" alt="Bellagio and its fountains at sunset" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 6</p><h3>Bellagio Casino and Gambling</h3></div><span class="dl-itn">11 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>2:00 PM – 3:30 PM</b></div><div><span>Duration</span><b>1 hr 30 min</b></div><p>An hour and a half in the Bellagio casino. Set a budget before you sit down and stick to it.</p></div></article>
-<article class="dl-itc" data-t="3:30 PM – 4:00 PM"><div class="dl-itart"><img src="./assets/dec30-07.jpg" alt="Bellagio Conservatory seasonal display" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 7</p><h3>Bellagio Conservatory</h3></div><span class="dl-itn">12 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>3:30 PM – 4:00 PM</b></div><div><span>Duration</span><b>30 min</b></div><p>Walk through the Bellagio Conservatory and Botanical Gardens and its seasonal displays.</p></div></article>
+<article class="dl-itc" data-t="2:00 PM – 3:30 PM"><div class="dl-itart"><img src="./assets/dec30-06.jpg" alt="Bellagio and its lake at dusk" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 6</p><h3>Bellagio Casino and Gambling</h3></div><span class="dl-itn">11 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>2:00 PM – 3:30 PM</b></div><div><span>Duration</span><b>1 hr 30 min</b></div><p>An hour and a half in the Bellagio casino. Set a budget before you sit down and stick to it.</p></div></article>
+<article class="dl-itc" data-t="3:30 PM – 4:00 PM"><div class="dl-itart"><img src="./assets/dec30-07.jpg" alt="Bellagio Conservatory seasonal flower display" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 7</p><h3>Bellagio Conservatory</h3></div><span class="dl-itn">12 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>3:30 PM – 4:00 PM</b></div><div><span>Duration</span><b>30 min</b></div><p>Walk through the Bellagio Conservatory and Botanical Gardens and its seasonal displays.</p></div></article>
 <article class="dl-itc dl-itd" data-t="4:00 PM – 4:15 PM" style="--g1:#5a3a6e;--g2:#c9503f"><div class="dl-itdtop"><span class="dl-itdtag">Walk</span><span class="dl-itdn">13 / 24</span></div><h3>Walk towards Caesars Palace</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Bellagio</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-20 -44 40 48" aria-hidden="true"><circle cx="0" cy="-36" r="6" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></circle><path d="M0,-29 L0,-12 M0,-24 L-9,-16 M0,-24 L9,-18 M0,-12 L-8,2 M0,-12 L8,2" fill="none" stroke="#f5f1e8" stroke-width="5" stroke-linecap="round"></path></svg></div><div class="dl-itdend r"><i></i><b>Caesars Palace</b></div></div><p class="dl-itdvia">across the Strip</p><div class="dl-itdmeta"><div><span>Time</span><b>4:00 PM – 4:15 PM</b></div><div><span>Duration</span><b>15 min</b></div><p>A short walk along the Strip to Caesars Palace.</p></div></article>
-<article class="dl-itc" data-t="4:15 PM – 4:45 PM"><div class="dl-itart"><img src="./assets/dec30-08.jpg" alt="Caesars Palace at dusk" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 8</p><h3>Caesars Palace</h3></div><span class="dl-itn">14 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>4:15 PM – 4:45 PM</b></div><div><span>Duration</span><b>30 min</b></div><p>Explore Caesars Palace and its marble halls and shops.</p></div></article>
-<article class="dl-itc" data-t="4:45 PM – 6:15 PM"><div class="dl-itart"><img src="./assets/dec30-09.jpg" alt="The Las Vegas Strip and Bellagio fountains at night" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 9</p><h3>Walk on the Las Vegas Strip</h3></div><span class="dl-itn">15 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>4:45 PM – 6:15 PM</b></div><div><span>Duration</span><b>1 hr 30 min</b></div><p>A relaxed stroll along the Strip at golden hour with the hotels and neon lighting up.</p></div></article>
+<article class="dl-itc" data-t="4:15 PM – 4:45 PM"><div class="dl-itart"><img src="./assets/dec30-08.jpg" alt="Caesars Palace at dusk from above" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 8</p><h3>Caesars Palace</h3></div><span class="dl-itn">14 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>4:15 PM – 4:45 PM</b></div><div><span>Duration</span><b>30 min</b></div><p>Explore Caesars Palace and its marble halls and shops.</p></div></article>
+<article class="dl-itc" data-t="4:45 PM – 6:15 PM"><div class="dl-itart"><img src="./assets/dec30-09.jpg" alt="The Las Vegas Strip glowing at night" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 9</p><h3>Walk on the Las Vegas Strip</h3></div><span class="dl-itn">15 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>4:45 PM – 6:15 PM</b></div><div><span>Duration</span><b>1 hr 30 min</b></div><p>A relaxed stroll along the Strip at golden hour with the hotels and neon lighting up.</p></div></article>
 <article class="dl-itc dl-itd" data-t="6:15 PM – 6:30 PM" style="--g1:#1a1e4e;--g2:#4a3a8e"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">16 / 24</span></div><h3>Drive to Sphere</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>The Strip</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>Sphere</b></div></div><p class="dl-itdvia">to the show</p><div class="dl-itdmeta"><div><span>Time</span><b>6:15 PM – 6:30 PM</b></div><div><span>Duration</span><b>15 min</b></div><p>A short drive over to Sphere for tonight’s show.</p></div></article>
 <article class="dl-itc" data-t="6:30 PM – 8:30 PM"><div class="dl-itart"><img src="./assets/dec30-10.jpg" alt="Sphere glowing at night" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 10</p><h3>Sphere Show Entrance and the Show Itself</h3></div><span class="dl-itn">17 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>6:30 PM – 8:30 PM</b></div><div><span>Duration</span><b>2 hr</b></div><p>Get in early, find your seats and enjoy the show at Sphere.</p></div></article>
 <article class="dl-itc dl-itd" data-t="8:30 PM – 8:50 PM" style="--g1:#1a1e4e;--g2:#3a3a6e"><div class="dl-itdtop"><span class="dl-itdtag">Walk</span><span class="dl-itdn">18 / 24</span></div><h3>Finding the Car and Starting</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Sphere</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-20 -44 40 48" aria-hidden="true"><circle cx="0" cy="-36" r="6" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></circle><path d="M0,-29 L0,-12 M0,-24 L-9,-16 M0,-24 L9,-18 M0,-12 L-8,2 M0,-12 L8,2" fill="none" stroke="#f5f1e8" stroke-width="5" stroke-linecap="round"></path></svg></div><div class="dl-itdend r"><i></i><b>The car</b></div></div><p class="dl-itdvia">finding the car</p><div class="dl-itdmeta"><div><span>Time</span><b>8:30 PM – 8:50 PM</b></div><div><span>Duration</span><b>20 min</b></div><p>Walk back to the car and get everyone loaded up and on the road.</p></div></article>
 <article class="dl-itc dl-itd" data-t="8:50 PM – 9:15 PM" style="--g1:#2a2e5e;--g2:#c9743f"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">19 / 24</span></div><h3>Drive to Esther’s Kitchen</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Sphere</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>Esther’s Kitchen</b></div></div><p class="dl-itdvia">to dinner</p><div class="dl-itdmeta"><div><span>Time</span><b>8:50 PM – 9:15 PM</b></div><div><span>Duration</span><b>25 min</b></div><p>Head downtown for dinner.</p></div></article>
 <article class="dl-itc" data-t="9:15 PM – 10:45 PM"><div class="dl-itart"><img src="./assets/dec30-11.jpg" alt="A busy dining room at Esther’s Kitchen" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Dinner · Stop 11</p><h3>Esther’s Kitchen Dinner</h3></div><span class="dl-itn">20 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>9:15 PM – 10:45 PM</b></div><div><span>Duration</span><b>1 hr 30 min</b></div><p>A long, relaxed dinner at Esther’s Kitchen to fuel up for the night ahead.</p></div></article>
 <article class="dl-itc dl-itd" data-t="10:45 PM – 11:15 PM" style="--g1:#14123a;--g2:#7a3f8e"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">21 / 24</span></div><h3>Drive to XS Night Club</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Esther’s Kitchen</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>XS Night Club</b></div></div><p class="dl-itdvia">to the club</p><div class="dl-itdmeta"><div><span>Time</span><b>10:45 PM – 11:15 PM</b></div><div><span>Duration</span><b>30 min</b></div><p>Head to the club.</p></div></article>
-<article class="dl-itc" data-t="11:15 PM – 11:45 PM"><div class="dl-itart"><img src="./assets/dec30-12.jpg" alt="Crowd lining up outside the club" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 12</p><h3>Entering the Night Club</h3></div><span class="dl-itn">22 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>11:15 PM – 11:45 PM</b></div><div><span>Duration</span><b>30 min</b></div><p>Get through the line and security and head inside. Keep your ID handy.</p></div></article>
-<article class="dl-itc" data-t="11:45 PM – 1:30 AM"><div class="dl-itart"><img src="./assets/dec30-13.jpg" alt="A pool party at XS with fireworks" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 13</p><h3>Having Fun in the Night Club</h3></div><span class="dl-itn">23 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>11:45 PM – 1:30 AM</b></div><div><span>Duration</span><b>1 hr 45 min</b></div><p>The big night out. Stick together and keep an eye on each other.</p></div></article>
+<article class="dl-itc" data-t="11:15 PM – 11:45 PM"><div class="dl-itart"><img src="./assets/dec30-12.jpg" alt="A golden sculpted wall above a grand staircase inside the club" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 12</p><h3>Entering the Night Club</h3></div><span class="dl-itn">22 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>11:15 PM – 11:45 PM</b></div><div><span>Duration</span><b>30 min</b></div><p>Get through the line and security and head inside. Keep your ID handy.</p></div></article>
+<article class="dl-itc" data-t="11:45 PM – 1:30 AM"><div class="dl-itart"><img src="./assets/dec30-13.jpg" alt="A packed XS pool party at Wynn with flames and confetti" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 13</p><h3>Clubbing @ XS Night Club</h3></div><span class="dl-itn">23 / 24</span></div><div class="dl-itmeta"><div><span>Time</span><b>11:45 PM – 1:30 AM</b></div><div><span>Duration</span><b>1 hr 45 min</b></div><p>The big night out. Stick together and keep an eye on each other.</p></div></article>
 <article class="dl-itc dl-itd" data-t="1:30 AM onward" style="--g1:#0b0d22;--g2:#2a3260"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">24 / 24</span></div><h3>Going Back to the Airbnb</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>XS Night Club</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>Las Vegas Airbnb</b></div></div><p class="dl-itdvia">call it a night</p><div class="dl-itdmeta"><div><span>Time</span><b>1:30 AM onward</b></div><div><span>Duration</span><b>Open ended</b></div><p>Head back to the Airbnb and rest up.</p></div></article>
 </div>
 <section class="dl-itend"><h2>What a day.</h2><p>Sign, Strip, Sphere and the club. Get some sleep, there&#8217;s one more day to go.</p><button onClick="{{it5Close}}">Back to the map</button></section>
@@ -753,7 +821,7 @@ body{margin:0}
 <header class="dl-ithd"><button class="dl-itback" onClick="{{it3Close}}" aria-label="Close the itinerary and zoom back out to the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to map</button><span class="dl-ittl">Joshua Tree &#183; Mon, Dec 28</span><span class="dl-itnow">{{it3Now}}</span><div class="dl-ittrack"><div class="dl-itfill" style="{{it3Fill}}"></div><i class="dl-itcar" style="{{it3Car}}"></i></div></header>
 <section class="dl-ithero"><p class="dl-iteye">Day 4 &#183; Monday, December 28</p><h1>Joshua Tree.<br>Boulders, views, stars.</h1><p>Check out, grab a bagel and head into the desert for trails, viewpoints and a sky full of stars, then on to the Indio Airbnb. Scroll to follow the day hour by hour.</p><div class="dl-itstats"><div><b>9:00 AM</b><span>Check out</span></div><div><b>9:15 PM</b><span>Arrive in Indio</span></div><div><b>6</b><span>Stops</span></div><div><b>2 hr</b><span>Longest drive</span></div></div></section>
 <div class="dl-itlist">
-<article class="dl-itc" data-t="9:00 AM – 10:00 AM"><div class="dl-itart"><img src="./assets/jt-01.jpg" alt="Sunlit palm-lined street with a tiled tower in Riverside" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 1</p><h3>Check out</h3></div><span class="dl-itn">1 / 13</span></div><div class="dl-itmeta"><div><span>Time</span><b>9:00 AM – 10:00 AM</b></div><div><span>Duration</span><b>60 min</b></div><p>Pack up, clear out the rooms and do a last sweep of the Riverside Airbnb before heading east.</p></div></article>
+<article class="dl-itc" data-t="9:00 AM – 10:00 AM"><div class="dl-itart"><img src="./assets/jt-01.jpg" alt="Palm trees framing a city skyline across the water at sunset" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 1</p><h3>Check out</h3></div><span class="dl-itn">1 / 13</span></div><div class="dl-itmeta"><div><span>Time</span><b>9:00 AM – 10:00 AM</b></div><div><span>Duration</span><b>60 min</b></div><p>Pack up, clear out the rooms and do a last sweep of the Riverside Airbnb before heading east.</p></div></article>
 <article class="dl-itc dl-itd" data-t="10:00 AM – 10:20 AM" style="--g1:#4a5a6e;--g2:#c08a4a"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">2 / 13</span></div><h3>To East Coast Bagel</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>Riverside Airbnb</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>East Coast Bagel</b></div></div><p class="dl-itdvia">breakfast stop</p><div class="dl-itdmeta"><div><span>Time</span><b>10:00 AM – 10:20 AM</b></div><div><span>Duration</span><b>20 min</b></div><p>A short drive to grab breakfast before the long ride to the park.</p></div></article>
 <article class="dl-itc dl-itd" data-t="10:20 AM – 12:00 PM" style="--g1:#6a5a3e;--g2:#d79a52"><div class="dl-itdtop"><span class="dl-itdtag">Drive</span><span class="dl-itdn">3 / 13</span></div><h3>Drive to Joshua Tree National Park</h3><div class="dl-itdrow"><div class="dl-itdend"><i></i><b>East Coast Bagel</b></div><div class="dl-itdtrack"><span class="dl-itdroad"></span><svg class="dl-itcarv" viewBox="-30 -34 60 38" aria-hidden="true"><rect x="-26" y="-18" width="52" height="16" rx="7" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></rect><path d="M-14,-18 Q-10,-30 0,-30 L12,-30 Q20,-28 22,-18Z" fill="#f5f1e8" stroke="#2e2318" stroke-width="2"></path><path d="M-10,-19 Q-7,-27 0,-27 L5,-27 L5,-19Z M8,-19 L8,-27 L12,-27 Q18,-25 19,-19Z" fill="#7fb4c8"></path><circle cx="-14" cy="-2" r="5" fill="#2e2318"></circle><circle cx="14" cy="-2" r="5" fill="#2e2318"></circle></svg></div><div class="dl-itdend r"><i></i><b>Joshua Tree National Park</b></div></div><p class="dl-itdvia">east into the desert</p><div class="dl-itdmeta"><div><span>Time</span><b>10:20 AM – 12:00 PM</b></div><div><span>Duration</span><b>1 hr 40 min</b></div><p>Head east into the desert. Fuel up and use the restroom before entering the park, services inside are limited.</p></div></article>
 <article class="dl-itc" data-t="12:00 PM – 1:00 PM"><div class="dl-itart"><img src="./assets/jt-02.jpg" alt="A large granite boulder rising from the Joshua Tree desert under a deep blue sky" loading="lazy" draggable="false"><div class="dl-itsc"></div><div class="dl-ittx"><p>Stop 2</p><h3>Hidden Valley Trail</h3></div><span class="dl-itn">4 / 13</span></div><div class="dl-itmeta"><div><span>Time</span><b>12:00 PM – 1:00 PM</b></div><div><span>Duration</span><b>1 hr</b></div><p>A short loop through a boulder-ringed valley once used to hide cattle. Easy walking among Joshua trees and granite rock piles.</p></div></article>
@@ -829,8 +897,8 @@ Landmarks
 <div class="dl-daynum">Day {{cur.n}} · {{cur.dow}}, {{cur.md}} · {{cur.st}}</div>
 <h2 class="dl-h2">{{cur.place}}</h2>
 </div>
-<button class="dl-btn dl-iconbtn" onClick="{{onDetail}}" aria-label="{{detailLabel}}" aria-expanded="{{detailOpen}}">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{detailPath}}"></path></svg>
+<button class="{{detailBtnCls}}" onClick="{{onDetail}}" aria-label="{{detailLabel}}" aria-expanded="{{detailOpen}}">
+<span class="dl-dtl-t">{{detailTxt}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{detailPath}}"></path></svg>
 </button>
 </div>
 <sc-if value="{{detailOpen}}" hint-placeholder-val="{{ true }}">
@@ -851,7 +919,7 @@ Landmarks
 </button>
 </sc-if>
 <sc-if value="{{tStay}}" hint-placeholder-val="{{ false }}">
-<div class="dl-pan"><p class="dl-tag">Where you're staying in {{cur.place}}</p><p class="dl-pn">{{stayMsg}}</p><a class="dl-btn pri" href="{{stayUrl}}" target="_blank" rel="noopener">{{stayLabel}}</a></div>
+<div class="dl-pan"><sc-if value="{{stayAddr}}" hint-placeholder-val="{{ false }}"><div class="dl-addr"><span class="dl-addr-k">Address</span><div class="dl-addr-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"></path><circle cx="12" cy="9.500" r="2.500"></circle></svg><address id="dl-addr-t" class="dl-addr-t">{{stayAddr}}</address></div><div class="dl-addr-a"><button class="dl-btn" onClick="{{addrCopy}}" aria-live="polite">{{addrCopyText}}</button><a class="dl-btn" href="{{addrMap}}" target="_blank" rel="noopener">Open in Google Maps</a></div><div class="dl-addr-c"><span class="dl-addr-k">Entry code</span><b class="dl-addr-cv">{{stayCode}}</b></div></div></sc-if><a class="dl-btn pri" href="{{stayUrl}}" target="_blank" rel="noopener">{{stayLabel}}</a></div>
 </sc-if>
 <sc-if value="{{tMusic}}" hint-placeholder-val="{{ false }}">
 <div class="dl-pan"><p class="dl-tag">Soundtrack for the drive to {{cur.place}}</p><p class="dl-pn">Build one shared playlist everyone adds to, then play it on the road.</p><a class="dl-btn pri" href="{{musicUrl}}" target="_blank" rel="noopener">Find road trip playlists on Spotify</a></div>
@@ -1035,7 +1103,7 @@ Couples · 6 to 13
 <section class="dl-fin" aria-label="Finances">
 <div class="dl-fin-in">
 <div class="dl-fin-h"><div><small>{{finDay}}</small><h2>Finances</h2></div>
-<div class="dl-fin-hb"><button class="dl-fin-agg" onClick="{{aggOpen}}" aria-label="Open the aggregator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>Aggregator</span></button><button class="dl-fin-x" onClick="{{finClose}}" aria-label="Close finances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
+<div class="dl-fin-hb"><button class="dl-fin-agg" onClick="{{aggOpen}}" aria-label="Open the aggregator: splits by day, who pays whom, and spend analytics"><span class="dl-agg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><span class="dl-agg-tx"><b>Aggregator</b><small>Splits · Who pays whom · Analytics</small></span><svg class="dl-agg-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="dl-fin-x" onClick="{{finClose}}" aria-label="Close finances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
 <sc-if value="{{finAny}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-bd" onClick="{{finCloseDd}}"></div></sc-if>
 <div class="dl-fin-f"><label for="dl-fin-name">Name of the expense</label><input type="text" id="dl-fin-name" placeholder="Name of the expense" autocomplete="off" onInput="{{onName}}"></div>
 <div class="dl-fin-f"><label for="dl-fin-amt">Amount</label><div class="dl-fin-money"><span aria-hidden="true">$</span><input type="text" id="dl-fin-amt" inputmode="decimal" placeholder="0.00" autocomplete="off" onInput="{{onAmt}}"></div></div>
@@ -1052,6 +1120,12 @@ Couples · 6 to 13
 <sc-if value="{{incOpen}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-list"><button class="{{incAllCls}}" onClick="{{incAll}}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></i><span>Everyone</span></button><sc-for list="{{incItems}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></i><sc-if value="{{o.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{o.img}}" alt=""></sc-if><sc-if value="{{o.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{o.ini}}</span></sc-if><span>{{o.name}}</span></button></sc-for></div></sc-if>
 </div>
 
+<div class="dl-shr"><span class="dl-fin-lab">How to split</span>
+<div class="dl-shr-seg" role="group" aria-label="How to split"><button class="{{fspEqCls}}" onClick="{{fspEq}}" aria-pressed="{{fspEqP}}">Equally</button><button class="{{fspCuCls}}" onClick="{{fspCu}}" aria-pressed="{{fspCuP}}">Custom amounts</button></div>
+<sc-if value="{{fspOn}}" hint-placeholder-val="{{ false }}"><div class="dl-shr-box">
+<sc-for list="{{fspRows}}" as="r" hint-placeholder-count="2"><div class="dl-shr-row"><sc-if value="{{r.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{r.img}}" alt=""></sc-if><sc-if value="{{r.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{r.ini}}</span></sc-if><span>{{r.name}}</span><div class="dl-shr-in"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" value="{{r.val}}" onInput="{{r.on}}" onFocus="{{r.sel}}" aria-label="{{r.aria}}"></div></div></sc-for>
+<div class="dl-shr-ft"><span class="{{fspSumCls}}">{{fspSum}}</span><button class="dl-shr-ev" onClick="{{fspEven}}">Split evenly</button></div>
+</div></sc-if></div>
 <sc-if value="{{finErr}}" hint-placeholder-val="{{ false }}"><p class="dl-fin-err">{{finErr}}</p></sc-if>
 <div class="dl-fin-row"><button class="dl-fin-add" onClick="{{finAdd}}">{{addLabel}}</button><sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><button class="dl-fin-cancel" onClick="{{finCancel}}">Cancel</button></sc-if></div>
 <div class="dl-fin-sec"><div class="dl-fin-sh"><h3>Added expenses</h3><span>{{finCount}}</span><span class="dl-fin-tot">{{finTotal}}</span></div>
@@ -1059,12 +1133,12 @@ Couples · 6 to 13
 <sc-for list="{{finItems}}" as="e" hint-placeholder-count="1"><div class="{{e.cls}}">
 <div class="dl-fin-it-top"><div class="dl-fin-it-main"><b>{{e.name}}</b><span>{{e.line}}</span></div><strong>{{e.amt}}</strong></div>
 <div class="dl-fin-it-bar">
-<button class="{{e.chevCls}}" onClick="{{e.tgl}}" aria-expanded="{{e.open}}" aria-label="Show who is included"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg><span>{{e.count}} included</span></button>
+<sc-if value="{{e.canEdit}}" hint-placeholder-val="{{ true }}"><button class="{{e.chevCls}}" onClick="{{e.tgl}}" aria-expanded="{{e.open}}" aria-label="Show who is included"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg><span>{{e.count}} included</span></button></sc-if>
 <span class="dl-fin-sp"></span>
-<button class="dl-fin-ib" onClick="{{e.edit}}" aria-label="Edit expense"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.500 6.500l4 4"></path></svg><span>Edit</span></button>
+<sc-if value="{{e.canEdit}}" hint-placeholder-val="{{ true }}"><button class="dl-fin-ib" onClick="{{e.edit}}" aria-label="Edit expense"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.500 6.500l4 4"></path></svg><span>Edit</span></button></sc-if>
 <button class="{{e.delCls}}" onClick="{{e.del}}" aria-label="{{e.delAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg><span>{{e.delText}}</span></button>
 </div>
-<sc-if value="{{e.open}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-who"><div class="dl-fin-each">{{e.each}}</div><sc-for list="{{e.people}}" as="q" hint-placeholder-count="3"><div class="dl-fin-pp"><sc-if value="{{q.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{q.img}}" alt=""></sc-if><sc-if value="{{q.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{q.ini}}</span></sc-if><span>{{q.name}}</span></div></sc-for></div></sc-if>
+<sc-if value="{{e.open}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-who"><div class="dl-fin-each">{{e.each}}</div><sc-for list="{{e.people}}" as="q" hint-placeholder-count="3"><div class="dl-fin-pp"><sc-if value="{{q.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{q.img}}" alt=""></sc-if><sc-if value="{{q.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{q.ini}}</span></sc-if><span>{{q.name}}</span><b class="dl-pp-amt">{{q.share}}</b></div></sc-for></div></sc-if>
 </div></sc-for>
 </div>
 </div>
@@ -1088,6 +1162,12 @@ Couples · 6 to 13
 <button class="{{efIncBtn}}" onClick="{{efIncTgl}}" aria-expanded="{{efIncOpen}}">{{efIncLabel}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <sc-if value="{{efIncOpen}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-list"><button class="{{efIncAllCls}}" onClick="{{efIncAll}}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></i><span>Everyone</span></button><sc-for list="{{efIncItems}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"></path></svg></i><sc-if value="{{o.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{o.img}}" alt=""></sc-if><sc-if value="{{o.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{o.ini}}</span></sc-if><span>{{o.name}}</span></button></sc-for></div></sc-if>
 </div>
+<div class="dl-shr"><span class="dl-fin-lab">How to split</span>
+<div class="dl-shr-seg" role="group" aria-label="How to split"><button class="{{espEqCls}}" onClick="{{espEq}}" aria-pressed="{{espEqP}}">Equally</button><button class="{{espCuCls}}" onClick="{{espCu}}" aria-pressed="{{espCuP}}">Custom amounts</button></div>
+<sc-if value="{{espOn}}" hint-placeholder-val="{{ false }}"><div class="dl-shr-box">
+<sc-for list="{{espRows}}" as="r" hint-placeholder-count="2"><div class="dl-shr-row"><sc-if value="{{r.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{r.img}}" alt=""></sc-if><sc-if value="{{r.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{r.ini}}</span></sc-if><span>{{r.name}}</span><div class="dl-shr-in"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" value="{{r.val}}" onInput="{{r.on}}" onFocus="{{r.sel}}" aria-label="{{r.aria}}"></div></div></sc-for>
+<div class="dl-shr-ft"><span class="{{espSumCls}}">{{espSum}}</span><button class="dl-shr-ev" onClick="{{espEven}}">Split evenly</button></div>
+</div></sc-if></div>
 <sc-if value="{{efErr}}" hint-placeholder-val="{{ false }}"><p class="dl-fin-err">{{efErr}}</p></sc-if>
 <div class="dl-fin-row"><button class="dl-fin-add" onClick="{{efSave}}">Save changes</button><button class="dl-fin-cancel" onClick="{{efClose}}">Cancel</button></div>
 </div>
@@ -1097,22 +1177,34 @@ Couples · 6 to 13
 <div class="dl-fin dl-fm-back dl-ag-back" onClick="{{aggClose}}">
 <div class="dl-fm dl-ag" role="dialog" aria-label="Aggregator" onClick="{{efStop}}">
 <div class="dl-fm-h"><div><small>Aggregator</small><h3>Splits across all days</h3></div><button class="dl-fin-x" onClick="{{aggClose}}" aria-label="Close the aggregator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
-<div class="dl-ag-tabs" role="tablist"><button class="{{aggTabDay}}" role="tab" onClick="{{aggPickDay}}">Day by Day splits</button><button class="{{aggTabTx}}" role="tab" onClick="{{aggPickTx}}">Transactions</button></div>
+<div class="dl-ag-tabs" role="tablist"><button class="{{aggTabDay}}" role="tab" onClick="{{aggPickDay}}">Day by Day splits</button><button class="{{aggTabTx}}" role="tab" onClick="{{aggPickTx}}">Transactions</button><button class="{{aggTabAn}}" role="tab" onClick="{{aggPickAn}}">Analytics</button></div>
 <sc-if value="{{aggNone}}" hint-placeholder-val="{{ false }}"><p class="dl-fin-empty">No expenses added yet. Add one and it will show up here.</p></sc-if>
 <sc-if value="{{aggIsDay}}" hint-placeholder-val="{{ true }}"><sc-for list="{{aggDays}}" as="d" hint-placeholder-count="1"><section class="dl-ag-day">
 <div class="dl-ag-dh"><div><b>{{d.label}}</b><span>{{d.place}}</span></div><div class="dl-ag-dt"><strong>{{d.total}}</strong><span>{{d.count}}</span></div></div>
 <sc-for list="{{d.items}}" as="x" hint-placeholder-count="1"><div class="dl-ag-ln" title="{{x.tip}}"><span class="dl-ag-dot"></span><b class="dl-ag-n">{{x.name}}</b><span class="dl-ag-s">{{x.line}}</span><strong>{{x.amt}}</strong>
 </div></sc-for>
 </section></sc-for></sc-if>
+<sc-if value="{{aggIsAn}}" hint-placeholder-val="{{ false }}"><div>
+<div class="dl-ag-sum"><b style="font-size:30px;line-height:1.1">{{anTotal}}</b><span>{{anSub}}</span></div>
+<h4 class="dl-ag-h4">Spend by category</h4>
+<div class="dl-an-pw"><div class="dl-an-pie" style="{{anCatPie}}" role="img" aria-label="Pie chart of spend by category"></div></div>
+<sc-for list="{{anCats}}" as="c" hint-placeholder-count="2"><div class="dl-an-row"><div class="dl-an-top"><span class="dl-an-dot" style="{{c.dot}}"></span><b>{{c.name}}</b><span class="dl-an-n">{{c.count}}</span><strong>{{c.amt}}</strong><em>{{c.pct}}</em></div></div></sc-for>
+<h4 class="dl-ag-h4">Total spend per person</h4>
+<p class="dl-an-note">Share is what each person's part of the trip costs. Paid is what they put down up front.</p>
+<div class="dl-an-pw"><div class="dl-an-pie" style="{{anPplPie}}" role="img" aria-label="Pie chart of each person's share of total spend"></div></div>
+<sc-for list="{{anPeople}}" as="p" hint-placeholder-count="2"><div class="dl-an-row"><div class="dl-an-top"><span class="dl-an-dot" style="{{p.dot}}"></span><sc-if value="{{p.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{p.img}}" alt=""></sc-if><sc-if value="{{p.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{p.ini}}</span></sc-if><b>{{p.name}}</b><span class="dl-an-n">Paid {{p.paid}}</span><strong>{{p.share}}</strong><em>{{p.pct}}</em></div></div></sc-for>
+</div></sc-if>
 <sc-if value="{{aggIsTx}}" hint-placeholder-val="{{ false }}"><div>
 <div class="dl-ag-sum"><b>{{aggTxN}}</b><span>{{aggTxSub}}</span></div>
 <sc-for list="{{aggTx}}" as="t" hint-placeholder-count="2"><div class="dl-ag-tx">
 <span class="dl-ag-chip"><sc-if value="{{t.fImg}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{t.fImg}}" alt=""></sc-if><sc-if value="{{t.fIni}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{t.fIni}}</span></sc-if><span>{{t.fromName}}</span></span>
 <span class="dl-ag-arrow"><em>pays</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span>
 <span class="dl-ag-chip"><sc-if value="{{t.tImg}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{t.tImg}}" alt=""></sc-if><sc-if value="{{t.tIni}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{t.tIni}}</span></sc-if><span>{{t.toName}}</span></span>
-<strong>{{t.amt}}</strong></div></sc-for>
+<strong>{{t.amt}}</strong><sc-if value="{{t.armed}}" hint-placeholder-val="{{ false }}"><div class="dl-ag-sa"><span class="dl-ag-sl">Settling</span><div class="dl-shr-in"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" value="{{t.sAmt}}" onInput="{{t.sOn}}" onFocus="{{t.sSel}}" aria-label="{{t.sAria}}"></div></div></sc-if><button class="{{t.stCls}}" onClick="{{t.settle}}" aria-label="{{t.stAria}}">{{t.stText}}</button><sc-if value="{{t.armed}}" hint-placeholder-val="{{ false }}"><button class="dl-ag-undo" onClick="{{t.sCancel}}">Cancel</button></sc-if><sc-if value="{{t.err}}" hint-placeholder-val="{{ false }}"><p class="dl-ag-serr">{{t.err}}</p></sc-if></div></sc-for>
 <sc-if value="{{aggHasBal}}" hint-placeholder-val="{{ false }}"><h4 class="dl-ag-h4">Net balances</h4></sc-if>
 <sc-for list="{{aggBal}}" as="b" hint-placeholder-count="2"><div class="dl-ag-brow"><sc-if value="{{b.img}}" hint-placeholder-val="{{ false }}"><img class="dl-fo-av" src="{{b.img}}" alt=""></sc-if><sc-if value="{{b.ini}}" hint-placeholder-val="{{ false }}"><span class="dl-fo-av dl-fo-ini">{{b.ini}}</span></sc-if><span>{{b.name}}</span><em class="{{b.cls}}">{{b.amt}}</em></div></sc-for>
+<sc-if value="{{aggHasSet}}" hint-placeholder-val="{{ false }}"><h4 class="dl-ag-h4">Settled payments</h4></sc-if>
+<sc-for list="{{aggSet}}" as="z" hint-placeholder-count="1"><div class="dl-ag-brow"><span>{{z.text}}</span><em class="dl-ag-bal pos">{{z.amt}}</em><button class="dl-ag-undo" onClick="{{z.undo}}" aria-label="{{z.aria}}">Undo</button></div></sc-for>
 </div></sc-if>
 </div>
 </div>
@@ -1259,9 +1351,17 @@ const HERO = ['./assets/avatar-roshan.png', './assets/avatar-mahender.png', './a
 const CREW = [['Roshan','m'],['Mahender','m'],['Sushi','m'],['Rithusha','f'],['Teja','m'],['Rohit','m'],['Shruthee','f'],['Nikhil','m'],['Yasaswini','f'],['Phani','m'],['Sudha','f'],['Medha','f'],['Deepika','f']].map((c, k) => ({ i: k + 1, name: c[0], male: c[1] === 'm' && !HERO[k], female: c[1] === 'f' && !HERO[k], img: HERO[k] || '' }));
 
 /* shared by the Finances aggregator */
+function shareCents(e) {
+  const tot = Math.round(e.amt * 100), n = e.inc.length, out = {};
+  if (!n) return out;
+  if (e.sh) { e.inc.forEach((nm) => { out[nm] = e.sh[nm] || 0; }); return out; }
+  const base = Math.floor(tot / n), rem = tot - base * n;
+  e.inc.forEach((nm, i) => { out[nm] = base + (i < rem ? 1 : 0); });
+  return out;
+}
 function netOf(list) {
   const net = {}; CREW.forEach((c) => { net[c.name] = 0; });
-  list.forEach((e) => { const tot = Math.round(e.amt * 100), n = e.inc.length; if (!n) return; const base = Math.floor(tot / n), rem = tot - base * n; net[e.paid] += tot; e.inc.forEach((nm, i) => { net[nm] -= base + (i < rem ? 1 : 0); }); });
+  list.forEach((e) => { if (!e.inc.length) return; const sc = shareCents(e); net[e.paid] += Math.round(e.amt * 100); e.inc.forEach((nm) => { net[nm] -= sc[nm]; }); });
   return net;
 }
 function minTx(net) {
@@ -1302,6 +1402,16 @@ const XS_PASSES = [
   { n: 12, g: 'M', src: 'data:image/png;base64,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' },
   { n: 13, g: 'M', src: 'data:image/png;base64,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' }
 ];
+const STAY_INFO = [
+  { a: '3208 Alcoa Avenue, Las Vegas, NV 89102', c: 'N/A' },
+  { a: '1380 Halifax Drive, Riverside, CA 92506', c: 'N/A' },
+  { a: '1380 Halifax Drive, Riverside, CA 92506', c: 'N/A' },
+  { a: '84659 Lago Brezza, Indio, CA 92203', c: 'N/A' },
+  { a: '2523 Hollow Oak Avenue, North Las Vegas, NV 89031', c: '5241' },
+  { a: '2523 Hollow Oak Avenue, North Las Vegas, NV 89031', c: '5241' },
+  { a: '2523 Hollow Oak Avenue, North Las Vegas, NV 89031', c: '5241' },
+  { a: '2523 Hollow Oak Avenue, North Las Vegas, NV 89031', c: '5241' }
+];
 const ORDER = [0, 1, 2, 3, 11, 4, 12, 5, 6, 7, 8, 9, 10];
 const CREWD = ORDER.map((k) => CREW[k]);
 const CARIMG = { ext: './assets/pacifica-exterior.jpg', int: './assets/pacifica-interior.jpg' };
@@ -1324,7 +1434,7 @@ const ORIGIN = {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { active: 0, prev: 0, focus: false, playing: false, lm: true, menu: false, detail: true, tool: 'itin', it: false, it1: false, it2: false, it3: false, it4: false, it5: false, it6: false, it7: false, itP7: 0, itT7: 'Flight home', itP6: 0, itT6: '11:30 AM – 12:00 PM', itP5: 0, itT5: '10:30 AM', itP4: 0, itT4: '10:00 AM \u2013 11:00 AM', itP3: 0, itT3: '9:00 AM \u2013 10:00 AM', itP2: 0, itT2: '10:00 AM \u2013 11:30 AM', itP1: 0, itT1: 'Evening, after car pickup', itP: 0, itT: '9:30 AM – 12:00 PM', wx: null, wxAt: '', mem: 0, memTab: 'flight', finOpen: '', finCat: '', finPaid: '', finInc: CREW.map((c) => c.name), finErr: '', finList: [], finEdit: 0, efCat: '', efPaid: '', efInc: [], efOpen: '', efErr: '', agg: false, xs: false, xsSel: -1, aggTab: 'day', finX: {}, finDel: 0, finSeq: 1 };
+    this.state = { active: 0, prev: 0, focus: false, playing: false, lm: true, menu: false, detail: true, tool: 'itin', it: false, it1: false, it2: false, it3: false, it4: false, it5: false, it6: false, it7: false, itP7: 0, itT7: 'Flight home', itP6: 0, itT6: '11:30 AM – 12:00 PM', itP5: 0, itT5: '10:30 AM', itP4: 0, itT4: '10:00 AM \u2013 11:00 AM', itP3: 0, itT3: '9:00 AM \u2013 10:00 AM', itP2: 0, itT2: '10:00 AM \u2013 11:30 AM', itP1: 0, itT1: 'Evening, after car pickup', itP: 0, itT: '9:30 AM – 12:00 PM', wx: null, wxAt: '', mem: 0, memTab: 'flight', finOpen: '', finCat: '', finPaid: '', finInc: CREW.map((c) => c.name), finErr: '', finList: [], finEdit: 0, efCat: '', efPaid: '', efInc: [], efOpen: '', efErr: '', agg: false, addrCopied: false, finSplit: 'eq', finSh: {}, efSplit: 'eq', efSh: {}, setArm: '', setAmt: '', setErr: '', xs: false, xsSel: -1, aggTab: 'day', finX: {}, finDel: 0, finSeq: 1 };
     this.timer = null;
     this.geo = this.buildGeo();
   }
@@ -1381,6 +1491,28 @@ class Component extends DCLogic {
   componentDidMount() {
     this.finPend = 0; this.finLocalLoad(); this.finPull();
     this.finTimer = setInterval(() => this.finPull(), 5000);
+    this.sndTimer = setInterval(() => {
+      const v = document.querySelector('video[data-snd="1"]');
+      if (!v || v.__snd) return;
+      v.__snd = true;
+      const art = v.parentNode;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'dl-snd';
+      const ON = '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Sound on</span>';
+      const OFF = '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><span>Tap for sound</span>';
+      const paint = () => { b.innerHTML = v.muted ? OFF : ON; b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Mute'); };
+      const tryOn = () => { v.muted = false; v.volume = 1; const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); paint(); }); paint(); };
+      b.addEventListener('click', (e) => { e.stopPropagation(); if (v.muted) tryOn(); else { v.muted = true; paint(); } });
+      art.appendChild(b); paint();
+      let wantSound = true;
+      b.addEventListener('click', () => { wantSound = !v.muted; });
+      new IntersectionObserver((es) => {
+        es.forEach((en) => {
+          if (en.isIntersecting && en.intersectionRatio >= 0.6) { if (wantSound && v.muted) tryOn(); }
+          else if (!en.isIntersecting || en.intersectionRatio < 0.3) { if (!v.muted) { v.muted = true; paint(); } }
+        });
+      }, { threshold: [0, 0.3, 0.6, 1] }).observe(art);
+    }, 800);
     this.loadWx();
     this.wxTimer = setInterval(() => this.loadWx(), 300000);
     this.wxVis = () => { if (document.visibilityState === 'visible' && (!this.wxLast || Date.now() - this.wxLast > 120000)) this.loadWx(); };
@@ -1492,15 +1624,42 @@ class Component extends DCLogic {
     };
     const fs = this.state, FOPEN = fs.finOpen;
     const dayFin = fs.finList.filter((x) => x.day === DAYS[active].n);
+    const dayExp = dayFin.filter((x) => !x.settle);
     const CATS = ['Hospitality', 'Food & Dining', 'Groceries', 'Oil & Gas', 'Transportation', 'Entertainment/Experiences', 'Others'];
     const okc = (on) => 'dl-fo' + (on ? ' on' : '');
     const tg = (k) => () => this.setState({ finOpen: fs.finOpen === k ? '' : k });
     const incN = fs.finInc.length, allN = CREW.length;
     const resetForm = () => { const el = document.getElementById('dl-fin-name'); if (el) el.value = ''; const ea = document.getElementById('dl-fin-amt'); if (ea) ea.value = ''; this.finName = ''; this.finAmt = ''; };
+    const cts = (v) => { const x = parseFloat(String(v == null ? '' : v).replace(/[$,\s]/g, '')); return x > 0 ? Math.round(x * 100) : 0; };
+    const eqSh = (names, tot) => { const o = {}, n = names.length; if (!n || !tot) return o; const b = Math.floor(tot / n), r = tot - b * n; names.forEach((nm, i) => { o[nm] = ((b + (i < r ? 1 : 0)) / 100).toFixed(2); }); return o; };
+    const spec = (mode, vals, inc, amtRaw) => {
+      if (mode !== 'custom') return null;
+      const tot = cts(amtRaw), sh = {}; let sum = 0;
+      inc.forEach((nm) => { const c = cts(vals[nm]); sh[nm] = c; sum += c; });
+      return sum === tot ? sh : 'Custom amounts add up to $' + (sum / 100).toFixed(2) + ' but the total is $' + (tot / 100).toFixed(2) + '.';
+    };
+    const mkSp = (P, mk, vk, ik, getAmt) => {
+      const mode = fs[mk], vals = fs[vk], tot = cts(getAmt());
+      const names = CREW.map((c) => c.name).filter((nm) => fs[ik].indexOf(nm) >= 0);
+      const left = tot - names.reduce((t, nm) => t + cts(vals[nm]), 0);
+      const o = {};
+      o[P + 'EqCls'] = mode === 'eq' ? 'on' : ''; o[P + 'CuCls'] = mode === 'custom' ? 'on' : '';
+      o[P + 'EqP'] = mode === 'eq' ? 'true' : 'false'; o[P + 'CuP'] = mode === 'custom' ? 'true' : 'false';
+      o[P + 'Eq'] = () => this.setState({ [mk]: 'eq' });
+      o[P + 'Cu'] = () => { const up = { [mk]: 'custom' }; if (!names.some((nm) => cts(vals[nm]))) up[vk] = eqSh(names, cts(getAmt())); this.setState(up); };
+      o[P + 'On'] = mode === 'custom' && names.length > 0;
+      o[P + 'Rows'] = names.map((nm) => { const c = CREW.find((x) => x.name === nm); return { name: nm, img: c ? c.img : '', ini: c && c.img ? '' : nm[0], val: vals[nm] == null ? '' : vals[nm], aria: 'Amount for ' + nm, sel: (ev) => { try { ev.target.select(); } catch (x) {} }, on: (ev) => { const v = ev.target.value; this.setState({ [vk]: Object.assign({}, this.state[vk], { [nm]: v }) }); } }; });
+      o[P + 'Sum'] = tot === 0 ? 'Enter the amount above first' : left === 0 ? '$' + (tot / 100).toFixed(2) + ' fully assigned' : left > 0 ? '$' + (left / 100).toFixed(2) + ' left to assign' : '$' + (-left / 100).toFixed(2) + ' over';
+      o[P + 'SumCls'] = 'dl-shr-sum' + (tot > 0 && left === 0 ? ' ok' : left < 0 ? ' bad' : '');
+      o[P + 'Even'] = () => this.setState({ [vk]: eqSh(names, cts(getAmt())) });
+      return o;
+    };
     const fin = {
+      ...mkSp('fsp', 'finSplit', 'finSh', 'finInc', () => this.finAmt),
+      ...mkSp('esp', 'efSplit', 'efSh', 'efInc', () => this.efAmt),
       finDay: 'Day ' + DAYS[active].n + ' · ' + DAYS[active].dow + ', ' + DAYS[active].md + ' · ' + DAYS[active].place,
       finClose: () => this.setState({ tool: 'itin', finOpen: '' }), finCloseDd: () => this.setState({ finOpen: '' }), finAny: !!FOPEN,
-      onName: (e) => { this.finName = e.target.value; }, onAmt: (e) => { this.finAmt = e.target.value; },
+      onName: (e) => { this.finName = e.target.value; }, onAmt: (e) => { this.finAmt = e.target.value; if (this.state.finSplit === 'custom') this.setState({ tick: (this.state.tick || 0) + 1 }); },
       catCls: 'dl-fin-f' + (FOPEN === 'cat' ? ' open' : ''), catOpen: FOPEN === 'cat', catTgl: tg('cat'), catBtn: 'dl-fin-dd' + (fs.finCat ? '' : ' ph'), catLabel: fs.finCat || 'Select a category',
       catItems: CATS.map((c) => ({ name: c, cls: okc(fs.finCat === c), pick: () => this.setState({ finCat: c, finOpen: '' }) })),
       paidCls: 'dl-fin-f' + (FOPEN === 'paid' ? ' open' : ''), paidOpen: FOPEN === 'paid', paidTgl: tg('paid'), paidBtn: 'dl-fin-dd' + (fs.finPaid ? '' : ' ph'), paidLabel: fs.finPaid || 'Select who paid',
@@ -1518,10 +1677,13 @@ class Component extends DCLogic {
         if (!fs.finCat) return this.setState({ finErr: 'Choose a category.' });
         if (!fs.finPaid) return this.setState({ finErr: 'Choose who paid.' });
         if (!incN) return this.setState({ finErr: 'Choose who is included.' });
+        const sp = spec(fs.finSplit, fs.finSh, fs.finInc, this.finAmt);
+        if (typeof sp === 'string') return this.setState({ finErr: sp });
         const rec = { id: Date.now() * 1000 + Math.floor(Math.random() * 1000), name: nm, amt: amt, cat: fs.finCat, paid: fs.finPaid, inc: fs.finInc.slice(), day: DAYS[active].n };
+        if (sp) rec.sh = sp;
         resetForm();
         {
-          this.setState({ finErr: '', finCat: '', finPaid: '', finInc: CREW.map((c) => c.name), finSeq: fs.finSeq + 1, finList: [rec].concat(fs.finList) });
+          this.setState({ finErr: '', finSplit: 'eq', finSh: {}, finCat: '', finPaid: '', finInc: CREW.map((c) => c.name), finSeq: fs.finSeq + 1, finList: [rec].concat(fs.finList) });
           this.finOp('put', rec, [rec].concat(fs.finList));
         }
       },
@@ -1532,9 +1694,30 @@ class Component extends DCLogic {
       xsB: (() => { const q = XS_PASSES[Math.max(0, fs.xsSel)]; return { src: q.src, label: 'Pass ' + q.n, sub: (q.g === 'F' ? 'Female' : 'Male') + ' general admission \u00b7 scan at the door', aria: 'QR code for pass ' + q.n }; })(),
       xsPrev: () => this.setState({ xsSel: Math.max(0, fs.xsSel - 1) }), xsNext: () => this.setState({ xsSel: Math.min(12, fs.xsSel + 1) }), xsBack: () => this.setState({ xsSel: -1 }),
       xsNoPrev: fs.xsSel <= 0, xsNoNext: fs.xsSel >= 12,
-      aggOpen: () => this.setState({ agg: true, aggTab: 'day', efOpen: '' }), aggClose: () => this.setState({ agg: false }), aggOn: !!fs.agg,
-      aggIsDay: fs.aggTab === 'day', aggIsTx: fs.aggTab === 'tx', aggTabDay: 'dl-ag-tab' + (fs.aggTab === 'day' ? ' on' : ''), aggTabTx: 'dl-ag-tab' + (fs.aggTab === 'tx' ? ' on' : ''),
-      aggPickDay: () => this.setState({ aggTab: 'day' }), aggPickTx: () => this.setState({ aggTab: 'tx' }),
+      aggOpen: () => this.setState({ agg: true, aggTab: 'day', efOpen: '', setArm: '', setErr: '' }), aggClose: () => this.setState({ agg: false }), aggOn: !!fs.agg,
+      aggIsDay: fs.aggTab === 'day', aggIsTx: fs.aggTab === 'tx', aggIsAn: fs.aggTab === 'an', aggTabAn: 'dl-ag-tab' + (fs.aggTab === 'an' ? ' on' : ''), aggPickAn: () => this.setState({ aggTab: 'an', setArm: '', setErr: '' }), aggTabDay: 'dl-ag-tab' + (fs.aggTab === 'day' ? ' on' : ''), aggTabTx: 'dl-ag-tab' + (fs.aggTab === 'tx' ? ' on' : ''),
+      aggPickDay: () => this.setState({ aggTab: 'day', setArm: '', setErr: '' }), aggPickTx: () => this.setState({ aggTab: 'tx', setArm: '', setErr: '' }),
+      ...(() => {
+        const empty = { anCatPie: '', anPplPie: '', anTotal: '', anSub: '', anCats: [], anPeople: [] };
+        if (!fs.agg || fs.aggTab !== 'an') return empty;
+        const ex = fs.finList.filter((x) => !x.settle && x.inc && x.inc.length);
+        const tot = ex.reduce((t, x) => t + Math.round(x.amt * 100), 0);
+        const pc = (c) => (tot ? (c / tot) * 100 : 0);
+        const fmt = (c) => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const COL = { 'Hospitality': '#7c86ff', 'Food & Dining': '#ff9f6b', 'Groceries': '#7ee0a6', 'Oil & Gas': '#f5d36b', 'Transportation': '#5fc8e8', 'Entertainment/Experiences': '#ff7fb0', 'Others': '#b4a0ff' };
+        const cm = {};
+        ex.forEach((x) => { const k = CATS.indexOf(x.cat) >= 0 ? x.cat : 'Others'; const o = cm[k] = cm[k] || { c: 0, n: 0 }; o.c += Math.round(x.amt * 100); o.n += 1; });
+        const pie = (items) => { let a = 0; const parts = items.filter((i) => i.v > 0).map((i) => { const from = a; a += (i.v / tot) * 100; return i.col + ' ' + from.toFixed(3) + '% ' + a.toFixed(3) + '%'; }); return 'background:' + (parts.length ? 'conic-gradient(from -90deg,' + parts.join(',') + ')' : '#1c202b'); };
+        const cats = Object.keys(cm).sort((a, b) => cm[b].c - cm[a].c).map((k) => { const p = pc(cm[k].c), col = COL[k] || '#aeb5ff';
+          return { name: k, amt: fmt(cm[k].c), pct: p.toFixed(1) + '%', count: cm[k].n + (cm[k].n === 1 ? ' expense' : ' expenses'), seg: 'flex:' + cm[k].c + ' 1 0;background:' + col, dot: 'background:' + col, bar: 'width:' + Math.max(p, 1.5).toFixed(1) + '%;background:' + col }; });
+        const pm = {}; CREW.forEach((c) => { pm[c.name] = { sh: 0, pd: 0 }; });
+        ex.forEach((x) => { const sc = shareCents(x); if (pm[x.paid]) pm[x.paid].pd += Math.round(x.amt * 100); x.inc.forEach((nm) => { if (pm[nm]) pm[nm].sh += sc[nm] || 0; }); });
+        const PAL = ['#7c86ff', '#ff9f6b', '#7ee0a6', '#f5d36b', '#5fc8e8', '#ff7fb0', '#b4a0ff', '#e8795c', '#4fd1a5', '#c9e265', '#6aa8ff', '#f08be0', '#9aa3b5'];
+        const mx = Math.max(1, ...Object.keys(pm).map((k) => pm[k].sh));
+        const sorted = CREW.slice().sort((a, b) => pm[b.name].sh - pm[a.name].sh);
+        const people = sorted.map((c, i) => ({ dot: 'background:' + PAL[i % PAL.length], name: c.name, img: c.img || '', ini: c.img ? '' : c.name[0], share: fmt(pm[c.name].sh), paid: fmt(pm[c.name].pd), pct: pc(pm[c.name].sh).toFixed(1) + '%', bar: 'width:' + (pm[c.name].sh ? Math.max((pm[c.name].sh / mx) * 100, 1.5) : 0).toFixed(1) + '%;background:linear-gradient(90deg,#6a73e8,#aeb5ff)' }));
+        return { anCatPie: pie(Object.keys(cm).sort((a, b) => cm[b].c - cm[a].c).map((k) => ({ v: cm[k].c, col: COL[k] || '#aeb5ff' }))), anPplPie: pie(sorted.map((c, i) => ({ v: pm[c.name].sh, col: PAL[i % PAL.length] }))), anTotal: fmt(tot), anSub: ex.length + (ex.length === 1 ? ' expense' : ' expenses') + ' across ' + new Set(ex.map((x) => x.day)).size + ' ' + (new Set(ex.map((x) => x.day)).size === 1 ? 'day' : 'days') + ' \u00b7 about ' + fmt(CREW.length ? Math.round(tot / CREW.length) : 0) + ' per person if split evenly', anCats: cats, anPeople: people };
+      })(),
       aggNone: fs.finList.length === 0,
       aggDays: (() => {
         if (!fs.agg || fs.aggTab !== 'day') return [];
@@ -1542,18 +1725,43 @@ class Component extends DCLogic {
         const by = {};
         fs.finList.forEach((e) => { (by[e.day] = by[e.day] || []).push(e); });
         return Object.keys(by).map(Number).sort((a, b) => a - b).map((dn) => {
-          const d = DAYS[dn - 1], list = by[dn].slice().sort((a, b) => a.id - b.id), tot = list.reduce((t, x) => t + x.amt, 0);
+          const d = DAYS[dn - 1], list = by[dn].slice().sort((a, b) => a.id - b.id), exp = list.filter((x) => !x.settle), tot = exp.reduce((t, x) => t + x.amt, 0);
           return {
-            label: d.dow + ', ' + d.md, place: d.place, total: '$' + tot.toFixed(2), count: list.length + (list.length === 1 ? ' expense' : ' expenses'),
+            label: d.dow + ', ' + d.md, place: d.place, total: '$' + tot.toFixed(2), count: exp.length + (exp.length === 1 ? ' expense' : ' expenses') + (list.length > exp.length ? ' \u00b7 ' + (list.length - exp.length) + ' settled' : ''),
             items: list.map((e) => { const n = e.inc.length, every = n === allN; const who = every ? 'Everyone' : e.inc.join(', ');
-              return { name: e.name, amt: '$' + e.amt.toFixed(2), line: e.paid + ' paid \u00b7 ' + who, tip: e.name + ' \u2014 ' + e.cat + ' \u2014 paid by ' + e.paid + ' \u2014 split between ' + who + ' ($' + (e.amt / n).toFixed(2) + ' each)' }; })
+              if (e.settle) return { name: 'Settlement \u2713', amt: '$' + e.amt.toFixed(2), line: e.paid + ' paid ' + e.inc[0], tip: e.paid + ' settled up with ' + e.inc[0] };
+              return { name: e.name, amt: '$' + e.amt.toFixed(2), line: e.paid + ' paid \u00b7 ' + who, tip: e.name + ' \u2014 ' + e.cat + ' \u2014 paid by ' + e.paid + ' \u2014 split ' + (e.sh ? 'with custom amounts' : 'between ' + who + ' ($' + (e.amt / n).toFixed(2) + ' each)') }; })
           };
         });
       })(),
       aggTx: (() => {
         if (!fs.agg || fs.aggTab !== 'tx') return [];
         const av = (nm) => { const c = CREW.find((x) => x.name === nm); return { img: c ? c.img : '', ini: c && c.img ? '' : nm[0] }; };
-        return minTx(netOf(fs.finList)).map((t) => ({ fromName: t.from, toName: t.to, fImg: av(t.from).img, fIni: av(t.from).ini, tImg: av(t.to).img, tIni: av(t.to).ini, amt: '$' + (t.c / 100).toFixed(2) }));
+        return minTx(netOf(fs.finList)).map((t) => {
+          const key = t.from + '>' + t.to, armed = fs.setArm === key;
+          return { fromName: t.from, toName: t.to, fImg: av(t.from).img, fIni: av(t.from).ini, tImg: av(t.to).img, tIni: av(t.to).ini, amt: '$' + (t.c / 100).toFixed(2),
+            stCls: 'dl-ag-st' + (armed ? ' arm' : ''), stText: armed ? 'Confirm' : 'Settle', stAria: (armed ? 'Confirm: ' : 'Settle: ') + t.from + ' pays ' + t.to + ' $' + (t.c / 100).toFixed(2),
+            armed: armed, sAmt: fs.setAmt, err: armed ? fs.setErr : '', sAria: 'Amount ' + t.from + ' is settling with ' + t.to,
+            sOn: (ev) => { this.setState({ setAmt: ev.target.value, setErr: '' }); }, sSel: (ev) => { try { ev.target.select(); } catch (x) {} },
+            sCancel: () => this.setState({ setArm: '', setErr: '' }),
+            settle: () => {
+              if (!armed) { this.setState({ setArm: key, setAmt: (t.c / 100).toFixed(2), setErr: '' }); return setTimeout(() => { const i = document.querySelector('.dl-ag-sa input'); if (i) i.focus(); }, 40); }
+              const c = cts(fs.setAmt);
+              if (!c) return this.setState({ setErr: 'Enter an amount greater than 0.' });
+              if (c > t.c) return this.setState({ setErr: 'That is more than the $' + (t.c / 100).toFixed(2) + ' owed.' });
+              const rec = { id: Date.now() * 1000 + Math.floor(Math.random() * 1000), name: 'Settlement', amt: c / 100, cat: 'Settlement', paid: t.from, inc: [t.to], day: DAYS[active].n, settle: true };
+              const nl = [rec].concat(fs.finList);
+              this.setState({ setArm: '', setErr: '', finList: nl });
+              this.finOp('put', rec, nl);
+            } };
+        });
+      })(),
+      aggSet: (() => {
+        if (!fs.agg || fs.aggTab !== 'tx') return [];
+        return fs.finList.filter((x) => x.settle).sort((a, b) => b.id - a.id).map((e) => ({
+          text: e.paid + ' paid ' + e.inc[0] + ' \u00b7 ' + DAYS[e.day - 1].md, amt: '$' + e.amt.toFixed(2), aria: 'Undo the settlement from ' + e.paid + ' to ' + e.inc[0],
+          undo: () => { const nl = fs.finList.filter((x) => x.id !== e.id); this.setState({ finList: nl }); this.finOp('del', e.id, nl); }
+        }));
       })(),
       aggBal: (() => {
         if (!fs.agg || fs.aggTab !== 'tx') return [];
@@ -1562,7 +1770,7 @@ class Component extends DCLogic {
       })(),
       modalOn: !!fs.finEdit, efAny: !!fs.efOpen, efStop: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); },
       efClose: () => this.setState({ finEdit: 0, efErr: '', efOpen: '' }), efCloseDd: () => this.setState({ efOpen: '' }),
-      efOnName: (ev) => { this.efName = ev.target.value; }, efOnAmt: (ev) => { this.efAmt = ev.target.value; },
+      efOnName: (ev) => { this.efName = ev.target.value; }, efOnAmt: (ev) => { this.efAmt = ev.target.value; if (this.state.efSplit === 'custom') this.setState({ tick: (this.state.tick || 0) + 1 }); },
       efCatCls: 'dl-fin-f' + (fs.efOpen === 'cat' ? ' open' : ''), efCatOpen: fs.efOpen === 'cat', efCatTgl: () => this.setState({ efOpen: fs.efOpen === 'cat' ? '' : 'cat' }), efCatBtn: 'dl-fin-dd' + (fs.efCat ? '' : ' ph'), efCatLabel: fs.efCat || 'Select a category',
       efCatItems: CATS.map((c) => ({ name: c, cls: okc(fs.efCat === c), pick: () => this.setState({ efCat: c, efOpen: '' }) })),
       efPaidCls: 'dl-fin-f' + (fs.efOpen === 'paid' ? ' open' : ''), efPaidOpen: fs.efOpen === 'paid', efPaidTgl: () => this.setState({ efOpen: fs.efOpen === 'paid' ? '' : 'paid' }), efPaidBtn: 'dl-fin-dd' + (fs.efPaid ? '' : ' ph'), efPaidLabel: fs.efPaid || 'Select who paid',
@@ -1580,34 +1788,37 @@ class Component extends DCLogic {
         if (!fs.efCat) return this.setState({ efErr: 'Choose a category.' });
         if (!fs.efPaid) return this.setState({ efErr: 'Choose who paid.' });
         if (!fs.efInc.length) return this.setState({ efErr: 'Choose who is included.' });
-        const nl = fs.finList.map((x) => (x.id === fs.finEdit ? Object.assign({}, x, { name: nm, amt: amt, cat: fs.efCat, paid: fs.efPaid, inc: fs.efInc.slice() }) : x));
+        const sp = spec(fs.efSplit, fs.efSh, fs.efInc, this.efAmt);
+        if (typeof sp === 'string') return this.setState({ efErr: sp });
+        const nl = fs.finList.map((x) => { if (x.id !== fs.finEdit) return x; const u = Object.assign({}, x, { name: nm, amt: amt, cat: fs.efCat, paid: fs.efPaid, inc: fs.efInc.slice() }); if (sp) u.sh = sp; else delete u.sh; return u; });
         this.setState({ efErr: '', efOpen: '', finEdit: 0, finList: nl });
         this.finOp('put', nl.find((x) => x.id === fs.finEdit), nl);
       },
-      finCancel: () => { resetForm(); this.setState({ finErr: '', finEdit: 0, finCat: '', finPaid: '', finInc: CREW.map((c) => c.name) }); },
+      finCancel: () => { resetForm(); this.setState({ finErr: '', finSplit: 'eq', finSh: {}, finEdit: 0, finCat: '', finPaid: '', finInc: CREW.map((c) => c.name) }); },
       editing: false, addLabel: 'Add expense', formTitle: 'New expense',
-      noFin: dayFin.length === 0, finCount: dayFin.length ? dayFin.length + (dayFin.length === 1 ? ' expense' : ' expenses') : '', finTotal: dayFin.length ? 'Total $' + dayFin.reduce((t, x) => t + x.amt, 0).toFixed(2) : '',
+      noFin: dayFin.length === 0, finCount: dayExp.length ? dayExp.length + (dayExp.length === 1 ? ' expense' : ' expenses') : '', finTotal: dayExp.length ? 'Total $' + dayExp.reduce((t, x) => t + x.amt, 0).toFixed(2) : '',
       finItems: dayFin.map((e) => {
         const open = !!fs.finX[e.id], arm = fs.finDel === e.id, n = e.inc.length;
         return {
-          id: e.id, name: e.name, amt: '$' + e.amt.toFixed(2), count: n === allN ? 'Everyone' : n + (n === 1 ? ' person' : ' people'),
-          line: e.cat + ' · Paid by ' + e.paid + ' · Day ' + e.day, each: '$' + (e.amt / n).toFixed(2) + ' each',
+          id: e.id, canEdit: !e.settle, name: e.settle ? 'Settlement \u2713' : e.name, amt: '$' + e.amt.toFixed(2), count: n === allN ? 'Everyone' : n + (n === 1 ? ' person' : ' people'),
+          line: e.settle ? e.paid + ' paid ' + e.inc[0] + ' \u00b7 Day ' + e.day : e.cat + ' · Paid by ' + e.paid + ' · Day ' + e.day, each: e.sh ? 'Custom split' : '$' + (e.amt / n).toFixed(2) + ' each',
           cls: 'dl-fin-it' + (fs.finEdit === e.id ? ' editing' : ''), open: open, chevCls: 'dl-fin-ib chev' + (open ? ' on' : ''),
           tgl: () => this.setState({ finX: Object.assign({}, fs.finX, { [e.id]: !open }) }),
           delCls: 'dl-fin-ib del' + (arm ? ' arm' : ''), delText: arm ? 'Confirm' : 'Delete', delAria: 'Delete ' + e.name, noArm: !arm,
           del: () => { if (!arm) return this.setState({ finDel: e.id }); const nl = fs.finList.filter((x) => x.id !== e.id); this.setState({ finDel: 0, finEdit: fs.finEdit === e.id ? 0 : fs.finEdit, finList: nl }); this.finOp('del', e.id, nl); },
           edit: () => {
             this.efName = e.name; this.efAmt = String(e.amt);
-            this.setState({ finEdit: e.id, efCat: e.cat, efPaid: e.paid, efInc: e.inc.slice(), efErr: '', efOpen: '', finDel: 0 });
+            const esh = {}; if (e.sh) e.inc.forEach((nm) => { esh[nm] = ((e.sh[nm] || 0) / 100).toFixed(2); });
+            this.setState({ finEdit: e.id, efCat: e.cat, efPaid: e.paid, efInc: e.inc.slice(), efSplit: e.sh ? 'custom' : 'eq', efSh: esh, efErr: '', efOpen: '', finDel: 0 });
             setTimeout(() => { const n = document.getElementById('dl-fin-ename'), m = document.getElementById('dl-fin-eamt'); if (n) { n.value = e.name; n.focus(); } if (m) m.value = String(e.amt); }, 30);
           },
-          people: e.inc.map((nm) => { const c = CREW.find((x) => x.name === nm); return { name: nm, img: c ? c.img : '', ini: c && c.img ? '' : nm[0] }; })
+          people: e.inc.map((nm) => { const c = CREW.find((x) => x.name === nm); return { name: nm, img: c ? c.img : '', ini: c && c.img ? '' : nm[0], share: '$' + ((shareCents(e)[nm] || 0) / 100).toFixed(2) }; })
         };
       })
     };
     return {
       ...fin,
-      aggHasBal: fin.aggBal.length > 0,
+      aggHasBal: fin.aggBal.length > 0, aggHasSet: fin.aggSet.length > 0,
       aggTxN: fin.aggTx.length ? fin.aggTx.length + (fin.aggTx.length === 1 ? ' payment settles' : ' payments settle') + ' everything' : 'Everyone is settled up', aggTxSub: 'The fewest payments that clear every balance, across all days.',
       stageCls: 'dl-stage ' + ((focus || itOn || it1On || it2On || it3On || it4On || it5On || it6On || it7On) ? 'f' : 'o') + ((itOn || it1On || it2On || it3On || it4On || it5On || it6On || it7On) ? ' dvz' : ''),
       itCls: 'dl-it' + (itOn ? ' on' : ''), itNow: this.state.itT, itFill: 'clip-path:inset(0 ' + (100 - this.state.itP) + '% 0 0)', itCar: 'left:' + this.state.itP + '%',
@@ -1654,12 +1865,21 @@ class Component extends DCLogic {
       tStay: tool === 'stay', tMusic: tool === 'music', tSplit: tool === 'split', tCar: tool === 'car', carExt: CARIMG.ext, carInt: CARIMG.int, noCarExt: !CARIMG.ext, noCarInt: !CARIMG.int, carUrl: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(DAYS[active].place), tItin: tool === 'itin',
       stayUrl: ['https://www.airbnb.com/rooms/1725404053056696611?source_impression_id=p3_1794116838_P3J-Fx_UWoCR3qIb', 'https://www.airbnb.com/rooms/1272738808718080796?source_impression_id=p3_1794116838_P3J-Fx_UWoCR3qIb', 'https://www.airbnb.com/rooms/1272738808718080796?source_impression_id=p3_1794116838_P3J-Fx_UWoCR3qIb', 'https://www.airbnb.com/rooms/771250235792838054?source_impression_id=p3_1794116838_P3J-Fx_UWoCR3qIb', 'https://www.airbnb.com/rooms/1347358301911737693?photo_id=2080855005&source_impression_id=p3_b19ee8f7-f71f-483f-9ea5-76448a8a8f8d_1347358301911737693_2&previous_page_section_name=1000', 'https://www.airbnb.com/rooms/1347358301911737693?photo_id=2080855005&source_impression_id=p3_b19ee8f7-f71f-483f-9ea5-76448a8a8f8d_1347358301911737693_2&previous_page_section_name=1000', 'https://www.airbnb.com/rooms/1347358301911737693?photo_id=2080855005&source_impression_id=p3_b19ee8f7-f71f-483f-9ea5-76448a8a8f8d_1347358301911737693_2&previous_page_section_name=1000', 'https://www.airbnb.com/rooms/1347358301911737693?photo_id=2080855005&source_impression_id=p3_b19ee8f7-f71f-483f-9ea5-76448a8a8f8d_1347358301911737693_2&previous_page_section_name=1000'][active] || ('https://www.airbnb.com/s/' + encodeURIComponent(DAYS[active].place) + '/homes'),
       stayLabel: 'Open your Airbnb booking',
+      stayCode: STAY_INFO[active].c,
+      stayAddr: STAY_INFO[active].a,
+      addrMap: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(STAY_INFO[active].a),
+      addrCopyText: this.state.addrCopied ? 'Copied \u2713' : 'Copy address',
+      addrCopy: () => {
+        const txt = STAY_INFO[active].a, done = () => { this.setState({ addrCopied: true }); setTimeout(() => this.setState({ addrCopied: false }), 2000); };
+        const fb = () => { try { const el = document.getElementById('dl-addr-t'); const r = document.createRange(); r.selectNodeContents(el); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); if (document.execCommand('copy')) done(); } catch (x) {} };
+        try { navigator.clipboard.writeText(txt).then(done, fb); } catch (x) { fb(); }
+      },
       stayMsg: active < 7 ? 'This is where the group is staying tonight.' : 'Check-out day. This is the stay from last night.',
       musicUrl: 'https://open.spotify.com/search/' + encodeURIComponent(DAYS[active].place + ' road trip'),
       splitUrl: 'https://secure.splitwise.com/',
       detailOpen: detail, onDetail: () => this.setState({ detail: !this.state.detail }),
       detailLabel: detail ? 'Collapse the day details' : 'Expand the day details',
-      detailPath: detail ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+      detailPath: detail ? 'M6 9l6 6 6-6' : 'M6 15l6-6 6 6', detailTxt: detail ? 'Hide' : 'Open day plan', detailBtnCls: 'dl-btn dl-dtl' + (detail ? '' : ' hint'),
       noPrev: active === 0, noNext: active === 7,
       onPrev: () => { this.stopPlay(); this.pick(Math.max(0, this.state.active - 1)); },
       onNext: () => { this.stopPlay(); this.pick(Math.min(7, this.state.active + 1)); },

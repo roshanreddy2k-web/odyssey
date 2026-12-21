@@ -31,7 +31,21 @@ def clean(r):
         return None
     if not name or not inc or not (0 < amt < 1e8) or not (1 <= day <= 8):
         return None
-    return {"id": rid, "name": name, "amt": amt, "cat": cat, "paid": paid, "inc": inc, "day": day}
+    out = {"id": rid, "name": name, "amt": amt, "cat": cat, "paid": paid, "inc": inc, "day": day}
+    # Optional custom split: {person: cents}, must cover exactly the included people and add up to the total.
+    sh = r.get("sh")
+    if sh is not None:
+        try:
+            sh = {str(k)[:60]: int(v) for k, v in dict(sh).items()}
+        except Exception:
+            return None
+        if set(sh) != set(inc) or any(v < 0 for v in sh.values()) or sum(sh.values()) != round(amt * 100):
+            return None
+        out["sh"] = sh
+    # A recorded settle-up payment (payer paid inc[0]).
+    if r.get("settle") is True:
+        out["settle"] = True
+    return out
 
 
 @app.route("/api/expenses", methods=["GET"])
