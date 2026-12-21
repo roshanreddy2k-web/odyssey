@@ -922,7 +922,7 @@ Landmarks
 <div class="dl-pan"><sc-if value="{{stayAddr}}" hint-placeholder-val="{{ false }}"><div class="dl-addr"><span class="dl-addr-k">Address</span><div class="dl-addr-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"></path><circle cx="12" cy="9.500" r="2.500"></circle></svg><address id="dl-addr-t" class="dl-addr-t">{{stayAddr}}</address></div><div class="dl-addr-a"><button class="dl-btn" onClick="{{addrCopy}}" aria-live="polite">{{addrCopyText}}</button><a class="dl-btn" href="{{addrMap}}" target="_blank" rel="noopener">Open in Google Maps</a></div><div class="dl-addr-c"><span class="dl-addr-k">Entry code</span><b class="dl-addr-cv">{{stayCode}}</b></div></div></sc-if><a class="dl-btn pri" href="{{stayUrl}}" target="_blank" rel="noopener">{{stayLabel}}</a></div>
 </sc-if>
 <sc-if value="{{tMusic}}" hint-placeholder-val="{{ false }}">
-<div class="dl-pan"><p class="dl-tag">Soundtrack for the drive to {{cur.place}}</p><p class="dl-pn">Build one shared playlist everyone adds to, then play it on the road.</p><a class="dl-btn pri" href="{{musicUrl}}" target="_blank" rel="noopener">Find road trip playlists on Spotify</a></div>
+<div class="dl-pan"><p class="dl-tag">Soundtrack for the drive to {{cur.place}}</p><p class="dl-pn">Our shared trip playlist is ready. Open it in Spotify and press play.</p><a class="dl-btn pri" href="{{musicUrl}}" target="_blank" rel="noopener">Open the trip playlist on Spotify</a></div>
 </sc-if>
 
 <sc-if value="{{tCar}}" hint-placeholder-val="{{ false }}">
@@ -1875,7 +1875,7 @@ class Component extends DCLogic {
         try { navigator.clipboard.writeText(txt).then(done, fb); } catch (x) { fb(); }
       },
       stayMsg: active < 7 ? 'This is where the group is staying tonight.' : 'Check-out day. This is the stay from last night.',
-      musicUrl: 'https://open.spotify.com/search/' + encodeURIComponent(DAYS[active].place + ' road trip'),
+      musicUrl: 'https://open.spotify.com/playlist/7xRPqd82bEaWFUaP6zezYV?si=M421El3JSnmh2rVayaPqYA',
       splitUrl: 'https://secure.splitwise.com/',
       detailOpen: detail, onDetail: () => this.setState({ detail: !this.state.detail }),
       detailLabel: detail ? 'Collapse the day details' : 'Expand the day details',
