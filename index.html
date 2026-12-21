@@ -935,15 +935,9 @@ Landmarks
 </sc-if>
 <sc-if value="{{tItin}}" hint-placeholder-val="{{ true }}">
 <div>
-<p class="dl-tag">{{cur.tag}}</p>
 <sc-if value="{{cur.drive}}" hint-placeholder-val="{{ true }}">
 <div class="dl-drive-note"><b>Getting here:</b> {{cur.drive}}</div>
 </sc-if>
-<ul class="dl-hl3">
-<sc-for list="{{cur.hl}}" as="h" hint-placeholder-count="3">
-<li>{{h.t}}</li>
-</sc-for>
-</ul>
 </div>
 </sc-if>
 </div>
