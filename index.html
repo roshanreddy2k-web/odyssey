@@ -321,6 +321,11 @@ body{margin:0}
 .dl-fm-h small{display:block;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7c86ff;margin-bottom:6px}
 .dl-fm-h h3{margin:0;font:600 24px/1.15 'Fraunces',serif;color:#f4f5f8;overflow-wrap:anywhere}
 .dl-fm .dl-fin-list{max-height:220px}
+.dl-fin-conn{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:600 12px 'DM Sans',sans-serif;color:#9aa3b5}
+.dl-fin-conn i{width:8px;height:8px;border-radius:50%;background:#7ee0a6;box-shadow:0 0 0 3px rgba(126,224,166,.2)}
+.dl-fin-conn.off{color:#f5d36b}
+.dl-fin-conn.off i{background:#f5d36b;box-shadow:0 0 0 3px rgba(245,211,107,.2)}
+.dl-fin-sync{margin:8px 0 0;padding:9px 12px;border-radius:10px;background:#3a2f12;color:#f5d36b;font:600 12.5px 'DM Sans',sans-serif}
 .dl-fin-hb{display:flex;align-items:center;gap:10px}
 .dl-fin-agg{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 8px;border-radius:16px;border:1px solid #7c86ff;background:linear-gradient(180deg,#5b66e6,#434cc4);color:#fff;font:700 14px 'DM Sans',sans-serif;cursor:pointer;text-align:left;box-shadow:0 8px 22px -8px rgba(110,122,255,.8);animation:dlAggP 2.6s ease-in-out infinite;transition:transform .15s,filter .15s}
 .dl-fin-agg:hover{filter:brightness(1.1);transform:translateY(-1px);animation:none;box-shadow:0 10px 26px -8px rgba(124,134,255,.95)}
@@ -1098,6 +1103,8 @@ Couples · 6 to 13
 <div class="dl-fin-in">
 <div class="dl-fin-h"><div><small>{{finDay}}</small><h2>Finances</h2></div>
 <div class="dl-fin-hb"><button class="dl-fin-agg" onClick="{{aggOpen}}" aria-label="Open the aggregator: splits by day, who pays whom, and spend analytics"><span class="dl-agg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><span class="dl-agg-tx"><b>Aggregator</b><small>Splits · Who pays whom · Analytics</small></span><svg class="dl-agg-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="dl-fin-x" onClick="{{finClose}}" aria-label="Close finances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
+<sc-if value="{{finConnTxt}}" hint-placeholder-val="{{ false }}"><p class="{{finConnCls}}" role="status"><i></i>{{finConnTxt}}</p></sc-if>
+<sc-if value="{{finSyncTxt}}" hint-placeholder-val="{{ false }}"><p class="dl-fin-sync" role="status">{{finSyncTxt}}</p></sc-if>
 <sc-if value="{{finAny}}" hint-placeholder-val="{{ false }}"><div class="dl-fin-bd" onClick="{{finCloseDd}}"></div></sc-if>
 <div class="dl-fin-f"><label for="dl-fin-name">Name of the expense</label><input type="text" id="dl-fin-name" placeholder="Name of the expense" autocomplete="off" onInput="{{onName}}"></div>
 <div class="dl-fin-f"><label for="dl-fin-amt">Amount</label><div class="dl-fin-money"><span aria-hidden="true">$</span><input type="text" id="dl-fin-amt" inputmode="decimal" placeholder="0.00" autocomplete="off" onInput="{{onAmt}}"></div></div>
@@ -1467,24 +1474,51 @@ class Component extends DCLogic {
   }
   finLocalLoad() { try { const v = JSON.parse(localStorage.getItem('odyssey-fin') || 'null'); if (Array.isArray(v) && v.length) this.setState({ finList: v }); } catch (e) {} }
   finLocalSave(list) { try { localStorage.setItem('odyssey-fin', JSON.stringify(list)); } catch (e) {} }
-  finPull() {
-    if (this.finPend > 0 || this.finBusy) return;
-    this.finBusy = true;
-    fetch('api/expenses', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('x'); return r.json(); }).then((j) => {
-      if (!j || !Array.isArray(j.expenses)) throw new Error('x');
-      this.finApi = true;
-      if (this.finPend > 0) return;
-      if (JSON.stringify(j.expenses) !== JSON.stringify(this.state.finList)) { this.setState({ finList: j.expenses }); this.finLocalSave(j.expenses); }
-    }).catch(() => { this.finApi = false; }).then(() => { this.finBusy = false; });
+  finConnSet(v) { if (this.state.finConn !== v) this.setState({ finConn: v }); }
+  finQLoad() { try { const v = JSON.parse(localStorage.getItem('odyssey-fin-q') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  finQSave(q) { try { localStorage.setItem('odyssey-fin-q', JSON.stringify(q)); } catch (e) {} this.setState({ finUnsent: q.length }); }
+  finMerge(list) {
+    let out = list.slice();
+    this.finQLoad().forEach((o) => { if (o.op === 'put') { out = out.filter((x) => x.id !== o.payload.id); out.push(o.payload); } else { out = out.filter((x) => x.id !== o.payload); } });
+    return out.sort((x, y) => y.id - x.id);
   }
+  finFlush() {
+    if (this.finFlushing) return Promise.resolve();
+    this.finFlushing = true;
+    const step = () => {
+      const q = this.finQLoad();
+      if (!q.length) { this.finFlushing = false; return Promise.resolve(); }
+      const o = q[0];
+      return fetch('api/expenses', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o.op === 'put' ? { op: 'put', rec: o.payload } : { op: 'del', id: o.payload }) }).then((r) => {
+        if (!r.ok && r.status !== 400) throw new Error('x');
+        this.finApi = true; this.finEver = true; this.finConnSet('live');
+        const cur = this.finQLoad(); cur.shift(); this.finQSave(cur);
+        return step();
+      }).catch(() => { this.finFlushing = false; this.finApi = false; this.finConnSet('off'); });
+    };
+    return step();
+  }
+  finPull() {
+    if (this.finBusy || this.finFlushing) return Promise.resolve();
+    this.finBusy = true;
+    return fetch('api/expenses', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('x'); return r.json(); }).then((j) => {
+      if (!j || !Array.isArray(j.expenses)) throw new Error('x');
+      this.finApi = true; this.finEver = true; this.finConnSet('live');
+      const merged = this.finMerge(j.expenses);
+      if (JSON.stringify(merged) !== JSON.stringify(this.state.finList)) { this.setState({ finList: merged }); this.finLocalSave(merged); }
+    }).catch(() => { this.finApi = false; this.finConnSet('off'); }).then(() => { this.finBusy = false; });
+  }
+  finTick() { return (this.finQLoad().length ? this.finFlush() : Promise.resolve()).then(() => this.finPull()); }
   finOp(op, payload, list) {
     this.finLocalSave(list);
-    this.finPend = (this.finPend || 0) + 1;
-    this.finQ = (this.finQ || Promise.resolve()).then(() => fetch('api/expenses', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(op === 'put' ? { op: 'put', rec: payload } : { op: 'del', id: payload }) }).then((r) => { if (!r.ok) throw new Error('x'); this.finApi = true; })).catch(() => { this.finApi = false; }).then(() => { this.finPend -= 1; if (this.finPend === 0) this.finPull(); });
+    const q = this.finQLoad(); q.push({ op: op, payload: payload }); this.finQSave(q);
+    this.finFlush().then(() => this.finPull());
   }
   componentDidMount() {
-    this.finPend = 0; this.finLocalLoad(); this.finPull();
-    this.finTimer = setInterval(() => this.finPull(), 5000);
+    this.finLocalLoad(); this.setState({ finUnsent: this.finQLoad().length }); this.finTick();
+    this.finTimer = setInterval(() => this.finTick(), 5000);
+    this.finWake = () => { if (document.visibilityState !== 'hidden') this.finTick(); };
+    document.addEventListener('visibilitychange', this.finWake); window.addEventListener('online', this.finWake); window.addEventListener('focus', this.finWake);
     this.sndTimer = setInterval(() => {
       const v = document.querySelector('video[data-snd="1"]');
       if (!v || v.__snd) return;
@@ -1712,6 +1746,9 @@ class Component extends DCLogic {
         const people = sorted.map((c, i) => ({ dot: 'background:' + PAL[i % PAL.length], name: c.name, img: c.img || '', ini: c.img ? '' : c.name[0], share: fmt(pm[c.name].sh), paid: fmt(pm[c.name].pd), pct: pc(pm[c.name].sh).toFixed(1) + '%', bar: 'width:' + (pm[c.name].sh ? Math.max((pm[c.name].sh / mx) * 100, 1.5) : 0).toFixed(1) + '%;background:linear-gradient(90deg,#6a73e8,#aeb5ff)' }));
         return { anCatPie: pie(Object.keys(cm).sort((a, b) => cm[b].c - cm[a].c).map((k) => ({ v: cm[k].c, col: COL[k] || '#aeb5ff' }))), anPplPie: pie(sorted.map((c, i) => ({ v: pm[c.name].sh, col: PAL[i % PAL.length] }))), anTotal: fmt(tot), anSub: ex.length + (ex.length === 1 ? ' expense' : ' expenses') + ' across ' + new Set(ex.map((x) => x.day)).size + ' ' + (new Set(ex.map((x) => x.day)).size === 1 ? 'day' : 'days') + ' \u00b7 about ' + fmt(CREW.length ? Math.round(tot / CREW.length) : 0) + ' per person if split evenly', anCats: cats, anPeople: people };
       })(),
+      finConnTxt: fs.finConn === 'live' ? 'Live \u00b7 shared with everyone on the trip' : fs.finConn === 'off' ? 'Offline \u00b7 saved on this device only. Others will not see it yet.' : '',
+      finConnCls: 'dl-fin-conn ' + (fs.finConn === 'live' ? 'live' : 'off'),
+      finSyncTxt: (this.finEver && (fs.finUnsent || 0) > 0) ? ((fs.finUnsent === 1 ? '1 change is' : fs.finUnsent + ' changes are') + ' not saved to the server yet. It stays on this device and keeps retrying.') : '',
       aggNone: fs.finList.length === 0,
       aggDays: (() => {
         if (!fs.agg || fs.aggTab !== 'day') return [];
